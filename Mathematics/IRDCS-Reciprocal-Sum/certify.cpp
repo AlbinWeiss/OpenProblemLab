@@ -100,6 +100,7 @@ int main(int argc, char** argv) {
     if (!f || fscanf(f, "%d", &N) != 1) return 1;
     W.resize(N + 1);
     for (int i = 0; i <= N; ++i) if (fscanf(f, "%lf", &W[i]) != 1) return 1;
+    for (int i = 0; i <= N; ++i) if (!(W[i] >= 0)) { fprintf(stderr, "w must be non-negative\n"); return 1; }
     fclose(f);
     T = atof(argv[2]); Tsafe = T - 1e-9;
     int threads = argc > 3 ? atoi(argv[3]) : 10;

@@ -15,13 +15,12 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - LICENSE: not chosen (founder's decision).
 
 - **F1 IRDCS heft**: SOLUTION CANDIDATE — no IRDCS with H < 0.98 (H ≥ 0.98232); record
-  H = 0.987289 at n = 45. Adversarial + independent agents were still running when this was
-  written; their verdicts must be added to notes/irdcs-heft.md and the log. No paper yet.
+  H = 0.987289 at n = 45. Both agents done: independent agent REPRODUCED with exact rationals (H ≥ 0.982417),
+  adversarial agent found no error. No paper yet.
 
 ## Next concrete steps
 
-0. **IRDCS**: (a) record the two agents' verdicts; (b) exact-rational certificate for our own
-   weight; (c) collect n = 65..124 minima (scratch/irdcs-65-124.txt); (d) write OPL-2026-002
+0. **IRDCS**: (c) collect n = 65..124 minima (scratch/irdcs-65-124.txt); (d) write OPL-2026-002
    (DE/EN), crediting the weight-function idea and first bound to Albin Weiß with ChatGPT;
    (e) Albin to read the MathOverflow thread and, after checks, contact Gerry Myerson.
 

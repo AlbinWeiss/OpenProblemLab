@@ -44,11 +44,28 @@ text; everything below (weights, programs, checks) was built here independently.
    (9.1·10^8 boxes, sampled sup 0.99999781 = its exact maximum). So H ≥ 0.9812385 is confirmed
    by two different methods; our own weight gives the sharper 0.98232.
 
+6. Independent verification agent (own context, no access to our code): **REPRODUCED.** Lemma
+   re-proved (needs w ≥ 0 and ≥ 2 elements per class; not distinctness, not completeness of
+   classes). Exact-rational program (`exact_certificate.py`): sup g reduces to progressions
+   through a grid point, piecewise quadratic in d; exact sup for weight-N240 is
+   1094963298751227/1094953600000000 = 1.0000088577 (d ≈ 0.34896, 3 points), small d ≤ 0.11 by
+   g ≤ I + (d/2)(w_0+w_N) + (d²/8)K. Integral exactly 4715643823/4800000000.
+   ⇒ **H ≥ 0.982417** (sharper than our T = 1.0001 version, 0.982327). LP(300) = 0.982447, so
+   the method is within 3·10⁻⁵ of its limit.
+
+7. Adversarial agent: **no error found.** Reviewed lemma, small-d bound, enclosure and float
+   safety of `certify.cpp` (true margin 9·10⁻⁵ vs rounding ~10⁻¹²); 60 adversarial weights with
+   known sup — certifier never certified below the true sup; identical box counts at -O0 and -O3;
+   LP(n) ≥ 0.982440 for all n = 4..330 (min at n = 296); exact integer check of every class for
+   every n ≤ 700 gives H ≥ 0.98241729 without floating point. Definition of IRDCS and the figure
+   0.987952 confirmed from Emanuel's Integers paper (which it could read). No published lower
+   bound on heft found. Repairs requested and done: non-negativity check of the input in
+   certify.cpp; the write-up must state the t = 0 extra point, w ≥ 0, and d ≤ (n−1)/n.
+
+**Status: REPRODUCED, AI REVIEWED. Headline bound H ≥ 0.982417 (exact_certificate.py).**
+
 ## Open / next
 
-- Adversarial and independent verification agents running (results → log).
-- Exact-rational version of the certificate (floats with 1e-9 margin are used now).
 - n = 65..124 exact minima batch (does the plateau 0.9875 persist? is inf H attained?).
-- Get ChatGPT's weight + checker from Albin and verify that certificate too.
 - A human must read the MathOverflow thread to confirm the question and check for prior answers.
 - Does distinctness give a provably larger bound? Compare LP(n) with LP + "each modulus ≤ 1".
