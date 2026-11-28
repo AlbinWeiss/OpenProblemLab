@@ -27,7 +27,6 @@ uncertain. Corrections are welcome via issues.
 | Problem | Field | Status | German PDF | English PDF |
 |---------|-------|--------|------------|-------------|
 | Exact value g₃(7) = 474 of the Erdős–Sárközy function (Erdős problem #817, OEIS A399720) | Mathematics · additive combinatorics | REPRODUCED, AI REVIEWED | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) | [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
-
 | No IRDCS has reciprocal sum below 0.98: lower bound H ≥ 0.98232 for all lengths; new smallest known value H = 0.987289 (n = 45) | Mathematics · covering systems | SOLUTION CANDIDATE (checks in progress) | – | – |
 
 The second entry has no paper yet; programs, weight functions and notes are in
