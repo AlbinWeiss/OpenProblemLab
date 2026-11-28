@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.research/RUN.lock
+.claude/settings.local.json
+
+# LaTeX build products
+*.aux
+Research-*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# compiled binaries and large scratch output
+*.o
+build/
+scratch/
