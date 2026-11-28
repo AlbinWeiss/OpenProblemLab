@@ -64,6 +64,11 @@ text; everything below (weights, programs, checks) was built here independently.
 
 **Status: REPRODUCED, AI REVIEWED. Headline bound H ≥ 0.982417 (exact_certificate.py).**
 
+8. **Paper OPL-2026-002 written** (DE/EN, 6 pages each, 2026-11-28): headline H ≥ 0.98241
+   (exact certificate + `small_d_bound.py` for d ≤ 0.11), record 0.987289 (n = 45), table of
+   minima n = 11..64 (`minima-n11-64.txt`). ChatGPT's n = 51 value 0.987959481 equals our optimum.
+   The n = 65..124 batch was interrupted (no output saved) and is not in the paper.
+
 ## Open / next
 
 - n = 65..124 exact minima batch (does the plateau 0.9875 persist? is inf H attained?).

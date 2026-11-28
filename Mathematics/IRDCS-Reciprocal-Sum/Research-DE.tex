@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Satz}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Korollar}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+\setlength{\parskip}{0.35em}\emergencystretch=4em\sloppy
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Kein inkongruentes eingeschränktes disjunktes\\[2pt] Überdeckungssystem hat ein
+Gewicht unter $0{,}98$\par}
+\vspace{0.8em}
+{\large OpenProblemLab -- Publikation OPL-2026-002}\\[0.4em]
+Albin Wei\ss{} -- Projektinitiator und Forschungskoordination\\
+OpenProblemLab -- KI-gestützte wissenschaftliche Forschung\\[0.4em]
+28. November 2026 \quad$\cdot$\quad Version 1.0\\[0.4em]
+\textbf{Status des Ergebnisses:} SOLUTION CANDIDATE -- REPRODUCED, AI REVIEWED\\
+(computergestützter Beweis; keine formale Verifikation, keine externe menschliche Prüfung)\\
+\textbf{Status des Problems} (exakter Wert des Infimums des Gewichts): OPEN
+\end{center}
+
+\noindent{\small Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
+Forschungsinitiative OpenProblemLab. Albin Wei\ss{} hat die Fragestellung in das Projekt
+eingebracht und in Zusammenarbeit mit ChatGPT (OpenAI) den hier verwendeten Ansatz über
+Gewichtsfunktionen sowie ein erstes Zertifikat, $H\ge 0{,}9812385$, einschließlich eines exakten
+Prüfprogramms erarbeitet; beides wird unten nachvollzogen und ausgewiesen. Die schärfere
+Gewichtsfunktion, die exakten Minima für $n\le 64$, das zweite Prüfprogramm und dieser Text
+wurden von einem KI-System (Claude, Anthropic) erstellt; getrennte KI-Agenten versuchten, das
+Ergebnis zu widerlegen, und reproduzierten es unabhängig. Kein menschlicher Fachexperte hat die
+Mathematik oder den Programmcode geprüft.}
+
+\section{Zusammenfassung}
+Ein inkongruentes eingeschränktes disjunktes Überdeckungssystem (englisch \emph{incongruent
+restricted disjoint covering system}, IRDCS) von $[1,n]$ ist eine Zerlegung von $\{1,\dots,n\}$
+in Restklassen, jeweils auf das Intervall eingeschränkt und mit mindestens zwei seiner Elemente,
+mit paarweise verschiedenen Moduln \cite{MPS}. Sein \emph{Gewicht} (englisch \emph{heft}) ist die
+Summe der Kehrwerte der Moduln. Das kleinste in der Literatur genannte Gewicht ist $0{,}987952$
+\cite{EmanuelThesis,Emanuel}, und es wurde gefragt, ob ein Gewicht unter $0{,}98$ möglich ist. Wir
+beweisen, dass dies nicht der Fall ist: Jedes IRDCS hat ein Gewicht von mindestens $0{,}98241$.
+Der Beweis ist ein Argument mit einer Gewichtsfunktion (Dualität der linearen Optimierung); er
+führt die Behauptung auf eine Ungleichung für eine explizite stückweise lineare Funktion zurück,
+die per Computer geprüft wird, unter anderem in exakter rationaler Arithmetik. Die Schranke
+benutzt nicht, dass die Moduln verschieden sind. Außerdem berechnen wir mit ganzzahliger
+Optimierung das minimale Gewicht für jedes $n\le 64$ und finden IRDCS mit Gewicht $0{,}987289$
+($n=45$), also unter dem veröffentlichten Wert. Das Infimum des Gewichts liegt somit in
+$[0{,}98241;\,0{,}98729]$; sein exakter Wert bleibt offen.
+
+\section{Problemstellung}
+\begin{definition}
+Für ganze Zahlen $m\ge2$, $a$ und $n\ge1$ sei $C(m,a)=\{x\in\{1,\dots,n\}: x\equiv a \pmod m\}$.
+Ein \emph{IRDCS von $[1,n]$} ist eine Familie $\{C(m_i,a_i)\}_{i=1}^k$, sodass jedes
+$x\in\{1,\dots,n\}$ in genau einer Klasse liegt, jede Klasse mindestens zwei Elemente hat und
+$m_1,\dots,m_k$ paarweise verschieden sind. Sein \emph{Gewicht} ist $H=\sum_{i=1}^k 1/m_i$.
+\end{definition}
+Dies ist die Definition von Myerson, Poon und Simpson \cite{MPS} in der Formulierung von Emanuel
+\cite[Def.~1]{Emanuel}. IRDCS existieren für $n=11$ und für alle $n\ge17$ \cite{Emanuel,OEIS};
+die beiden Systeme der Länge $11$ haben das Gewicht $191/180\approx1{,}0611$ \cite{Emanuel}.
+
+\section{Offene Fragestellung}
+Gibt es ein IRDCS mit Gewicht $H<0{,}98$? Die Frage wurde als offenes Problem in das Projekt
+eingebracht, gestellt von G.~Myerson auf MathOverflow (nach Mitteilung zuletzt im August 2026
+aktualisiert); wir konnten diese Seite nicht abrufen und kennen ihren Wortlaut nicht. Unabhängig
+davon ist das kleinste dokumentierte Gewicht, das wir gefunden haben, $0{,}987952$: Emanuel
+schreibt, es gebe IRDCS ``with heft as low as 0.987952'' \cite{Emanuel}, und verweist auf seine
+Dissertation \cite{EmanuelThesis}. Eine veröffentlichte untere Schranke für das Gewicht haben wir
+nicht gefunden (Suche am 28.~November 2026).
+
+\section{Wissenschaftlicher Hintergrund}
+Für Überdeckungssysteme der ganzen Zahlen ist die Summe der Kehrwerte der Moduln bei einer
+disjunkten Überdeckung genau $1$ und bei verschiedenen Moduln mindestens $1$; neuere Arbeiten
+untersuchen, wie nahe sie an $1$ liegen kann \cite{FK}. Die Einschränkung auf ein Intervall
+ändert die Lage: Eine Klasse muss nur ihre Punkte in $[1,n]$ überdecken, sodass das Gewicht unter
+$1$ fallen kann, wie Emanuels Beispiele zeigen. Emanuel \cite{Emanuel} fragt außerdem, ob IRDCS
+mit ausschließlich ungeraden Moduln ein Gewicht unter $1$ haben können; diese Frage wird hier
+nicht behandelt.
+
+\section{Lösungsansatz}
+\subsection{Das Gewichtsprinzip}
+Die Idee, die wir dem von Albin Wei\ss{} eingebrachten Argument entnommen haben (siehe den Hinweis vor der Zusammenfassung),
+ist, jedem Punkt ein Gewicht zu geben, sodass keine einzelne Klasse im Verhältnis zu $1/m$ viel
+Gewicht tragen kann.
+
+\begin{lemma}[Gewichtsprinzip]\label{l:weight}
+Sei $w:\mathbb R\to[0,\infty)$ integrierbar, $w=0$ außerhalb von $[0,1]$, und sei $T>0$ mit
+\begin{equation}\label{e:cond}
+  g(x,d):=d\sum_{j\in\mathbb Z} w(x+jd)\ \le\ T
+\end{equation}
+für jedes $d\in(0,1)$ und jedes $x\in\mathbb R$, für das die Folge $x+d\mathbb Z$ mindestens zwei
+Punkte in $[0,1]$ hat. Dann erfüllt jede Zerlegung von $\{1,\dots,n\}$ in arithmetische Folgen
+$P_1,\dots,P_k$ mit mindestens zwei Gliedern und Differenzen $m_1,\dots,m_k$ die Ungleichung
+$\sum_i 1/m_i \ge \frac1T\int_0^1 w$. Insbesondere hat jedes IRDCS ein Gewicht
+$H\ge \frac1T\int_0^1 w$.
+\end{lemma}
+\begin{proof}
+Sei $t\in[0,1)$ fest und $y_x=(x-1+t)/n\in[0,1)$ für $x=1,\dots,n$. Eine Klasse $P_i$ mit
+Differenz $m_i$ hat mindestens zwei Elemente, also $m_i\le n-1$, und $\{y_x:x\in P_i\}$ besteht
+aus mindestens zwei Punkten der Folge mit Differenz $d_i=m_i/n\in(0,1)$, die in $[0,1]$ liegen.
+Die Folge kann weitere Punkte in $[0,1]$ enthalten (etwa $y=1$ für $t=0$ oder Punkte zu ganzen
+Zahlen außerhalb von $P_i$, falls $P_i$ keine volle Restklasse ist), aber wegen $w\ge0$ gilt
+$\sum_{x\in P_i} w(y_x)\le g/d_i\le Tn/m_i$. Summation über die Zerlegung liefert
+$\sum_{x=1}^n w(y_x)\le Tn\sum_i 1/m_i$. Integration über $t\in[0,1)$ mit
+$\int_0^1 w\big(\tfrac{x-1+t}{n}\big)\,dt=n\int_{(x-1)/n}^{x/n}w$ ergibt
+$n\int_0^1 w\le Tn\sum_i1/m_i$.
+\end{proof}
+Das Lemma benutzt weder, dass die Moduln verschieden sind, noch, dass die Klassen volle
+Restklassen sind. Gleichwertig ist jedes zulässige $w$ eine Lösung des dualen Problems der
+LP-Relaxation
+\begin{equation}\label{e:lp}
+ \mathrm{LP}(n)=\min\Big\{\sum_c \frac{y_c}{m_c}: y\ge0,\ \sum_{c\ni x}y_c=1\ \ (x=1,\dots,n)\Big\},
+\end{equation}
+wobei $c$ alle Klassen $C(m,a)$ mit mindestens zwei Elementen durchläuft; die Methode kann also
+nie mehr als $\inf_n \mathrm{LP}(n)$ beweisen.
+
+\subsection{Wahl der Gewichtsfunktion}
+Wir wählen $w$ stetig und stückweise linear auf $[0,1]$ mit Knoten $k/N$, $N=240$, und bestimmen
+die Knotenwerte durch ein lineares Programm, das $\int w$ unter der Bedingung \eqref{e:cond} auf
+einem endlichen Gitter von $(x,d)$ maximiert; danach wird auf $7$ Nachkommastellen abgerundet
+(Datei \texttt{weight-N240.txt}). Die Stichprobenbedingungen beweisen \eqref{e:cond} nicht; die
+Ungleichung wird anschließend für alle $(x,d)$ geprüft. Das ChatGPT-Zertifikat verwendet dasselbe
+Prinzip mit einer symmetrischen Gewichtsfunktion auf $N=20$ Knoten und
+$\int w=1962477/2000000$ (Datei \texttt{weight-chatgpt-N20.txt}).
+
+\section{Ergebnisse}
+\begin{lemma}[kleine Schrittweiten]\label{l:small}
+Sei $w\ge0$ stetig und stückweise linear auf $[0,1]$ mit Knoten $k/N$, $w=0$ außerhalb, und seien
+$I=\int_0^1w$ und $K$ die Summe der positiven Steigungsänderungen von $w$ auf $\mathbb R$
+(einschließlich derer bei $0$ und $1$). Dann gilt für alle $x$ und $d>0$
+\[ g(x,d)\le I+\tfrac d2\big(w(0)+w(1)\big)+\tfrac{d^2}{8}K. \]
+\end{lemma}
+\begin{proof}
+Sei $f=w\cdot\mathbf 1_{[0,1]}$ auf $\mathbb R$ und $L$ die stückweise lineare Interpolierende von
+$f$ in den Punkten $x+jd$, $j\in\mathbb Z$. Dann ist $g(x,d)=\int_{\mathbb R}L$ und
+$g-I=\int(L-f)$, berechnet zellenweise zwischen aufeinanderfolgenden Punkten; dieser Fehler ist
+linear in $f$. Man schreibe $f$ als Summe von Rampen $s\,(t-c)_+$, eine für jede
+Steigungsänderung $s$ von $w$ auf $\mathbb R$, und den beiden Stufen $w(0)\,\mathbf 1_{t\ge0}$ und
+$-w(1)\,\mathbf 1_{t>1}$. Auf Zellen ohne Knick oder Stufe ist die Interpolation exakt. Eine
+Rampe, deren Knick an der relativen Position $\theta\in[0,1]$ einer Zelle der Länge $d$ liegt,
+trägt $s\,d^2\theta(1-\theta)/2$ bei, also höchstens $s\,d^2/8$ für $s>0$ und höchstens $0$ für
+$s<0$. Für die Stufe $h\mathbf 1_{t\ge0}$, $h\ge0$, gilt auf der Zelle $[p,p+d]\ni0$
+$\int L=hd/2$ und $\int h\mathbf 1_{t\ge0}=h(p+d)\ge0$, der Beitrag ist also höchstens $hd/2$; für
+$-h\mathbf 1_{t>1}$ gilt auf der Zelle $[p,p+d]\ni1$ $\int L=-hd/2$ und
+$\int(-h\mathbf 1_{t>1})=-h(p+d-1)\ge-hd$, also ebenfalls höchstens $hd/2$.
+\end{proof}
+
+\begin{theorem}[computergestützt]\label{t:main}
+Sei $w$ die Gewichtsfunktion aus \texttt{weight-N240.txt}. Dann gilt \eqref{e:cond} mit
+\[
+T^*=\frac{1094963298751227}{1094953600000000}=1{,}0000088577\ldots,
+\qquad \int_0^1 w=\frac{4715643823}{4800000000}=0{,}9824257964\ldots
+\]
+Folglich hat jedes IRDCS beliebiger Länge ein Gewicht
+\[
+ H\ \ge\ \frac{\int_0^1 w}{T^*}\ =\ 0{,}98241709\ldots\ >\ 0{,}98 .
+\]
+\end{theorem}
+\begin{proof}[Beleg]
+\emph{Schrittweiten $d\le 0{,}11$.} Lemma~\ref{l:small} mit $w(0)+w(1)=32767\cdot10^{-7}$ und
+$K=166593/15625$ ergibt $g\le 0{,}998732<T^*$ (exakte Rechnung, \texttt{small\_d\_bound.py}).
+
+\emph{Schrittweiten $d\ge 0{,}02$.} Für festes $d$ ist $x\mapsto g(x,d)$ stückweise linear, das
+Maximum wird also angenommen, wenn ein Punkt $x+jd$ auf einem Knoten $k/N$ oder einem Endpunkt
+liegt. Ist ein Punkt an einem Knoten fixiert, so ist $g$ zwischen aufeinanderfolgenden Werten von
+$d$, bei denen ein weiterer Punkt einen Knoten überquert, ein quadratisches Polynom in $d$. Das
+Programm \texttt{exact\_certificate.py} durchläuft alle Knoten und alle $3655$ solchen
+Bruchstellen in $[0{,}02;1]$ ($866\,214$ Teilstücke) und maximiert jedes quadratische Polynom
+exakt in rationaler Arithmetik. Das Maximum ist $T^*$, angenommen bei
+$d=19104653/54747680\approx0{,}34896$ mit drei Punkten in $[0,1]$.
+
+Die beiden Bereiche überlappen sich, also ist $\sup g=T^*$, und Lemma~\ref{l:weight} ist
+anwendbar.
+\end{proof}
+
+\begin{corollary}
+Es gibt kein IRDCS mit Gewicht unter $0{,}98$. Dies gilt sogar, wenn Moduln mehrfach vorkommen
+dürfen.
+\end{corollary}
+
+\begin{proposition}[ChatGPT-Zertifikat, bestätigt]\label{p:gpt}
+Die Gewichtsfunktion aus \texttt{weight-chatgpt-N20.txt} erfüllt \eqref{e:cond} mit $T=1$; daher
+gilt $H\ge 1962477/2000000=0{,}9812385$.
+\end{proposition}
+
+\begin{proposition}[minimales Gewicht für $n\le 64$]\label{p:min}
+Für $11\le n\le 64$ ist das minimale Gewicht eines IRDCS von $[1,n]$ wie in
+Tabelle~\ref{tab:min} angegeben (optimal laut dem Löser für ganzzahlige Optimierung; jedes
+aufgeführte System wurde exakt geprüft). Insbesondere hat das IRDCS von $[1,45]$
+\[
+\begin{aligned}
+&3 \bmod 8,\ 4\bmod 9,\ 5\bmod 12,\ 10\bmod 14,\ 6\bmod 15,\ 7\bmod 16,\ 8\bmod 17,\ 16\bmod 18,\\
+&14\bmod 19,\ 12\bmod 20,\ 9\bmod 21,\ 15\bmod 22,\ 2\bmod 24,\ 20\bmod 25,\ 18\bmod 26,\ 1\bmod 27
+\end{aligned}
+\]
+das Gewicht $3447503641/3491888400=0{,}9872891\ldots$, kleiner als der in \cite{Emanuel}
+genannte Wert $0{,}987952$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl@{\qquad}rl}
+\toprule
+$n$ & $\min H$ & $n$ & $\min H$ & $n$ & $\min H$ & $n$ & $\min H$\\
+\midrule
+11 & 1,061111 & 26 & 0,996205 & 39 & 0,988657 & 52 & 0,988323\\
+17 & 1,012302 & 27 & 0,996205 & 40 & 0,988343 & 53 & 0,987933\\
+18 & 1,012302 & 28 & 0,989553 & 41 & 0,989216 & 54 & 0,987669\\
+19 & 1,003943 & 29 & 0,989553 & 42 & 0,988944 & 55 & 0,987995\\
+20 & 1,003943 & 30 & 0,989406 & 43 & 0,987951 & 56 & 0,988214\\
+21 & 0,996800 & 31 & 0,991297 & 44 & 0,988944 & 57 & 0,987481\\
+22 & 0,996800 & 32 & 0,992184 & 45 & \textbf{0,987289} & 58 & 0,987899\\
+23 & 0,996800 & 33 & 0,992184 & 46 & 0,988485 & 59 & 0,987904\\
+24 & 0,991306 & 34 & 0,988973 & 47 & 0,988704 & 60 & 0,987524\\
+25 & 0,996205 & 35 & 0,990813 & 48 & 0,988387 & 61 & 0,987568\\
+   &          & 36 & 0,990561 & 49 & 0,988320 & 62 & 0,987588\\
+   &          & 37 & 0,990192 & 50 & 0,988021 & 63 & 0,987469\\
+   &          & 38 & 0,989847 & 51 & 0,987959 & 64 & 0,987469\\
+\bottomrule
+\end{tabular}
+\caption{Minimales Gewicht eines IRDCS von $[1,n]$, auf sechs Nachkommastellen gerundet; für
+$n\le10$ und $12\le n\le16$ gibt es keines. Exakte Brüche und Systeme:
+\texttt{minima-n11-64.txt}, \texttt{irdcs.py}.}\label{tab:min}
+\end{table}
+
+\begin{remark}
+(i) Das Minimum für $n=43$, $0{,}9879515$, stimmt in der angegebenen Genauigkeit mit dem
+veröffentlichten Wert $0{,}987952$ überein. (ii) Die Relaxation \eqref{e:lp} ergibt
+$\mathrm{LP}(n)=0{,}98571$ ($n=17$), $0{,}98250$ ($n=45$), $0{,}982468$ ($n=100,200$),
+$0{,}982447$ ($n=300$) und $\min_{4\le n\le330}\mathrm{LP}(n)=0{,}982440$ ($n=296$).
+Satz~\ref{t:main} liegt damit weniger als $3\cdot10^{-5}$ unter dem, was die
+Gewichtsmethode leisten kann; er kann das wahre Infimum nicht erreichen, falls dieses nahe
+$0{,}9873$ liegt. Jede weitere Verbesserung der unteren Schranke muss benutzen, dass die Moduln
+verschieden sind oder die Überdeckung ganzzahlig ist. (iii) Die Minima in Tabelle~\ref{tab:min}
+fallen nicht monoton; für $n$ zwischen $53$ und $64$ bleiben sie nahe $0{,}9875$. Ob $\inf H$
+angenommen wird, wissen wir nicht.
+\end{remark}
+
+\section{Überprüfung}
+Alles Folgende wurde am 28.~November 2026 tatsächlich ausgeführt.
+\begin{enumerate}\itemsep0pt
+\item \emph{ChatGPT-Zertifikat.} Sein Prüfprogramm (\texttt{chatgpt\_verifier.py}, exakte
+Brüche, nur Standardbibliothek) läuft fehlerfrei durch: $1669$ Intervalle, Maximum
+$10653976947/10654000000<1$, Schranke für kleine Schrittweiten $0{,}982068469$. Wir haben das
+Programm gelesen und seine Logik für korrekt befunden. Unser eigenes Prüfprogramm
+(\texttt{certify.cpp}, s.\,u.) bestätigt unabhängig $g\le1$ für diese Gewichtsfunktion.
+\item \emph{Unsere Gewichtsfunktion, erstes Zertifikat.} \texttt{certify.cpp} beweist
+$g\le 1{,}0001$ mit der Schranke $|g-I|\le dV$ ($V$ die Totalvariation von $w$ auf $\mathbb R$)
+für $d\le0{,}00476$ und mit Branch-and-Bound über exakte Intervallmaxima von $w$ für größere $d$
+($2{,}15\cdot10^7$ Boxen, doppelte Genauigkeit mit $10^{-9}$ Sicherheitsabstand); das ergibt
+$H\ge0{,}982327$. Bei Eingaben, deren Supremum über der Schwelle liegt, schlägt es korrekt fehl.
+\item \emph{Unabhängige Reproduktion (getrennter KI-Agent, eigene Programme, kein Zugriff auf
+unsere).} Der Agent bewies Lemma~\ref{l:weight} neu, leitete Lemma~\ref{l:small} her, schrieb das
+jetzt beigefügte exakte Programm \texttt{exact\_certificate.py}, erhielt $T^*$ und
+$H\ge0{,}982417$, bestätigte den Wert mit $9\cdot10^7$ Gleitkomma-Stichproben, berechnete
+$\mathrm{LP}(n)$ für mehrere $n$ neu und zählte echte IRDCS für $n\le25$ auf. Urteil: reproduziert,
+keine Abweichung.
+\item \emph{Widerlegungsversuch (getrennter KI-Agent).} Der Agent prüfte das Lemma, die Schranke
+für kleine Schrittweiten und die Gleitkommasicherheit von \texttt{certify.cpp} (tatsächlicher
+Abstand $\approx9\cdot10^{-5}$ gegenüber Rundungsfehlern $\approx10^{-12}$), ließ es mit $-O0$ und
+$-O3$ mit identischem Ergebnis laufen, testete es an $60$ gezielt gewählten Gewichtsfunktionen
+mit bekanntem Supremum (es bestätigte nie eine Schwelle unter dem wahren Supremum), berechnete
+$\mathrm{LP}(n)$ für alle $4\le n\le330$ (alle $\ge0{,}982440$) und prüfte in exakter
+Ganzzahlarithmetik für jedes $n\le700$ und jede Klasse die diskrete Form von \eqref{e:cond}, was
+$H\ge0{,}98241729$ für $n\le700$ ganz ohne Gleitkomma ergibt. Er fand keinen Fehler; die von ihm
+verlangte Eingabeprüfung ($w\ge0$) in \texttt{certify.cpp} wurde ergänzt.
+\item \emph{Minima.} Jedes System hinter Tabelle~\ref{tab:min} wurde mit exakten Brüchen geprüft
+(\texttt{irdcs.py check}); das System für $n=45$ zusätzlich mit separatem Code. Unabhängig davon
+meldete ChatGPT eine Konstruktion mit Gewicht $0{,}987959481$ für $n=51$, was genau unserem Minimum
+entspricht.
+\end{enumerate}
+
+\section{Einschränkungen}
+Der Beweis von Satz~\ref{t:main} ist computergestützt. Die Lemmata~\ref{l:weight}
+und~\ref{l:small} sowie die Rückführung auf an Knoten verankerte Folgen sind Handbeweise, die nur
+von KI-Systemen geschrieben und geprüft wurden; nichts wurde in einem Beweisassistenten
+formalisiert, und kein Mensch hat irgendeinen Teil geprüft. Das exakte Programm ist eine einzelne
+Implementierung, abgeglichen mit zwei Gleitkommaprogrammen. Die Optimalität der Minima in
+Tabelle~\ref{tab:min} beruht auf einem Gleitkomma-Löser für ganzzahlige Optimierung (die
+aufgeführten Systeme selbst sind exakt); der Lauf für $65\le n\le124$ wurde unterbrochen und wird
+nicht berichtet. Die MathOverflow-Frage, der Artikel \cite{MPS} und die Dissertation
+\cite{EmanuelThesis} waren für uns nicht lesbar; ein Suchausschnitt von \cite{MPS} erwähnt ein
+Beispiel der ``length 47'' als bestes ``in this direction'', dessen Bedeutung wir nicht klären
+konnten. Eine untere Schranke oder ein Gewicht unter $0{,}987289$ könnte daher bereits bekannt
+sein.
+
+\section{Wissenschaftliche Bedeutung}
+Das Ergebnis beantwortet die gestellte Frage mit deutlichem Abstand negativ und ist die erste uns
+bekannte untere Schranke für das Gewicht eines IRDCS. Zusammen mit den neuen Beispielen grenzt es
+das Infimum auf ein Intervall der Länge $0{,}0049$ ein. Die Gewichtsmethode lässt sich direkt auf
+verwandte Probleme übertragen (ungerade Moduln, andere Einschränkungen), und die Bemerkung zeigt,
+wo ihre Grenze liegt.
+
+\section{Schlussfolgerung}
+Jedes IRDCS hat ein Gewicht von mindestens $0{,}98241$; ein Gewicht unter $0{,}98$ ist unmöglich.
+Das kleinste von uns gefundene Gewicht ist $0{,}987289$ ($n=45$). Die Bestimmung von $\inf H$
+erfordert ein Argument, das die Verschiedenheit der Moduln benutzt.
+
+\section{Reproduzierbarkeit}
+Dateien in diesem Verzeichnis: \texttt{weight-N240.txt}, \texttt{weight-chatgpt-N20.txt},
+\texttt{exact\_certificate.py}, \texttt{small\_d\_bound.py}, \texttt{chatgpt\_verifier.py},
+\texttt{certify.cpp}, \texttt{make\_weight.py}, \texttt{irdcs.py}, \texttt{lp\_relaxation.py},
+\texttt{minima-n11-64.txt}.
+{\small
+\begin{verbatim}
+python3 exact_certificate.py weight-N240.txt 50  # d >= 1/50: T*
+python3 small_d_bound.py weight-N240.txt 11/100  # d <= 0,11
+python3 chatgpt_verifier.py                      # ChatGPT, exakt
+clang++ -O3 -std=c++17 -pthread certify.cpp -o certify
+./certify weight-N240.txt 1.0001                 # Gleitkomma
+python irdcs.py solve 45                         # numpy, scipy
+python irdcs.py check 45 8:3 9:4 12:5 14:10 15:6 16:7 17:8 \
+       18:16 19:14 20:12 21:9 22:15 24:2 25:20 26:18 27:1
+\end{verbatim}}
+Umgebung: macOS arm64, Python 3.14 (Standardbibliothek für die exakten Programme; numpy 2.5 und
+SciPy mit HiGHS für \texttt{irdcs.py}, \texttt{lp\_relaxation.py}, \texttt{make\_weight.py}),
+Apple clang.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{MPS} G.~Myerson, J.~Poon, J.~Simpson, Incongruent restricted disjoint covering systems,
+\emph{Discrete Math.} 309 (2009), Nr.~13, 4428--4434.
+\href{https://doi.org/10.1016/j.disc.2009.02.002}{doi:10.1016/j.disc.2009.02.002} (Volltext nicht
+abgerufen; bibliografische Angaben aus dem Forschungsportal der Macquarie University).
+\bibitem{Emanuel} P.~R.~Emanuel, Odd incongruent restricted disjoint covering systems,
+\emph{Integers} 12A (2012), \#A8.
+\url{https://math.colgate.edu/~integers/a8self/a8self.pdf}
+\bibitem{EmanuelThesis} P.~R.~Emanuel, \emph{Covering Systems}, Dissertation, Macquarie
+University, 2011. \href{https://doi.org/10.25949/19441907}{doi:10.25949/19441907} (nicht
+abgerufen).
+\bibitem{OEIS} OEIS Foundation, Folge A123298, \url{https://oeis.org/A123298}.
+\bibitem{FK} Covering systems with the sum of the reciprocals of the moduli close to $1$,
+Preprint, \href{https://arxiv.org/abs/2407.15280}{arXiv:2407.15280} (2024; Autoren von uns
+nicht geprüft).
+\end{thebibliography}
+
+\end{document}

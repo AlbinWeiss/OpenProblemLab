@@ -14,15 +14,16 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - Daily automation: not set up (see `.research/README.md`).
 - LICENSE: not chosen (founder's decision).
 
-- **F1 IRDCS heft**: SOLUTION CANDIDATE — no IRDCS with H < 0.98 (H ≥ 0.98232); record
+- **F1 IRDCS heft**: SOLUTION CANDIDATE — no IRDCS with H < 0.98 (H ≥ 0.98241); record
   H = 0.987289 at n = 45. Both agents done: independent agent REPRODUCED with exact rationals (H ≥ 0.982417),
-  adversarial agent found no error. No paper yet.
+  adversarial agent found no error. Paper OPL-2026-002 (DE/EN) published.
 
 ## Next concrete steps
 
-0. **IRDCS**: (c) collect n = 65..124 minima (scratch/irdcs-65-124.txt); (d) write OPL-2026-002
-   (DE/EN), crediting the weight-function idea and first bound to Albin Weiß with ChatGPT;
-   (e) Albin to read the MathOverflow thread and, after checks, contact Gerry Myerson.
+0. **IRDCS**: (a) rerun n = 65..124 minima, writing each n to disk as it finishes (the first
+   batch lost its output); (b) Albin to read the MathOverflow thread and, after that, contact
+   Gerry Myerson; (c) try to use distinct moduli to push the lower bound beyond the LP limit
+   0.98244.
 
 1. **g_3(8).** New: g_3(8) ≤ 1368 via A_8 = {894} ∪ (A_7 + 894), certificate verified, not yet
    in a paper (see notes). Next: (a) search N < 1368 with wider / different families and local

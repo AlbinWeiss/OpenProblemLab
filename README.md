@@ -27,13 +27,13 @@ uncertain. Corrections are welcome via issues.
 | Problem | Field | Status | German PDF | English PDF |
 |---------|-------|--------|------------|-------------|
 | Exact value g₃(7) = 474 of the Erdős–Sárközy function (Erdős problem #817, OEIS A399720) | Mathematics · additive combinatorics | REPRODUCED, AI REVIEWED | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) | [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
-| No IRDCS has reciprocal sum below 0.98: lower bound H ≥ 0.98241 for all lengths; new smallest known value H = 0.987289 (n = 45) | Mathematics · covering systems | SOLUTION CANDIDATE · REPRODUCED, AI REVIEWED | – | – |
+| No incongruent restricted disjoint covering system has heft below 0.98: H ≥ 0.98241 for all lengths; new smallest known heft 0.987289 (n = 45) | Mathematics · covering systems | SOLUTION CANDIDATE · REPRODUCED, AI REVIEWED | [DE](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) | [EN](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) |
 
-The second entry has no paper yet; programs, weight functions and notes are in
-[Mathematics/IRDCS-Reciprocal-Sum](Mathematics/IRDCS-Reciprocal-Sum) and
-[.research/notes/irdcs-heft.md](.research/notes/irdcs-heft.md). The weight-function method and a
-first bound (0.9812385, `chatgpt_verifier.py`) were obtained by Albin Weiß with ChatGPT; the
-sharper bound, the exact minima and the second, independent certifier were produced here.
+The second entry (OPL-2026-002) answers a question reported to us as posed by G. Myerson on
+MathOverflow; we could not read that page, so the novelty of the bound is unconfirmed. The
+weight-function method and a first bound (0.9812385, `chatgpt_verifier.py`) were obtained by
+Albin Weiß with ChatGPT; the sharper bound, the exact minima and the second certifier were
+produced here.
 
 Note on the first entry: the value 474 had appeared one month earlier as an unreviewed,
 unjustified draft edit of the OEIS entry. The paper provides an independent determination with

@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{0.35em}\emergencystretch=4em\sloppy
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries No incongruent restricted disjoint covering\\[2pt] system has heft below $0.98$\par}
+\vspace{0.8em}
+{\large OpenProblemLab -- Publication OPL-2026-002}\\[0.4em]
+Albin Wei\ss{} -- Project Founder and Research Coordination\\
+OpenProblemLab -- AI-Assisted Scientific Research\\[0.4em]
+28 November 2026 \quad$\cdot$\quad Version 1.0\\[0.4em]
+\textbf{Status of the result:} SOLUTION CANDIDATE -- REPRODUCED, AI REVIEWED\\
+(computer-assisted proof; no formal verification, no external human review)\\
+\textbf{Status of the problem} (exact value of the infimum of the heft): OPEN
+\end{center}
+
+\noindent{\small This research was conducted as part of OpenProblemLab, a research initiative
+founded by Albin Wei\ss. Albin Wei\ss{} brought the question to the project and, working with
+ChatGPT (OpenAI), obtained the weight-function approach used here together with a first
+certificate, $H\ge 0.9812385$, including an exact verification program; both are reproduced and
+credited below. The sharper weight function, the exact minima for $n\le 64$, the second
+certification program and this text were produced by an AI system (Claude, Anthropic); separate
+AI agents attempted to refute the result and reproduced it independently. No human expert has
+checked the mathematics or the code.}
+
+\section{Abstract}
+An incongruent restricted disjoint covering system (IRDCS) of $[1,n]$ is a partition of
+$\{1,\dots,n\}$ into residue classes, each restricted to the interval and containing at least two
+of its elements, with pairwise distinct moduli \cite{MPS}. Its \emph{heft} is the sum of the
+reciprocals of the moduli. The smallest heft reported in the literature is $0.987952$
+\cite{EmanuelThesis,Emanuel}, and the question was raised whether a heft below $0.98$ is
+possible. We prove that it is not: every IRDCS has heft at least $0.98241$. The proof is a
+weight-function (linear-programming duality) argument; it reduces the claim to an inequality for
+one explicit piecewise linear function, which is verified by computer, once in exact rational
+arithmetic. The bound does not use that the moduli are distinct. We also compute, by integer
+programming, the minimum heft for every $n\le 64$ and find IRDCS of heft $0.987289$ ($n=45$),
+below the published value. The infimum of the heft is therefore in $[0.98241,\,0.98729]$; its
+exact value remains open.
+
+\section{Problem statement}
+\begin{definition}
+For integers $m\ge2$, $a$ and $n\ge1$ let $C(m,a)=\{x\in\{1,\dots,n\}: x\equiv a \pmod m\}$. An
+\emph{IRDCS of $[1,n]$} is a family $\{C(m_i,a_i)\}_{i=1}^k$ such that every $x\in\{1,\dots,n\}$
+lies in exactly one class, every class has at least two elements, and $m_1,\dots,m_k$ are
+pairwise distinct. Its \emph{heft} is $H=\sum_{i=1}^k 1/m_i$.
+\end{definition}
+This is the definition of Myerson, Poon and Simpson \cite{MPS} as restated by Emanuel
+\cite[Def.~1]{Emanuel}. IRDCS exist for $n=11$ and for all $n\ge17$ \cite{Emanuel,OEIS}; the two
+systems of length $11$ have heft $191/180\approx1.0611$ \cite{Emanuel}.
+
+\section{Open question}
+Is there an IRDCS with heft $H<0.98$? The question was brought to this project as an open problem
+posed by G.~Myerson on MathOverflow (reported to us as last updated in August 2026); we could not
+access that page and have not seen its wording. Independently of that source, the smallest heft
+we found documented is $0.987952$: Emanuel writes that ``there are IRDCS with heft as low as
+0.987952'' \cite{Emanuel}, citing his thesis \cite{EmanuelThesis}. We found no published lower
+bound on the heft (search on 28 November 2026).
+
+\section{Background}
+For covering systems of the integers, the sum of the reciprocals of the moduli of a disjoint
+covering is exactly $1$, and for distinct coverings it is at least $1$; recent work studies how
+close to $1$ it can be \cite{FK}. Restriction to an interval changes the picture: a class only
+needs to cover its points inside $[1,n]$, so the heft can drop below $1$, as the examples of
+Emanuel show. Emanuel \cite{Emanuel} also asks whether IRDCS with only odd moduli can have heft
+below $1$; that question is not addressed here.
+
+\section{Approach}
+\subsection{The weight principle}
+The idea, which we learned from the argument supplied by Albin Wei\ss{} (see the note before the abstract), is to give
+every point a weight so that no single class can carry much weight relative to $1/m$.
+
+\begin{lemma}[weight principle]\label{l:weight}
+Let $w:\mathbb R\to[0,\infty)$ be integrable, $w=0$ outside $[0,1]$, and let $T>0$ with
+\begin{equation}\label{e:cond}
+  g(x,d):=d\sum_{j\in\mathbb Z} w(x+jd)\ \le\ T
+\end{equation}
+for every $d\in(0,1)$ and every $x\in\mathbb R$ such that the progression $x+d\mathbb Z$ has at
+least two points in $[0,1]$. Then every partition of $\{1,\dots,n\}$ into arithmetic progressions
+$P_1,\dots,P_k$ with at least two terms and differences $m_1,\dots,m_k$ satisfies
+$\sum_i 1/m_i \ge \frac1T\int_0^1 w$. In particular every IRDCS has $H\ge \frac1T\int_0^1 w$.
+\end{lemma}
+\begin{proof}
+Fix $t\in[0,1)$ and put $y_x=(x-1+t)/n\in[0,1)$ for $x=1,\dots,n$. A class $P_i$ with difference
+$m_i$ has at least two elements, so $m_i\le n-1$, and $\{y_x:x\in P_i\}$ is a set of at least two
+points of the progression with difference $d_i=m_i/n\in(0,1)$ lying in $[0,1]$. The progression
+may contain further points of $[0,1]$ (for instance $y=1$ when $t=0$, or points from integers
+outside $P_i$ if $P_i$ is not a full residue class), but $w\ge0$, so
+$\sum_{x\in P_i} w(y_x)\le g/d_i\le Tn/m_i$. Summing over the partition,
+$\sum_{x=1}^n w(y_x)\le Tn\sum_i 1/m_i$. Integrating over $t\in[0,1)$ and using
+$\int_0^1 w\big(\tfrac{x-1+t}{n}\big)\,dt=n\int_{(x-1)/n}^{x/n}w$ gives
+$n\int_0^1 w\le Tn\sum_i1/m_i$.
+\end{proof}
+The lemma uses neither the distinctness of the moduli nor that the classes are full residue
+classes. Equivalently, any feasible $w$ is a dual solution of the linear-programming relaxation
+\begin{equation}\label{e:lp}
+ \mathrm{LP}(n)=\min\Big\{\sum_c \frac{y_c}{m_c}: y\ge0,\ \sum_{c\ni x}y_c=1\ \ (x=1,\dots,n)\Big\},
+\end{equation}
+$c$ ranging over all classes $C(m,a)$ with at least two elements, so the method can never prove
+more than $\inf_n \mathrm{LP}(n)$.
+
+\subsection{Choice of the weight}
+We take $w$ continuous and piecewise linear on $[0,1]$ with nodes $k/N$, $N=240$, and choose the
+node values by solving a linear program that maximises $\int w$ subject to \eqref{e:cond} imposed
+on a finite grid of $(x,d)$, then round down to $7$ decimals (file \texttt{weight-N240.txt}). The
+sampled constraints do not prove \eqref{e:cond}; the inequality is then verified for all $(x,d)$.
+ChatGPT's certificate uses the same principle with a symmetric weight on $N=20$ nodes and
+$\int w=1962477/2000000$ (file \texttt{weight-chatgpt-N20.txt}).
+
+\section{Results}
+\begin{lemma}[small steps]\label{l:small}
+Let $w\ge0$ be continuous and piecewise linear on $[0,1]$ with nodes $k/N$, $w=0$ outside, and let
+$I=\int_0^1w$ and $K$ the sum of the positive slope changes of $w$ on $\mathbb R$ (including those
+at $0$ and $1$). Then for all $x$ and $d>0$,
+\[ g(x,d)\le I+\tfrac d2\big(w(0)+w(1)\big)+\tfrac{d^2}{8}K. \]
+\end{lemma}
+\begin{proof}
+Let $f=w\cdot\mathbf 1_{[0,1]}$ on $\mathbb R$ and $L$ the piecewise linear interpolant of $f$ at
+the points $x+jd$, $j\in\mathbb Z$. Then $g(x,d)=\int_{\mathbb R}L$ and
+$g-I=\int(L-f)$, computed cell by cell between consecutive points; this error is linear in $f$.
+Write $f$ as a sum of ramps $s\,(t-c)_+$, one for each slope change $s$ of $w$ on $\mathbb R$, and
+of the two steps $w(0)\,\mathbf 1_{t\ge0}$ and $-w(1)\,\mathbf 1_{t>1}$. On cells without a kink
+or step the interpolation is exact. A ramp whose kink lies at relative position
+$\theta\in[0,1]$ of a cell of length $d$ contributes $s\,d^2\theta(1-\theta)/2$, which is at most
+$s\,d^2/8$ if $s>0$ and at most $0$ if $s<0$. For the step $h\mathbf 1_{t\ge0}$, $h\ge0$, on the
+cell $[p,p+d]\ni0$ we have $\int L=hd/2$ and $\int h\mathbf 1_{t\ge0}=h(p+d)\ge0$, so it
+contributes at most $hd/2$; for $-h\mathbf 1_{t>1}$ on the cell $[p,p+d]\ni1$ we have
+$\int L=-hd/2$ and $\int(-h\mathbf 1_{t>1})=-h(p+d-1)\ge-hd$, so again at most $hd/2$.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{t:main}
+Let $w$ be the weight in \texttt{weight-N240.txt}. Then \eqref{e:cond} holds with
+\[
+T^*=\frac{1094963298751227}{1094953600000000}=1.0000088577\ldots,
+\qquad \int_0^1 w=\frac{4715643823}{4800000000}=0.9824257964\ldots
+\]
+Consequently every IRDCS, of every length, has heft
+\[
+ H\ \ge\ \frac{\int_0^1 w}{T^*}\ =\ 0.98241709\ldots\ >\ 0.98 .
+\]
+\end{theorem}
+\begin{proof}[Evidence]
+\emph{Steps $d\le 0.11$.} Lemma~\ref{l:small} with $w(0)+w(1)=32767\cdot10^{-7}$ and
+$K=166593/15625$ gives $g\le 0.998732<T^*$ (exact computation, \texttt{small\_d\_bound.py}).
+
+\emph{Steps $d\ge 0.02$.} For fixed $d$ the function $x\mapsto g(x,d)$ is piecewise linear, so
+its maximum is attained where some point $x+jd$ is a node $k/N$ or an endpoint. With a point
+fixed at a node, $g$ is a quadratic polynomial in $d$ between consecutive values of $d$ at which
+another point crosses a node. The program \texttt{exact\_certificate.py} enumerates all nodes and
+all $3655$ such breakpoints in $[0.02,1]$ ($866\,214$ pieces) and maximises each quadratic exactly
+in rational arithmetic. The maximum is $T^*$, attained at $d=19104653/54747680\approx0.34896$
+with three points in $[0,1]$.
+
+The two ranges overlap, so $\sup g=T^*$, and Lemma~\ref{l:weight} applies.
+\end{proof}
+
+\begin{corollary}
+There is no IRDCS with heft below $0.98$. This holds even if moduli may repeat.
+\end{corollary}
+
+\begin{proposition}[ChatGPT certificate, confirmed]\label{p:gpt}
+The weight in \texttt{weight-chatgpt-N20.txt} satisfies \eqref{e:cond} with $T=1$; hence
+$H\ge 1962477/2000000=0.9812385$.
+\end{proposition}
+
+\begin{proposition}[minimum heft for $n\le 64$]\label{p:min}
+For $11\le n\le 64$ the minimum heft of an IRDCS of $[1,n]$ is as in Table~\ref{tab:min}
+(optimal according to the integer-programming solver; every listed system was checked exactly).
+In particular the IRDCS of $[1,45]$
+\[
+\begin{aligned}
+&3 \bmod 8,\ 4\bmod 9,\ 5\bmod 12,\ 10\bmod 14,\ 6\bmod 15,\ 7\bmod 16,\ 8\bmod 17,\ 16\bmod 18,\\
+&14\bmod 19,\ 12\bmod 20,\ 9\bmod 21,\ 15\bmod 22,\ 2\bmod 24,\ 20\bmod 25,\ 18\bmod 26,\ 1\bmod 27
+\end{aligned}
+\]
+has heft $3447503641/3491888400=0.9872891\ldots$, smaller than the value $0.987952$ reported in
+\cite{Emanuel}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl@{\qquad}rl}
+\toprule
+$n$ & $\min H$ & $n$ & $\min H$ & $n$ & $\min H$ & $n$ & $\min H$\\
+\midrule
+11 & 1.061111 & 26 & 0.996205 & 39 & 0.988657 & 52 & 0.988323\\
+17 & 1.012302 & 27 & 0.996205 & 40 & 0.988343 & 53 & 0.987933\\
+18 & 1.012302 & 28 & 0.989553 & 41 & 0.989216 & 54 & 0.987669\\
+19 & 1.003943 & 29 & 0.989553 & 42 & 0.988944 & 55 & 0.987995\\
+20 & 1.003943 & 30 & 0.989406 & 43 & 0.987951 & 56 & 0.988214\\
+21 & 0.996800 & 31 & 0.991297 & 44 & 0.988944 & 57 & 0.987481\\
+22 & 0.996800 & 32 & 0.992184 & 45 & \textbf{0.987289} & 58 & 0.987899\\
+23 & 0.996800 & 33 & 0.992184 & 46 & 0.988485 & 59 & 0.987904\\
+24 & 0.991306 & 34 & 0.988973 & 47 & 0.988704 & 60 & 0.987524\\
+25 & 0.996205 & 35 & 0.990813 & 48 & 0.988387 & 61 & 0.987568\\
+   &          & 36 & 0.990561 & 49 & 0.988320 & 62 & 0.987588\\
+   &          & 37 & 0.990192 & 50 & 0.988021 & 63 & 0.987469\\
+   &          & 38 & 0.989847 & 51 & 0.987959 & 64 & 0.987469\\
+\bottomrule
+\end{tabular}
+\caption{Minimum heft of an IRDCS of $[1,n]$, rounded to six decimals; none exists for
+$n\le10$ and $12\le n\le16$. Exact fractions and systems: \texttt{minima-n11-64.txt},
+\texttt{irdcs.py}.}\label{tab:min}
+\end{table}
+
+\begin{remark}
+(i) The minimum for $n=43$, $0.9879515$, agrees with the published $0.987952$ to the stated
+precision. (ii) The relaxation \eqref{e:lp} gives $\mathrm{LP}(n)=0.98571$ ($n=17$), $0.98250$
+($n=45$), $0.982468$ ($n=100,200$), $0.982447$ ($n=300$), and $\min_{4\le n\le330}\mathrm{LP}(n)
+=0.982440$ ($n=296$). Theorem~\ref{t:main} is within $3\cdot10^{-5}$ of what the weight method can
+give, so it cannot reach the true infimum if that is near $0.9873$; any further improvement of the
+lower bound must use that the moduli are distinct or that the cover is integral. (iii) The minima
+in Table~\ref{tab:min} do not decrease monotonically; for $n$ between $53$ and $64$ they stay near
+$0.9875$. We do not know whether $\inf H$ is attained.
+\end{remark}
+
+\section{Verification}
+All of the following was actually run on 28 November 2026.
+\begin{enumerate}\itemsep0pt
+\item \emph{ChatGPT certificate.} Its verifier (\texttt{chatgpt\_verifier.py}, exact rationals,
+standard library) passes: $1669$ intervals, maximum $10653976947/10654000000<1$, small-step bound
+$0.982068469$. We read the program and found its logic sound. Our own certifier
+(\texttt{certify.cpp}, below) independently certifies $g\le1$ for that weight.
+\item \emph{Our weight, first certificate.} \texttt{certify.cpp} proves $g\le 1.0001$ by the
+bound $|g-I|\le dV$ ($V$ the total variation of $w$ on $\mathbb R$) for $d\le0.00476$ and branch
+and bound with exact interval maxima of $w$ for larger $d$ ($2.15\cdot10^7$ boxes, double precision with a $10^{-9}$ margin), giving
+$H\ge0.982327$. It correctly fails on inputs whose supremum exceeds the threshold.
+\item \emph{Independent reproduction (separate AI agent, own programs, no access to ours).} The
+agent re-proved Lemma~\ref{l:weight}, derived Lemma~\ref{l:small}, wrote the exact program now
+included as \texttt{exact\_certificate.py}, obtained $T^*$ and $H\ge0.982417$, confirmed the
+value by $9\cdot10^7$ floating-point samples, recomputed $\mathrm{LP}(n)$ for several $n$ and
+enumerated actual IRDCS for $n\le25$. Verdict: reproduced, no discrepancy.
+\item \emph{Refutation attempt (separate AI agent).} The agent reviewed the lemma, the small-step
+bound and the floating-point safety of \texttt{certify.cpp} (true margin $\approx9\cdot10^{-5}$
+against rounding errors $\approx10^{-12}$), ran it at $-O0$ and $-O3$ with identical results,
+tested it on $60$ adversarial weight functions with known suprema (it never certified a threshold
+below the true supremum), computed $\mathrm{LP}(n)$ for all $4\le n\le330$ (all $\ge0.982440$),
+and checked in exact integer arithmetic, for every $n\le700$ and every class, the discrete form of
+\eqref{e:cond}, giving $H\ge0.98241729$ for $n\le700$ without any floating point. It found no
+error; it requested an input check ($w\ge0$) in \texttt{certify.cpp}, which was added.
+\item \emph{Minima.} Every system behind Table~\ref{tab:min} was checked with exact fractions
+(\texttt{irdcs.py check}); the $n=45$ system was re-checked with separate code. Independently,
+ChatGPT reported a construction with heft $0.987959481$ for $n=51$, which equals our minimum.
+\end{enumerate}
+
+\section{Limitations}
+The proof of Theorem~\ref{t:main} is computer-assisted. Lemmas~\ref{l:weight} and~\ref{l:small}
+and the reduction to node-anchored progressions are hand proofs written and checked only by AI
+systems; nothing has been formalised in a proof assistant and no human has checked any part. The
+exact program is a single implementation, cross-checked by two floating-point programs. The
+optimality of the minima in Table~\ref{tab:min} rests on a floating-point integer-programming
+solver (the listed systems themselves are exact); the run for $65\le n\le124$ was interrupted and
+is not reported. We could not read the MathOverflow question, the paper \cite{MPS} or the thesis
+\cite{EmanuelThesis}; a search snippet of \cite{MPS} mentions a ``length 47'' example as best
+found ``in this direction'', whose meaning we could not determine. A lower bound or a heft below
+$0.987289$ may therefore already be known.
+
+\section{Scientific significance}
+The result answers the stated question negatively with a clear margin and gives the first lower
+bound on the heft of an IRDCS known to us. Together with the new examples it confines the
+infimum to an interval of length $0.0049$. The weight method transfers directly to related
+problems (odd moduli, other restrictions), and the remark shows where its limit lies.
+
+\section{Conclusion}
+Every IRDCS has heft at least $0.98241$; heft below $0.98$ is impossible. The smallest heft we
+found is $0.987289$ ($n=45$). Determining $\inf H$ requires an argument that uses distinct
+moduli.
+
+\section{Reproducibility}
+Files in this directory: \texttt{weight-N240.txt}, \texttt{weight-chatgpt-N20.txt},
+\texttt{exact\_certificate.py}, \texttt{small\_d\_bound.py}, \texttt{chatgpt\_verifier.py},
+\texttt{certify.cpp}, \texttt{make\_weight.py}, \texttt{irdcs.py}, \texttt{lp\_relaxation.py},
+\texttt{minima-n11-64.txt}.
+{\small
+\begin{verbatim}
+python3 exact_certificate.py weight-N240.txt 50  # d >= 1/50: T*
+python3 small_d_bound.py weight-N240.txt 11/100  # d <= 0.11
+python3 chatgpt_verifier.py                      # ChatGPT, exact
+clang++ -O3 -std=c++17 -pthread certify.cpp -o certify
+./certify weight-N240.txt 1.0001                 # float certifier
+python irdcs.py solve 45                         # numpy, scipy
+python irdcs.py check 45 8:3 9:4 12:5 14:10 15:6 16:7 17:8 \
+       18:16 19:14 20:12 21:9 22:15 24:2 25:20 26:18 27:1
+\end{verbatim}}
+Environment: macOS arm64, Python 3.14 (standard library for the exact programs; numpy 2.5 and
+SciPy with HiGHS for \texttt{irdcs.py}, \texttt{lp\_relaxation.py}, \texttt{make\_weight.py}),
+Apple clang.
+
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{MPS} G.~Myerson, J.~Poon, J.~Simpson, Incongruent restricted disjoint covering systems,
+\emph{Discrete Math.} 309 (2009), no.~13, 4428--4434.
+\href{https://doi.org/10.1016/j.disc.2009.02.002}{doi:10.1016/j.disc.2009.02.002} (full text not
+accessed; bibliographic data from the Macquarie University research portal).
+\bibitem{Emanuel} P.~R.~Emanuel, Odd incongruent restricted disjoint covering systems,
+\emph{Integers} 12A (2012), \#A8.
+\url{https://math.colgate.edu/~integers/a8self/a8self.pdf}
+\bibitem{EmanuelThesis} P.~R.~Emanuel, \emph{Covering Systems}, PhD thesis, Macquarie University,
+2011. \href{https://doi.org/10.25949/19441907}{doi:10.25949/19441907} (not accessed).
+\bibitem{OEIS} OEIS Foundation, Sequence A123298, \url{https://oeis.org/A123298}.
+\bibitem{FK} Covering systems with the sum of the reciprocals of the moduli close to $1$,
+preprint, \href{https://arxiv.org/abs/2407.15280}{arXiv:2407.15280} (2024; authors not verified
+by us).
+\end{thebibliography}
+
+\end{document}
