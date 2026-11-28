@@ -84,7 +84,7 @@ record hunting in 2026).
 
 | # | Problem | Open question | Evidence | Tier | T | V | Status |
 |---|---------|---------------|----------|------|---|---|--------|
-| F1 | Myerson: exact covers of {1..n} by truncated residue classes with distinct moduli | Partition {1..n} into residue classes (restricted to the interval), each with ≥ 2 elements, all moduli distinct; question concerns the sum of reciprocals of the moduli. **Statement incomplete** — text received 2026-11-28 was cut off before the actual question; MathOverflow thread (G. Myerson, said to be updated Aug 2026) not yet located by search. | not verified by us | small (a single example may settle an existence question) | ? | ? | CAND — needs link or full statement |
+| F1 | IRDCS heft (Myerson–Poon–Simpson systems): is H = Σ1/m < 0.98 possible? | **SOLUTION CANDIDATE: no.** H ≥ 0.98232 for all n (own weight + certifier); ChatGPT certificate H ≥ 0.9812385 verified two ways. New record H = 0.987289 (n = 45). inf H ∈ [0.98232, 0.98729] open. | 0.987952 from Emanuel (Integers 12A #A8, citing thesis); MathOverflow source not readable by us | small | – | – | ACTIVE — see notes/irdcs-heft.md |
 
 ## Notes
 

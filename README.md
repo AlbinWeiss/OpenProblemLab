@@ -28,6 +28,14 @@ uncertain. Corrections are welcome via issues.
 |---------|-------|--------|------------|-------------|
 | Exact value g₃(7) = 474 of the Erdős–Sárközy function (Erdős problem #817, OEIS A399720) | Mathematics · additive combinatorics | REPRODUCED, AI REVIEWED | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) | [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
 
+| No IRDCS has reciprocal sum below 0.98: lower bound H ≥ 0.98232 for all lengths; new smallest known value H = 0.987289 (n = 45) | Mathematics · covering systems | SOLUTION CANDIDATE (checks in progress) | – | – |
+
+The second entry has no paper yet; programs, weight functions and notes are in
+[Mathematics/IRDCS-Reciprocal-Sum](Mathematics/IRDCS-Reciprocal-Sum) and
+[.research/notes/irdcs-heft.md](.research/notes/irdcs-heft.md). The weight-function method and a
+first bound (0.9812385, `chatgpt_verifier.py`) were obtained by Albin Weiß with ChatGPT; the
+sharper bound, the exact minima and the second, independent certifier were produced here.
+
 Note on the first entry: the value 474 had appeared one month earlier as an unreviewed,
 unjustified draft edit of the OEIS entry. The paper provides an independent determination with
 certificate, uniqueness, and reproducible code; it does not claim priority for the number.
@@ -37,9 +45,9 @@ certificate, uniqueness, and reproducible code; it does not claim priority for t
 | | |
 |---|---|
 | Open problems identified and catalogued | 37 |
-| Problems actively investigated | 1 |
+| Problems actively investigated | 2 |
 | Relevant partial results | 1 |
-| Candidate complete solutions of a catalogued problem | 0 |
+| Candidate complete solutions of a catalogued problem | 1 |
 | Formally or externally verified results | 0 |
 
 "Partial result" because exact values of g₃(n) for n ≥ 8 remain open; the single value g₃(7)

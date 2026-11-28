@@ -14,7 +14,16 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - Daily automation: not set up (see `.research/README.md`).
 - LICENSE: not chosen (founder's decision).
 
+- **F1 IRDCS heft**: SOLUTION CANDIDATE — no IRDCS with H < 0.98 (H ≥ 0.98232); record
+  H = 0.987289 at n = 45. Adversarial + independent agents were still running when this was
+  written; their verdicts must be added to notes/irdcs-heft.md and the log. No paper yet.
+
 ## Next concrete steps
+
+0. **IRDCS**: (a) record the two agents' verdicts; (b) exact-rational certificate for our own
+   weight; (c) collect n = 65..124 minima (scratch/irdcs-65-124.txt); (d) write OPL-2026-002
+   (DE/EN), crediting the weight-function idea and first bound to Albin Weiß with ChatGPT;
+   (e) Albin to read the MathOverflow thread and, after checks, contact Gerry Myerson.
 
 1. **g_3(8).** New: g_3(8) ≤ 1368 via A_8 = {894} ∪ (A_7 + 894), certificate verified, not yet
    in a paper (see notes). Next: (a) search N < 1368 with wider / different families and local
@@ -24,8 +33,6 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 2. **Report g_3(7).** Founder decides whether to comment on the OEIS draft for A399720 (it lists
    474 without justification; we can supply witness, uniqueness and code) — needs an OEIS account,
    so a human step.
-3. **F1 (Myerson, MathOverflow).** Statement arrived truncated; need link or full text, then
-   status check and search.
 4. **S2 (A402186, h(n))**: SAT search for the first n with h(n) = 7. Check the OEIS history page
    for pending drafts first.
 5. **First medical problem.** Best tractability: D5 (tumour growth-law identifiability on the
