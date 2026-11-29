@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
+Last updated: 2026-11-29 (run OPL-RUN-2026-11-29-03)
 
 ## State
 
@@ -21,7 +21,8 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - **Repository layout (2026-11-29):** per problem only the two PDFs plus `source/`; run logs and
   the daily log are no longer versioned (`.research/log/` stays local). README is bilingual with
   one status table.
-- **S2 Erdős #160**: GELÖST (KI-geprüft) — h(54) = 7, paper OPL-2026-003. Founder may submit the
+- **S2 Erdős #160**: GELÖST (KI-geprüft) — h(n) = 7 for 54 ≤ n ≤ 74, paper OPL-2026-003 v2.2;
+  conjecture h(75) = 8 (open). Founder may submit the
   term to OEIS A402186 (needs an OEIS account; cite witness colouring and method).
 
 - **Paper standard (2026-11-29):** all three papers rewritten as version 2.0 — short note only,
@@ -30,6 +31,17 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
   papers against this standard in every run.
 
 ## Next concrete steps
+
+**Priority from 2026-11-29: formal work before more computation.** Candidates:
+- g_3: the translate construction {m} ∪ (A + m) (it produced A_8 from A_7 and the n = 5 extremal
+  set from the n = 4 one): characterise the admissible m, find a general upper bound better than
+  3·g_3(n), or prove none exists; explain why the extremal sets cluster near the maximum.
+- h(n): hand proofs of the small jumps (h(4) = 3, h(13) = 4) and a structural lemma that could
+  shorten the (54,6) case analysis; relation to 3-AP-free sets on the middle half (see thread).
+- IRDCS: a closed-form weight function with a hand-checkable proof (even with a weaker constant),
+  and an argument that uses distinct moduli to beat the LP limit 0.98244.
+- Lean formalisation of the three weight-principle / extension lemmas.
+
 
 0. **IRDCS**: (a) rerun n = 65..124 minima, writing each n to disk as it finishes (the first
    batch lost its output); (b) Albin to read the MathOverflow thread and, after that, contact

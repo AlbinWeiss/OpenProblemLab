@@ -3,14 +3,14 @@
 
 \begin{document}
 
-\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{2.1}
+\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{2.2}
 
 \oplstatus{$h(54)=7$. Upper bound by an explicit colouring; lower bound by an exhaustive case analysis decided by SAT solvers, carried out twice with independent programs.}{Further values of $h(n)$; no machine-checkable proof certificate yet.}
 
 \begin{oplkey}
 \textbf{$h(54)=7$.} The numbers $1,\dots,54$ cannot be coloured with six colours so that every
 four-term arithmetic progression shows at least three colours; with seven colours it is possible.
-This is the 54th term of OEIS A402186, which listed 53 terms, and the first $n$ with $h(n)=7$.
+This is the 54th term of OEIS A402186, which listed 53 terms, and the first $n$ with $h(n)=7$. Moreover $h(n)=7$ for all $54\le n\le74$.
 \end{oplkey}
 
 \begin{oplnote}
@@ -163,6 +163,23 @@ with every case refuted (Table~\ref{tab:run}); apply Proposition~\ref{p:tree}.
 ($442$ progressions checked).
 \end{proof}
 
+\begin{proposition}\label{p:more}
+$h(n)=7$ for all $54\le n\le74$. An admissible $7$-colouring of $1,\dots,74$ is
+\begin{center}\footnotesize\ttfamily
+6 3 5 6 2 1 4 0 1 5 0 6 2 6 5 4 3 5 4 0 4 1 0 0 6 2 3 3 1 5 5 2 1 1 6 2 5\\
+5 6 4 0 4 3 3 2 0 1 4 0 4 1 1 3 6 5 6 2 5 6 0 0 5 4 1 4 2 2 6 3 3 4 0 2 3
+\end{center}
+\end{proposition}
+\begin{proof}
+The displayed colouring shows at least three colours on each of the $876$ four-term progressions
+in $\{1,\dots,74\}$ (checked from the definition). Its restriction to $\{1,\dots,n\}$ is admissible
+for every $n\le74$, so $h(n)\le7$; and $h(n)\ge h(54)=7$ by monotonicity and Theorem~\ref{t:main}.
+\end{proof}
+The colouring was found by a tabu local search (\texttt{localsearch.cpp}). The same search found
+no admissible $7$-colouring of $1,\dots,75$ within ten minutes on ten threads, which proves
+nothing; but run with $6$ and with $5$ colours it stops exactly at the known thresholds $53$ and
+$35$. We therefore conjecture $h(75)=8$.
+
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrrr}
@@ -184,7 +201,7 @@ and $622$ splits; no case was satisfiable.}\label{tab:run}
 \toprule
 colours $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
 \midrule
-largest $n$ with an admissible $k$-colouring & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 54$\\
+largest $n$ with an admissible $k$-colouring & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 74$\\
 \bottomrule
 \end{tabular}
 \end{center}

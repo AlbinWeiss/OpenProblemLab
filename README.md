@@ -68,16 +68,18 @@
 
 → im selben Paper wie Nr. 3 · *same paper as no. 3*
 
-### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(54)
-*Erdős problem #160 — colourings of arithmetic progressions, h(54)*
+### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(54) bis h(74)
+*Erdős problem #160 — colourings of arithmetic progressions, h(54) to h(74)*
 
 ![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square) ![29.11.2026](https://img.shields.io/badge/29.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
-> **Gefunden: h(54) = 7.** Die Zahlen 1 bis 54 lassen sich nicht mit 6 Farben so färben, dass
-> jede viergliedrige arithmetische Folge mindestens 3 Farben enthält; mit 7 Farben geht es.
-> Bekannt waren die Werte bis h(53) = 6.
+> **Gefunden: h(n) = 7 für alle n von 54 bis 74** – 21 neue Werte der Folge. Die Zahlen 1 bis 54
+> lassen sich nicht mit 6 Farben so färben, dass jede viergliedrige arithmetische Folge mindestens
+> 3 Farben enthält; mit 7 Farben geht es bis mindestens 74. Bekannt waren die Werte bis h(53) = 6.
+> Vermutung: h(75) = 8.
 >
-> *Found: h(54) = 7 — the first number that needs seven colours. Values up to h(53) = 6 were known.*
+> *Found: h(n) = 7 for all n from 54 to 74 — 21 new terms. Six colours fail at 54; seven colours
+> suffice up to at least 74. Values up to h(53) = 6 were known. Conjecture: h(75) = 8.*
 
 → [Paper Deutsch](Mathematics/Erdos-160-AP-Colorings/Research-DE.pdf) · [Paper English](Mathematics/Erdos-160-AP-Colorings/Research-EN.pdf) · [Programme](Mathematics/Erdos-160-AP-Colorings/source)
 

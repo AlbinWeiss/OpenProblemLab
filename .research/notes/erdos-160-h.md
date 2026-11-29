@@ -86,3 +86,10 @@ values. Novelty of h(54) = 7 stands as far as visible. Paper 2.1 cites this.
 
 `extend7.py`: admissible 7-colourings found and checked for every n = 55..72 (see
 scratch/h160/k7.txt), so h(n) = 7 for 54 ≤ n ≤ 72 at least. Search continues.
+
+## h(n) = 7 for 54 ≤ n ≤ 74 (2026-11-29)
+
+`localsearch.cpp` (tabu search): admissible 7-colouring of 1..74, checked with the independent
+checker; none found for n = 75 in 600 s × 10 threads. Control: with 6 colours the search stops
+exactly at 53, with 5 at 35. Conjecture h(75) = 8 — would need a (75,7) UNSAT proof, far harder
+than (54,6). In paper 2.2 as Proposition. **Per Rechnung entschieden, nicht formal.**

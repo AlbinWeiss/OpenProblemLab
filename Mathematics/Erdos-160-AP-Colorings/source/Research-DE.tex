@@ -3,14 +3,14 @@
 
 \begin{document}
 
-\opltitle{Die erste Zahl, die sieben Farben braucht: $h(54)=7$ im Erd\H{o}s-Problem \#160}{OPL-2026-003}{29.~November 2026}{2.1}
+\opltitle{Die erste Zahl, die sieben Farben braucht: $h(54)=7$ im Erd\H{o}s-Problem \#160}{OPL-2026-003}{29.~November 2026}{2.2}
 
 \oplstatus{$h(54)=7$. Obere Schranke durch eine explizite Färbung; untere Schranke durch eine erschöpfende Fallunterscheidung, entschieden mit SAT-Lösern und zweimal mit unabhängigen Programmen durchgeführt.}{Weitere Werte von $h(n)$; noch kein maschinenprüfbares Beweiszertifikat.}
 
 \begin{oplkey}
 \textbf{$h(54)=7$.} Die Zahlen $1,\dots,54$ lassen sich nicht so mit sechs Farben färben, dass jede
 viergliedrige arithmetische Folge mindestens drei Farben zeigt; mit sieben Farben ist es möglich.
-Dies ist das 54.~Glied der OEIS-Folge A402186, die 53 Glieder aufführte, und das erste $n$ mit $h(n)=7$.
+Dies ist das 54.~Glied der OEIS-Folge A402186, die 53 Glieder aufführte, und das erste $n$ mit $h(n)=7$. Außerdem gilt $h(n)=7$ für alle $54\le n\le74$.
 \end{oplkey}
 
 \begin{oplnote}
@@ -162,6 +162,24 @@ damit, dass jeder Fall widerlegt war (Tabelle~\ref{tab:run}); man wende Proposit
 ($442$ Folgen geprüft).
 \end{proof}
 
+\begin{proposition}\label{p:more}
+Es gilt $h(n)=7$ für alle $54\le n\le74$. Eine zulässige $7$-Färbung von $1,\dots,74$ ist
+\begin{center}\footnotesize\ttfamily
+6 3 5 6 2 1 4 0 1 5 0 6 2 6 5 4 3 5 4 0 4 1 0 0 6 2 3 3 1 5 5 2 1 1 6 2 5\\
+5 6 4 0 4 3 3 2 0 1 4 0 4 1 1 3 6 5 6 2 5 6 0 0 5 4 1 4 2 2 6 3 3 4 0 2 3
+\end{center}
+\end{proposition}
+\begin{proof}
+Die angegebene Färbung zeigt auf jeder der $876$ viergliedrigen arithmetischen Folgen in
+$\{1,\dots,74\}$ mindestens drei Farben (geprüft anhand der Definition). Ihre Einschränkung auf
+$\{1,\dots,n\}$ ist für jedes $n\le74$ zulässig, also $h(n)\le7$; und $h(n)\ge h(54)=7$ wegen der
+Monotonie und Satz~\ref{t:main}.
+\end{proof}
+Die Färbung wurde mit einer lokalen Tabu-Suche gefunden (\texttt{localsearch.cpp}). Dieselbe Suche
+fand innerhalb von zehn Minuten auf zehn Threads keine zulässige $7$-Färbung von $1,\dots,75$, was
+nichts beweist; mit $6$ bzw.\ $5$ Farben endet sie jedoch genau an den bekannten Schwellen $53$
+und $35$. Wir vermuten daher $h(75)=8$.
+
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrrr}
@@ -183,7 +201,7 @@ und $622$ Aufspaltungen; kein Fall war erfüllbar.}\label{tab:run}
 \toprule
 Farben $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
 \midrule
-größtes $n$ mit einer zulässigen $k$-Färbung & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 54$\\
+größtes $n$ mit einer zulässigen $k$-Färbung & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 74$\\
 \bottomrule
 \end{tabular}
 \end{center}
