@@ -1,38 +1,25 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{lmodern,microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-\setlength{\parskip}{0.35em}\emergencystretch=4em
+\usepackage[en]{../../../assets/opl}
 
 \begin{document}
 
-\begin{center}
-{\LARGE\bfseries The exact value $g_3(7)=474$ of the\\[2pt] Erd\H{o}s--S\'ark\"ozy function\par}
-\vspace{0.8em}
-{\large OpenProblemLab -- Publication OPL-2026-001}\\[0.4em]
-Albin Wei\ss{} -- Project Founder and Research Coordination\\
-OpenProblemLab -- AI-Assisted Scientific Research\\[0.4em]
-28 November 2026 \quad$\cdot$\quad Version 1.1\\[0.4em]
-\textbf{Status of the result:} REPRODUCED, AI REVIEWED (no formal proof, no external human review)\\
-\textbf{Status of the problem} (exact values of $g_3(n)$, $n\ge 8$): OPEN
-\end{center}
+\opltitle{The exact value $g_3(7)=474$ of the Erd\H{o}s--S\'ark\"ozy function}{OPL-2026-001}{28 November 2026}{1.2}
 
-\noindent{\small This research was conducted as part of OpenProblemLab, a research initiative
+\oplstatus{REPRODUCED, AI REVIEWED (no formal proof, no external human review)}{exact values of $g_3(n)$ for $n\ge 8$: OPEN}
+
+\begin{oplkey}
+\textbf{$g_3(7)=474$.} The set $\{302,409,447,459,465,466,474\}$ is the only $7$-element set with maximum $474$ whose $3^7$ sums $\sum c_ia_i$, $c_i\in\{0,1,2\}$, are pairwise distinct, and no such set has a smaller maximum. Previously known: $419\le g_3(7)\le 504$.
+\end{oplkey}
+
+\begin{oplnote}
+This research was conducted as part of OpenProblemLab, a research initiative
 founded by Albin Wei\ss. Through the initiation and organization of the AI-assisted research
 process, Albin Wei\ss{} advanced the investigation of the research question and the development
 and evaluation of potential solutions. The scientific analysis --- choice of problem, algorithm,
 programs, computations, checks and this text --- was carried out by an AI system (Claude,
 Anthropic) with separate AI agents for refutation and for independent reproduction. No human
-has checked the mathematics or the code.}
+has checked the mathematics or the code.
+\end{oplnote}
 
 \section{Abstract}
 Let $g_3(n)$ be the least $N$ such that $\{1,\dots,N\}$ contains an $n$-element set whose
@@ -214,7 +201,7 @@ python3 verify.py check 302 409 447 459 465 466 474
 Environment: Apple clang (macOS, arm64), 10 cores; $N=419..473$ took about 30 minutes of wall
 time, one value of $N$ between 13 and 60 seconds; Python 3.14. The search is deterministic.
 
-\begin{thebibliography}{9}\itemsep0pt
+\begin{thebibliography}{9}\small
 \bibitem{ES} P.~Erd\H{o}s, A.~S\'ark\"ozy, Arithmetic progressions in subset sums,
 \emph{Discrete Math.} 102 (1992), 249--264. \href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
 \bibitem{Korsky} S.~Korsky, Arithmetic Progression-Free Subset-Sum Sets, preprint,

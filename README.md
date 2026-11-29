@@ -19,6 +19,7 @@
 ## Ergebnisse · Results
 
 ### 1 · Erdős-Problem #817 — der Wert g₃(7)
+*Erdős problem #817 — the value g₃(7)*
 
 ![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square)
 
@@ -30,6 +31,7 @@
 → [Paper Deutsch](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [Paper English](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
 
 ### 2 · Erdős-Problem #817 — der Wert g₃(8)
+*Erdős problem #817 — the value g₃(8)*
 
 ![SCHRANKE VERBESSERT](https://img.shields.io/badge/SCHRANKE%20VERBESSERT%20%C2%B7%20BOUND%20IMPROVED-1f6feb?style=flat-square)
 
@@ -41,6 +43,7 @@
 → noch kein Paper · *no paper yet* · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
 
 ### 3 · Überdeckungssysteme (IRDCS) — Kehrwertsumme unter 0,98?
+*Covering systems (IRDCS) — can the reciprocal sum be below 0.98?*
 
 ![GELÖST: NEIN](https://img.shields.io/badge/GEL%C3%96ST%3A%20NEIN%20%C2%B7%20SOLVED%3A%20NO-2ea44f?style=flat-square) ![Kandidat, KI-geprüft](https://img.shields.io/badge/Kandidat%2C%20KI--gepr%C3%BCft%20%C2%B7%20candidate%2C%20AI--checked-6e7781?style=flat-square)
 
@@ -51,6 +54,7 @@
 → [Paper Deutsch](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) · [Paper English](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) · [Programme](Mathematics/IRDCS-Reciprocal-Sum/source)
 
 ### 4 · Überdeckungssysteme (IRDCS) — kleinste bekannte Kehrwertsumme
+*Covering systems (IRDCS) — smallest known reciprocal sum*
 
 ![REKORD VERBESSERT](https://img.shields.io/badge/REKORD%20VERBESSERT%20%C2%B7%20RECORD%20IMPROVED-1f6feb?style=flat-square)
 
@@ -62,6 +66,7 @@
 → im selben Paper wie Nr. 3 · *same paper as no. 3*
 
 ### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(n)
+*Erdős problem #160 — colourings of arithmetic progressions, h(n)*
 
 ![IN ARBEIT](https://img.shields.io/badge/IN%20ARBEIT%20%C2%B7%20IN%20PROGRESS-d97706?style=flat-square)
 

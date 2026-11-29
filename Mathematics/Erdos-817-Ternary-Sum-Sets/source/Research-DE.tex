@@ -1,40 +1,26 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[ngerman]{babel}
-\usepackage{lmodern,microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Satz}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Bemerkung}
-\setlength{\parskip}{0.35em}\emergencystretch=4em
+\usepackage[de]{../../../assets/opl}
 
 \begin{document}
 
-\begin{center}
-{\LARGE\bfseries Der exakte Wert $g_3(7)=474$ der\\[2pt] Erd\H{o}s--S\'ark\"ozy-Funktion\par}
-\vspace{0.8em}
-{\large OpenProblemLab -- Publikation OPL-2026-001}\\[0.4em]
-Albin Wei\ss{} -- Projektinitiator und Forschungskoordination\\
-OpenProblemLab -- KI-gestützte wissenschaftliche Forschung\\[0.4em]
-28. November 2026 \quad$\cdot$\quad Version 1.1\\[0.4em]
-\textbf{Status des Ergebnisses:} REPRODUCED, AI REVIEWED (kein formaler Beweis, keine externe
-menschliche Prüfung)\\
-\textbf{Status des Problems} (exakte Werte von $g_3(n)$, $n\ge 8$): OPEN
-\end{center}
+\opltitle{Der exakte Wert $g_3(7)=474$ der Erd\H{o}s--S\'ark\"ozy-Funktion}{OPL-2026-001}{28. November 2026}{1.2}
 
-\noindent{\small Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
+\oplstatus{REPRODUCED, AI REVIEWED (kein formaler Beweis, keine externe menschliche Prüfung)}{exakte Werte von $g_3(n)$ für $n\ge 8$: OPEN}
+
+\begin{oplkey}
+\textbf{$g_3(7)=474$.} Die Menge $\{302,409,447,459,465,466,474\}$ ist die einzige $7$-elementige Menge mit Maximum $474$, deren $3^7$ Summen $\sum c_ia_i$, $c_i\in\{0,1,2\}$, paarweise verschieden sind, und keine solche Menge hat ein kleineres Maximum. Bisher bekannt: $419\le g_3(7)\le 504$.
+\end{oplkey}
+
+\begin{oplnote}
+Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
 Forschungsinitiative OpenProblemLab. Albin Wei\ss{} hat durch die Initiierung und Organisation
 des KI-gestützten Forschungsprozesses die Untersuchung der Fragestellung sowie die Entwicklung
 und Überprüfung möglicher Lösungsansätze vorangetrieben. Die wissenschaftliche Analyse ---
 Problemauswahl, Algorithmus, Programme, Berechnungen, Prüfungen und dieser Text --- wurde von
 einem KI-System (Claude, Anthropic) durchgeführt, mit getrennten KI-Agenten für den
 Widerlegungsversuch und für die unabhängige Reproduktion. Kein Mensch hat die Mathematik oder
-den Programmcode geprüft.}
+den Programmcode geprüft.
+\end{oplnote}
 
 \section{Zusammenfassung}
 Sei $g_3(n)$ das kleinste $N$, für das $\{1,\dots,N\}$ eine $n$-elementige Menge enthält, deren
@@ -229,7 +215,7 @@ Umgebung: Apple clang (macOS, arm64), 10 Kerne; $N=419..473$ benötigte etwa 30 
 Laufzeit, ein einzelnes $N$ zwischen 13 und 60 Sekunden; Python 3.14. Die Suche ist
 deterministisch.
 
-\begin{thebibliography}{9}\itemsep0pt
+\begin{thebibliography}{9}\small
 \bibitem{ES} P.~Erd\H{o}s, A.~S\'ark\"ozy, Arithmetic progressions in subset sums,
 \emph{Discrete Math.} 102 (1992), 249--264. \href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
 \bibitem{Korsky} S.~Korsky, Arithmetic Progression-Free Subset-Sum Sets, Preprint,

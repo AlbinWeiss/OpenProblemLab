@@ -1,0 +1,162 @@
+% OpenProblemLab paper style. One style for every paper, German and English.
+%
+%   \documentclass[11pt,a4paper]{article}
+%   \usepackage[de]{../../../assets/opl}      % or [en]
+%   \begin{document}
+%   \opltitle{Title}{OPL-2026-00N}{date}{version}
+%   \oplstatus{status of the result}{status of the problem}
+%   \begin{oplkey} one or two sentences: what was found \end{oplkey}
+%   \begin{oplnote} attribution / AI transparency note \end{oplnote}
+%   \section{...} ...
+%
+% Build inside source/ with pdflatex (twice), move the PDF one level up.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{opl}[2026/11/29 OpenProblemLab paper style]
+
+\newif\ifopl@de \opl@defalse
+\DeclareOption{de}{\opl@detrue}
+\DeclareOption{en}{\opl@defalse}
+\ProcessOptions\relax
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\ifopl@de \RequirePackage[ngerman]{babel} \else \RequirePackage[english]{babel} \fi
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage[scaled=1.0]{XCharter}
+\RequirePackage[charter,vvarbb]{newtxmath}
+\RequirePackage[scaled=0.95]{sourcesanspro}
+\RequirePackage[scaled=0.88]{inconsolata}
+\RequirePackage{microtype}
+\RequirePackage[a4paper,left=2.5cm,right=2.5cm,top=2.6cm,bottom=2.8cm,headsep=0.9cm]{geometry}
+\RequirePackage{xcolor,booktabs,enumitem,titlesec,fancyhdr,caption}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{hyperref}
+
+% ---- colours (same family as the repository banner) -------------------------------------------
+\definecolor{oplnavy}{HTML}{123A63}
+\definecolor{oplteal}{HTML}{0F6B6B}
+\definecolor{oplorange}{HTML}{E8743B}
+\definecolor{oplink}{HTML}{1F2933}
+\definecolor{oplgrey}{HTML}{5F6B7A}
+\definecolor{oplpaleblue}{HTML}{EEF4FA}
+\definecolor{oplpaleteal}{HTML}{EAF5F3}
+\definecolor{oplpalegrey}{HTML}{F4F5F7}
+\definecolor{oplpaleorange}{HTML}{FDF1EA}
+
+\color{oplink}
+\hypersetup{colorlinks=true,linkcolor=oplnavy,citecolor=oplteal,urlcolor=oplteal}
+
+% ---- text layout -------------------------------------------------------------------------------
+\linespread{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.1em minus 0.05em}
+\emergencystretch=4em
+\sloppy
+\raggedbottom
+\setlist{itemsep=0.25em,topsep=0.3em,parsep=0pt,leftmargin=1.6em}
+
+% ---- words that differ by language -------------------------------------------------------------
+\ifopl@de
+  \newcommand{\opl@pub}{Publikation}
+  \newcommand{\opl@role}{Projektinitiator und Forschungskoordination}
+  \newcommand{\opl@tag}{KI-gestützte wissenschaftliche Forschung}
+  \newcommand{\opl@res}{Status des Ergebnisses}
+  \newcommand{\opl@prob}{Status des Problems}
+  \newcommand{\opl@key}{Ergebnis auf einen Blick}
+  \newcommand{\opl@about}{Zur Entstehung dieser Arbeit}
+  \newcommand{\opl@page}{Seite}
+\else
+  \newcommand{\opl@pub}{Publication}
+  \newcommand{\opl@role}{Project Founder and Research Coordination}
+  \newcommand{\opl@tag}{AI-Assisted Scientific Research}
+  \newcommand{\opl@res}{Status of the result}
+  \newcommand{\opl@prob}{Status of the problem}
+  \newcommand{\opl@key}{Result at a glance}
+  \newcommand{\opl@about}{About this work}
+  \newcommand{\opl@page}{Page}
+\fi
+
+% ---- title block -------------------------------------------------------------------------------
+\newcommand{\opl@number}{}
+\newcommand{\opltitle}[4]{% title, number, date, version
+  \renewcommand{\opl@number}{#2}%
+  \thispagestyle{oplfirst}%
+  \begingroup
+  {\color{oplorange}\rule{2.2cm}{2.2pt}}\par\vspace{0.35em}
+  {\sffamily\small\bfseries\color{oplteal}\MakeUppercase{OpenProblemLab}\quad\textbullet\quad
+   \opl@pub\ #2}\par\vspace{0.55em}
+  {\sffamily\bfseries\fontsize{21}{26}\selectfont\color{oplnavy}\raggedright #1\par}
+  \vspace{0.8em}
+  {\sffamily\small\color{oplink}\textbf{Albin Wei\ss}\ \textendash\ \opl@role\par}
+  {\sffamily\small\color{oplgrey}OpenProblemLab\ \textendash\ \opl@tag\quad\textbullet\quad #3\quad
+   \textbullet\quad Version #4\par}
+  \vspace{0.7em}
+  \endgroup}
+
+\newcommand{\oplstatus}[2]{% result status, problem status
+  \begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=oplpalegrey,arc=2pt,
+      left=9pt,right=9pt,top=6pt,bottom=6pt,fontupper=\sffamily\small]
+    \textbf{\color{oplnavy}\opl@res:}\ #1\par\vspace{0.25em}
+    \textbf{\color{oplnavy}\opl@prob:}\ #2
+  \end{tcolorbox}}
+
+\newtcolorbox{oplkey}{enhanced,breakable,boxrule=0pt,frame hidden,colback=oplpaleteal,arc=2pt,
+  borderline west={3pt}{0pt}{oplteal},left=11pt,right=9pt,top=7pt,bottom=7pt,
+  title={\opl@key},fonttitle=\sffamily\bfseries\small\color{oplteal},
+  colbacktitle=oplpaleteal,coltitle=oplteal,toptitle=6pt,bottomtitle=0pt,titlerule=0pt}
+
+\newtcolorbox{oplnote}{enhanced,breakable,boxrule=0pt,frame hidden,colback=white,arc=0pt,
+  borderline west={1.2pt}{0pt}{oplgrey!50},left=10pt,right=0pt,top=1pt,bottom=1pt,
+  fontupper=\small\color{oplgrey},
+  title={\opl@about},fonttitle=\sffamily\bfseries\footnotesize\color{oplgrey},
+  colbacktitle=white,coltitle=oplgrey,toptitle=0pt,bottomtitle=0pt,titlerule=0pt}
+
+% ---- headings ----------------------------------------------------------------------------------
+\titleformat{\section}{\sffamily\bfseries\Large\color{oplnavy}}{\color{oplorange}\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.5em}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{oplnavy}}{\color{oplteal}\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.3em}
+
+% ---- header and footer -------------------------------------------------------------------------
+\fancypagestyle{oplmain}{\fancyhf{}%
+  \fancyhead[L]{\sffamily\footnotesize\color{oplgrey}OpenProblemLab\ \textbullet\ \opl@number}%
+  \fancyfoot[C]{\sffamily\footnotesize\color{oplgrey}\opl@page\ \thepage}%
+  \renewcommand{\headrulewidth}{0.3pt}\renewcommand{\headrule}{\color{oplgrey!40}\hrule height 0.3pt}}
+\fancypagestyle{oplfirst}{\fancyhf{}%
+  \fancyfoot[C]{\sffamily\footnotesize\color{oplgrey}\opl@page\ \thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\pagestyle{oplmain}
+
+% ---- theorems ----------------------------------------------------------------------------------
+\newtheoremstyle{oplplain}{0pt}{0pt}{\itshape}{}{\sffamily\bfseries\color{oplnavy}}{.}{0.5em}{}
+\newtheoremstyle{opldef}{0pt}{0pt}{}{}{\sffamily\bfseries\color{oplteal}}{.}{0.5em}{}
+\newtheoremstyle{oplrem}{0.4em}{0.4em}{}{}{\sffamily\bfseries\color{oplgrey}}{.}{0.5em}{}
+\theoremstyle{oplplain}
+\ifopl@de \newtheorem{theorem}{Satz} \else \newtheorem{theorem}{Theorem} \fi
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\ifopl@de \newtheorem{corollary}[theorem]{Korollar} \else \newtheorem{corollary}[theorem]{Corollary} \fi
+\theoremstyle{opldef}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{oplrem}
+\ifopl@de \newtheorem{remark}[theorem]{Bemerkung} \else \newtheorem{remark}[theorem]{Remark} \fi
+
+\newcommand{\opl@thmbox}[2]{\tcolorboxenvironment{#1}{enhanced,breakable,boxrule=0pt,frame hidden,
+  colback=#2,arc=2pt,borderline west={3pt}{0pt}{oplnavy},left=11pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=0.9em,after skip=0.9em}}
+\opl@thmbox{theorem}{oplpaleblue}
+\opl@thmbox{lemma}{oplpaleblue}
+\opl@thmbox{proposition}{oplpaleblue}
+\opl@thmbox{corollary}{oplpaleblue}
+\tcolorboxenvironment{definition}{enhanced,breakable,boxrule=0pt,frame hidden,colback=oplpaleteal,
+  arc=2pt,borderline west={3pt}{0pt}{oplteal},left=11pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=0.9em,after skip=0.9em}
+
+\renewcommand{\qedsymbol}{\color{oplgrey}$\blacksquare$}
+
+% ---- tables, captions, code --------------------------------------------------------------------
+\captionsetup{font={small,sf},labelfont={bf,color=oplnavy},skip=0.6em}
+\renewcommand{\arraystretch}{1.12}
+\AtBeginEnvironment{verbatim}{\small\color{oplnavy}}
+\AtBeginDocument{\renewcommand{\refname}{\ifopl@de Quellen\else References\fi}}
+\endinput

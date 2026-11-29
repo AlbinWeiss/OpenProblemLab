@@ -1,37 +1,18 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[ngerman]{babel}
-\usepackage{lmodern,microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Satz}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Korollar}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Bemerkung}
-\setlength{\parskip}{0.35em}\emergencystretch=4em\sloppy
+\usepackage[de]{../../../assets/opl}
 
 \begin{document}
 
-\begin{center}
-{\LARGE\bfseries Kein inkongruentes eingeschränktes disjunktes\\[2pt] Überdeckungssystem hat ein
-Gewicht unter $0{,}98$\par}
-\vspace{0.8em}
-{\large OpenProblemLab -- Publikation OPL-2026-002}\\[0.4em]
-Albin Wei\ss{} -- Projektinitiator und Forschungskoordination\\
-OpenProblemLab -- KI-gestützte wissenschaftliche Forschung\\[0.4em]
-28. November 2026 \quad$\cdot$\quad Version 1.1\\[0.4em]
-\textbf{Status des Ergebnisses:} SOLUTION CANDIDATE -- REPRODUCED, AI REVIEWED\\
-(computergestützter Beweis; keine formale Verifikation, keine externe menschliche Prüfung)\\
-\textbf{Status des Problems} (exakter Wert des Infimums des Gewichts): OPEN
-\end{center}
+\opltitle{Kein inkongruentes eingeschränktes disjunktes Überdeckungssystem hat ein Gewicht unter $0{,}98$}{OPL-2026-002}{28. November 2026}{1.2}
 
-\noindent{\small Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
+\oplstatus{SOLUTION CANDIDATE -- REPRODUCED, AI REVIEWED (computergestützter Beweis; keine formale Verifikation, keine externe menschliche Prüfung)}{exakter Wert des Infimums des Gewichts: OPEN}
+
+\begin{oplkey}
+\textbf{Nein.} Jedes inkongruente eingeschränkte disjunkte Überdeckungssystem beliebiger Länge hat ein Gewicht $H\ge 0{,}98241$; ein Gewicht unter $0{,}98$ ist unmöglich. Das kleinste gefundene Gewicht ist $0{,}987289$ (Länge $45$) und liegt unter dem veröffentlichten Wert $0{,}987952$. Das exakte Infimum liegt zwischen diesen beiden Zahlen und ist offen.
+\end{oplkey}
+
+\begin{oplnote}
+Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
 Forschungsinitiative OpenProblemLab. Albin Wei\ss{} hat die Fragestellung in das Projekt
 eingebracht und in Zusammenarbeit mit ChatGPT (OpenAI) den hier verwendeten Ansatz über
 Gewichtsfunktionen sowie ein erstes Zertifikat, $H\ge 0{,}9812385$, einschließlich eines exakten
@@ -39,7 +20,8 @@ Prüfprogramms erarbeitet; beides wird unten nachvollzogen und ausgewiesen. Die 
 Gewichtsfunktion, die exakten Minima für $n\le 64$, das zweite Prüfprogramm und dieser Text
 wurden von einem KI-System (Claude, Anthropic) erstellt; getrennte KI-Agenten versuchten, das
 Ergebnis zu widerlegen, und reproduzierten es unabhängig. Kein menschlicher Fachexperte hat die
-Mathematik oder den Programmcode geprüft.}
+Mathematik oder den Programmcode geprüft.
+\end{oplnote}
 
 \section{Zusammenfassung}
 Ein inkongruentes eingeschränktes disjunktes Überdeckungssystem (englisch \emph{incongruent
@@ -156,10 +138,10 @@ $\int(-h\mathbf 1_{t>1})=-h(p+d-1)\ge-hd$, also ebenfalls höchstens $hd/2$.
 
 \begin{theorem}[computergestützt]\label{t:main}
 Sei $w$ die Gewichtsfunktion aus \texttt{weight-N240.txt}. Dann gilt \eqref{e:cond} mit
-\[
+{\small\[
 T^*=\frac{1094963298751227}{1094953600000000}=1{,}0000088577\ldots,
 \qquad \int_0^1 w=\frac{4715643823}{4800000000}=0{,}9824257964\ldots
-\]
+\]}
 Folglich hat jedes IRDCS beliebiger Länge ein Gewicht
 \[
  H\ \ge\ \frac{\int_0^1 w}{T^*}\ =\ 0{,}98241709\ldots\ >\ 0{,}98 .
@@ -196,12 +178,12 @@ gilt $H\ge 1962477/2000000=0{,}9812385$.
 Für $11\le n\le 64$ ist das minimale Gewicht eines IRDCS von $[1,n]$ wie in
 Tabelle~\ref{tab:min} angegeben (optimal laut dem Löser für ganzzahlige Optimierung; jedes
 aufgeführte System wurde exakt geprüft). Insbesondere hat das IRDCS von $[1,45]$
-\[
+{\small\[
 \begin{aligned}
 &3 \bmod 8,\ 4\bmod 9,\ 5\bmod 12,\ 10\bmod 14,\ 6\bmod 15,\ 7\bmod 16,\ 8\bmod 17,\ 16\bmod 18,\\
 &14\bmod 19,\ 12\bmod 20,\ 9\bmod 21,\ 15\bmod 22,\ 2\bmod 24,\ 20\bmod 25,\ 18\bmod 26,\ 1\bmod 27
 \end{aligned}
-\]
+\]}
 das Gewicht $3447503641/3491888400=0{,}9872891\ldots$, kleiner als der in \cite{Emanuel}
 genannte Wert $0{,}987952$.
 \end{proposition}
@@ -325,7 +307,7 @@ Umgebung: macOS arm64, Python 3.14 (Standardbibliothek für die exakten Programm
 SciPy mit HiGHS für \texttt{irdcs.py}, \texttt{lp\_relaxation.py}, \texttt{make\_weight.py}),
 Apple clang.
 
-\begin{thebibliography}{9}\itemsep0pt
+\begin{thebibliography}{9}\small
 \bibitem{MPS} G.~Myerson, J.~Poon, J.~Simpson, Incongruent restricted disjoint covering systems,
 \emph{Discrete Math.} 309 (2009), Nr.~13, 4428--4434.
 \href{https://doi.org/10.1016/j.disc.2009.02.002}{doi:10.1016/j.disc.2009.02.002} (Volltext nicht
