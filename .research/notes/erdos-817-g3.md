@@ -22,7 +22,7 @@ non-constant 3-term AP. Equivalent (Korsky, arXiv:2606.24139, Prop. 4.1): the 3^
 
 ## Method
 
-`Mathematics/Erdos-817-Ternary-Sum-Sets/search.cpp`: DFS over elements in decreasing order with
+`Mathematics/Erdos-817-Ternary-Sum-Sets/source/search.cpp`: DFS over elements in decreasing order with
 max fixed = N; bitset D of all signed combinations; x admissible iff x, 2x ∉ D; last two elements
 by word-parallel window test; rigorous variance prune Σ a_i² ≥ (9^n − 1)/8.
 

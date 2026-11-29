@@ -15,7 +15,7 @@ receiving at least three distinct colours.
 
 ## Method
 
-`Mathematics/Erdos-160-AP-Colorings/hsat.py`: SAT. One-hot colour variables, auxiliary
+`Mathematics/Erdos-160-AP-Colorings/source/hsat.py`: SAT. One-hot colour variables, auxiliary
 "same colour" variables per pair, and for every 4-AP at most one monochromatic pair among its six
 (two monochromatic pairs leave ≤ 2 colours; one leaves exactly 3). Symmetry breaking: colour of
 element i is at most i − 1. Every SAT answer is re-checked directly on the colouring.

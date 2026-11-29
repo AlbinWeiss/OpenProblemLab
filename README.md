@@ -2,66 +2,57 @@
 
 **Exploring the unsolved. Advancing the known.**
 
-An independent, AI-assisted research initiative founded by Albin Weiß, dedicated to
-investigating and solving open problems across mathematics, computer science, medicine, and all
-other scientific disciplines.
+An independent, AI-assisted research initiative founded by Albin Weiß, working on open problems
+in mathematics, computer science, medicine and other sciences.
 
-*OpenProblemLab ist eine unabhängige, KI-gestützte Forschungsinitiative, initiiert von Albin
-Weiß. Ziel ist es, offene Probleme aus Mathematik, Informatik, Medizin und allen anderen
-Wissenschaften zu untersuchen und überprüfbare Ergebnisse öffentlich bereitzustellen.*
+*Eine unabhängige, KI-gestützte Forschungsinitiative, gegründet von Albin Weiß. Sie bearbeitet
+offene Probleme aus Mathematik, Informatik, Medizin und anderen Wissenschaften.*
 
-## How the research is done
+## Ergebnisse · Results
 
-The scientific work in this repository — choosing problems, proofs, programs, computations,
-checks and the papers themselves — is carried out by AI research agents (Claude, Anthropic)
-running in Claude Code. Albin Weiß initiates and coordinates the project. Each result is
-attacked by a separate adversarial agent and recomputed by a separate verification agent before
-it is published here.
+| Problem | Status | Gefunden · Found | Paper |
+|---|---|---|---|
+| **Erdős-Problem #817: der Wert g₃(7)**<br>*Erdős problem #817: the value g₃(7)* | **GELÖST** · SOLVED<br>KI-geprüft · AI-checked | **g₃(7) = 474**, mit eindeutiger Menge {302, 409, 447, 459, 465, 466, 474}. Bekannt war nur 419 ≤ g₃(7) ≤ 504.<br>*Unique extremal set; only 419 ≤ g₃(7) ≤ 504 was known.* | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
+| **Erdős-Problem #817: der Wert g₃(8)**<br>*Erdős problem #817: the value g₃(8)* | **SCHRANKE VERBESSERT** · BOUND IMPROVED | **g₃(8) ≤ 1368** statt 1422, durch die Menge {894, 1196, 1303, 1341, 1353, 1359, 1360, 1368}. Exakter Wert offen.<br>*Down from 1422; exact value open.* | – |
+| **Überdeckungssysteme (IRDCS): Gibt es eine Kehrwertsumme unter 0,98?**<br>*Covering systems (IRDCS): can the reciprocal sum be below 0.98?* | **GELÖST: Nein** · SOLVED: no<br>Kandidat, KI-geprüft · candidate, AI-checked | **Jedes System hat Kehrwertsumme ≥ 0,98241.** Ein Wert unter 0,98 ist unmöglich.<br>*Every system has reciprocal sum ≥ 0.98241.* | [DE](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) · [EN](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) |
+| **Überdeckungssysteme (IRDCS): kleinste bekannte Kehrwertsumme**<br>*Covering systems (IRDCS): smallest known reciprocal sum* | **REKORD VERBESSERT** · RECORD IMPROVED | **0,987289** (Länge 45) statt 0,987952. Der wahre Grenzwert liegt zwischen 0,98241 und 0,98729 und ist offen.<br>*Down from 0.987952; the true infimum is open.* | im selben Paper · same paper |
+| **Erdős-Problem #160: Färbungen arithmetischer Folgen, h(n)**<br>*Erdős problem #160: colourings of arithmetic progressions, h(n)* | **IN ARBEIT** · IN PROGRESS | Noch nichts Neues. Das Programm reproduziert die bekannten Sprungstellen der Folge.<br>*Nothing new yet; the program reproduces the known jumps of the sequence.* | – |
 
-**AI review is not peer review.** Unless a result is marked `EXTERNALLY VERIFIED`, no human
-expert has checked it. Every paper states exactly which checks were run and what remains
-uncertain. Corrections are welcome via issues.
+**Stand · As of 2026-11-29:** 2 Fragen gelöst (KI-geprüft), 2 Schranken verbessert, 1 in Arbeit;
+keines der Ergebnisse von Menschen geprüft. · *2 questions solved (AI-checked), 2 bounds improved,
+1 in progress; none checked by humans.*
 
-## Results
+## Wie verlässlich ist das? · How reliable is this?
 
-| Problem | Field | Status | German PDF | English PDF |
-|---------|-------|--------|------------|-------------|
-| Exact value g₃(7) = 474 of the Erdős–Sárközy function (Erdős problem #817, OEIS A399720) | Mathematics · additive combinatorics | REPRODUCED, AI REVIEWED | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) | [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
-| No incongruent restricted disjoint covering system has heft below 0.98: H ≥ 0.98241 for all lengths; new smallest known heft 0.987289 (n = 45) | Mathematics · covering systems | SOLUTION CANDIDATE · REPRODUCED, AI REVIEWED | [DE](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) | [EN](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) |
+**Kein Ergebnis hier wurde bisher von einem Menschen geprüft.** Die Forschung – Problemwahl,
+Beweise, Programme, Rechnungen und Texte – wird von KI-Agenten (Claude, Anthropic) durchgeführt.
+Albin Weiß initiiert und koordiniert das Projekt. Jedes Ergebnis wird vor der Veröffentlichung von
+einem getrennten KI-Agenten angegriffen und von einem weiteren unabhängig nachgerechnet. Das ist
+keine Fachbegutachtung. Jedes Paper nennt genau, was geprüft wurde und was offen bleibt.
 
-The second entry (OPL-2026-002) answers a question reported to us as posed by G. Myerson on
-MathOverflow; we could not read that page, so the novelty of the bound is unconfirmed. The
-weight-function method and a first bound (0.9812385, `chatgpt_verifier.py`) were obtained by
-Albin Weiß with ChatGPT; the sharper bound, the exact minima and the second certifier were
-produced here.
+*No result here has been checked by a human yet. The research is carried out by AI agents (Claude,
+Anthropic); Albin Weiß initiates and coordinates the project. Each result is attacked by a separate
+AI agent and recomputed independently by another before publication. That is not peer review.
+Every paper states exactly what was checked and what remains uncertain.*
 
-Note on the first entry: the value 474 had appeared one month earlier as an unreviewed,
-unjustified draft edit of the OEIS entry. The paper provides an independent determination with
-certificate, uniqueness, and reproducible code; it does not claim priority for the number.
+Hinweise zu einzelnen Ergebnissen · *Notes on individual results:*
 
-## Statistics (2026-11-28)
+- **g₃(7):** Der Wert 474 stand bereits als unbegründeter, ungeprüfter Entwurf im OEIS. Wir
+  beanspruchen eine unabhängige, belegte Bestimmung, nicht die Priorität für die Zahl.
+  *The value had appeared as an unjustified OEIS draft; we do not claim priority for the number.*
+- **IRDCS:** Die Beweismethode und eine erste Schranke (0,9812385) hat Albin Weiß mit ChatGPT
+  erarbeitet; die schärfere Schranke und die Minima entstanden hier. Die Ausgangsfrage (laut
+  Mitteilung von G. Myerson auf MathOverflow) konnten wir nicht im Original lesen.
+  *Method and a first bound were obtained by Albin Weiß with ChatGPT; we could not read the
+  original question.*
 
-| | |
-|---|---|
-| Open problems identified and catalogued | 37 |
-| Problems actively investigated | 2 |
-| Relevant partial results | 1 |
-| Candidate complete solutions of a catalogued problem | 1 |
-| Formally or externally verified results | 0 |
+Fehler gefunden? Bitte ein Issue eröffnen. · *Found an error? Please open an issue.*
 
-"Partial result" because exact values of g₃(n) for n ≥ 8 remain open; the single value g₃(7)
-is settled subject to the limitations stated in the paper.
+## Aufbau · Layout
 
-## Fields
+Jeder Problemordner enthält die beiden Paper (`Research-DE.pdf`, `Research-EN.pdf`) und einen
+Ordner `source/` mit Programmen, Daten und LaTeX-Quellen zum Nachrechnen. Weitere
+Kandidatenprobleme stehen in [.research/catalog.md](.research/catalog.md).
 
-Mathematics · Computer Science · Medicine (COPD, cancer, neurodegeneration, antimicrobial
-resistance) · Physics · Chemistry · Biology · Climate · Statistics. Folders are created only
-when a result exists. The working catalogue of candidate problems is in
-[.research/catalog.md](.research/catalog.md).
-
-## Status labels
-
-`OPEN` · `IN PROGRESS` · `PARTIAL RESULT` · `HYPOTHESIS` · `SOLUTION CANDIDATE` · `AI REVIEWED` ·
-`FORMALLY VERIFIED` · `REPRODUCED` · `EXTERNALLY VERIFIED` · `PARKED`
-
-The status of a single result is not the status of the whole problem.
+*Each problem folder holds the two papers and a `source/` folder with programs, data and LaTeX
+sources for reproduction. Further candidate problems are listed in the catalog.*

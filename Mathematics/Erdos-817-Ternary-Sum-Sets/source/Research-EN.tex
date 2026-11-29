@@ -21,7 +21,7 @@
 {\large OpenProblemLab -- Publication OPL-2026-001}\\[0.4em]
 Albin Wei\ss{} -- Project Founder and Research Coordination\\
 OpenProblemLab -- AI-Assisted Scientific Research\\[0.4em]
-28 November 2026 \quad$\cdot$\quad Version 1.0\\[0.4em]
+28 November 2026 \quad$\cdot$\quad Version 1.1\\[0.4em]
 \textbf{Status of the result:} REPRODUCED, AI REVIEWED (no formal proof, no external human review)\\
 \textbf{Status of the problem} (exact values of $g_3(n)$, $n\ge 8$): OPEN
 \end{center}
@@ -202,9 +202,8 @@ cross-validated exhaustive search. Next: $g_3(8)$, for which only
 $1169\le g_3(8)\le 1422$ follows from \cite{Korsky} and $g_3(8)\le3g_3(7)$.
 
 \section{Reproducibility}
-Files in this directory: \texttt{search.cpp} (exhaustive search), \texttt{independent.cpp} (the reproduction agent's program), \texttt{verify.py}
-(certificate check and naive search), \texttt{run-n7.log} and \texttt{run-n7-below419.log}
-(raw output). Commands:
+Files in the folder \texttt{source/}: \texttt{search.cpp} (exhaustive search), \texttt{independent.cpp} (the reproduction agent's program), \texttt{verify.py}
+(certificate check and naive search). The raw program output is not kept; the commands below regenerate it. Commands:
 \begin{verbatim}
 clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
 ./search 7 1 474 10          # prints "no" for N=1..473, the set at N=474

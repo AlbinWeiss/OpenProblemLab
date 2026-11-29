@@ -3,11 +3,12 @@ __pycache__/
 *.pyc
 .DS_Store
 .research/RUN.lock
+.research/log/
 .claude/settings.local.json
 
 # LaTeX build products
 *.aux
-Research-*.log
+*.log
 *.out
 *.fls
 *.fdb_latexmk

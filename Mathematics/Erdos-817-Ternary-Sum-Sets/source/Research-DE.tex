@@ -21,7 +21,7 @@
 {\large OpenProblemLab -- Publikation OPL-2026-001}\\[0.4em]
 Albin Wei\ss{} -- Projektinitiator und Forschungskoordination\\
 OpenProblemLab -- KI-gestützte wissenschaftliche Forschung\\[0.4em]
-28. November 2026 \quad$\cdot$\quad Version 1.0\\[0.4em]
+28. November 2026 \quad$\cdot$\quad Version 1.1\\[0.4em]
 \textbf{Status des Ergebnisses:} REPRODUCED, AI REVIEWED (kein formaler Beweis, keine externe
 menschliche Prüfung)\\
 \textbf{Status des Problems} (exakte Werte von $g_3(n)$, $n\ge 8$): OPEN
@@ -216,9 +216,8 @@ eine mehrfach abgeglichene erschöpfende Suche. Nächster Schritt: $g_3(8)$, wof
 \cite{Korsky} und $g_3(8)\le3g_3(7)$ nur $1169\le g_3(8)\le 1422$ folgt.
 
 \section{Reproduzierbarkeit}
-Dateien in diesem Verzeichnis: \texttt{search.cpp} (erschöpfende Suche), \texttt{independent.cpp} (Programm des Reproduktions-Agenten), \texttt{verify.py}
-(Prüfung der Zeugenmenge und naive Suche), \texttt{run-n7.log} und
-\texttt{run-n7-below419.log} (Rohausgabe). Befehle:
+Dateien im Ordner \texttt{source/}: \texttt{search.cpp} (erschöpfende Suche), \texttt{independent.cpp} (Programm des Reproduktions-Agenten), \texttt{verify.py}
+(Prüfung der Zeugenmenge und naive Suche). Die Rohausgabe der Programme wird nicht aufbewahrt; die folgenden Befehle erzeugen sie neu. Befehle:
 \begin{verbatim}
 clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
 ./search 7 1 474 10          # "no" fuer N=1..473, die Menge bei N=474

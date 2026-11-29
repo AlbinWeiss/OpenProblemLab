@@ -11,12 +11,19 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
   Notes: `.research/notes/erdos-817-g3.md`.
 - Git: local repository only. **No GitHub remote, nothing pushed** — `gh` is not installed and
   creating the public repo needs the founder's approval.
-- Daily automation: not set up (see `.research/README.md`).
+- Daily automation: not set up (not set up).
 - LICENSE: not chosen (founder's decision).
 
 - **F1 IRDCS heft**: SOLUTION CANDIDATE — no IRDCS with H < 0.98 (H ≥ 0.98241); record
   H = 0.987289 at n = 45. Both agents done: independent agent REPRODUCED with exact rationals (H ≥ 0.982417),
   adversarial agent found no error. Paper OPL-2026-002 (DE/EN) published.
+
+- **Repository layout (2026-11-29):** per problem only the two PDFs plus `source/`; run logs and
+  the daily log are no longer versioned (`.research/log/` stays local). README is bilingual with
+  one status table.
+- **S2 Erdős #160 h(n)**: IN ARBEIT. `source/hsat.py` validated on all known jumps. The sweep
+  for 6 colours at n = 54 ran > 6 h without an answer (single SAT call) — needs a better
+  encoding/symmetry breaking or cube-and-conquer before continuing.
 
 ## Next concrete steps
 
