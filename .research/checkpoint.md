@@ -4,13 +4,13 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 
 ## State
 
-- Project initialised: CLAUDE.md, README, 7 subagent definitions, catalog (37 entries), `.venv`.
+- Project initialised: README, catalog (37 entries), `.venv`.
 - **OPL-2026-001 published locally**: g_3(7) = 474 (Erdős #817 / OEIS A399720), unique extremal
   set {302,409,447,459,465,466,474}; two extremal sets for n = 6. Status REPRODUCED, AI REVIEWED.
   Adversarial agent found no error; independent agent reproduced with its own program.
   Notes: `.research/notes/erdos-817-g3.md`.
-- Git: local repository only. **No GitHub remote, nothing pushed** — `gh` is not installed and
-  creating the public repo needs the founder's approval.
+- Git: public repository github.com/AlbinWeiss/OpenProblemLab. **Albin pushes himself; the agent
+  only commits locally.** Working instructions and agent definitions are not versioned.
 - Daily automation: not set up (not set up).
 - LICENSE: not chosen (founder's decision).
 

@@ -4,7 +4,9 @@ __pycache__/
 .DS_Store
 .research/RUN.lock
 .research/log/
-.claude/settings.local.json
+# working instructions and agent definitions stay private
+CLAUDE.md
+.claude/
 
 # LaTeX build products
 *.aux
