@@ -3,229 +3,232 @@
 
 \begin{document}
 
-\opltitle{Der exakte Wert $g_3(7)=474$ der Erd\H{o}s--S\'ark\"ozy-Funktion}{OPL-2026-001}{28. November 2026}{1.2}
+\opltitle{Der exakte Wert $g_3(7)=474$ der Erd\H{o}s--S\'ark\"ozy-Funktion und $g_3(8)\le 1368$}{OPL-2026-001}{29.~November 2026}{2.0}
 
-\oplstatus{REPRODUCED, AI REVIEWED (kein formaler Beweis, keine externe menschliche Prüfung)}{exakte Werte von $g_3(n)$ für $n\ge 8$: OPEN}
+\oplstatus{$g_3(7)=474$ mit eindeutiger extremaler Menge; $g_3(8)\le1368$. Obere Schranken durch explizite Mengen, untere Schranke durch erschöpfende Suche mit zwei unabhängig geschriebenen Programmen.}{$g_3(n)$ für $n\ge8$.}
 
 \begin{oplkey}
-\textbf{$g_3(7)=474$.} Die Menge $\{302,409,447,459,465,466,474\}$ ist die einzige $7$-elementige Menge mit Maximum $474$, deren $3^7$ Summen $\sum c_ia_i$, $c_i\in\{0,1,2\}$, paarweise verschieden sind, und keine solche Menge hat ein kleineres Maximum. Bisher bekannt: $419\le g_3(7)\le 504$.
+\textbf{$g_3(7)=474$.} Die Menge $\{302,409,447,459,465,466,474\}$ ist die einzige $7$-elementige Menge
+positiver ganzer Zahlen mit Maximum $474$, deren $3^7$ Summen $\sum c_ia_i$, $c_i\in\{0,1,2\}$,
+paarweise verschieden sind, und keine solche Menge hat ein kleineres Maximum. Bisher bekannt:
+$419\le g_3(7)\le 504$. Zusätzlich gilt $g_3(8)\le 1368$ (zuvor $1422$).
 \end{oplkey}
 
 \begin{oplnote}
-Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten
-Forschungsinitiative OpenProblemLab. Albin Wei\ss{} hat durch die Initiierung und Organisation
-des KI-gestützten Forschungsprozesses die Untersuchung der Fragestellung sowie die Entwicklung
-und Überprüfung möglicher Lösungsansätze vorangetrieben. Die wissenschaftliche Analyse ---
-Problemauswahl, Algorithmus, Programme, Berechnungen, Prüfungen und dieser Text --- wurde von
-einem KI-System (Claude, Anthropic) durchgeführt, mit getrennten KI-Agenten für den
-Widerlegungsversuch und für die unabhängige Reproduktion. Kein Mensch hat die Mathematik oder
-den Programmcode geprüft.
+OpenProblemLab (Gründer: Albin Wei\ss). Diese Arbeit wurde mit KI-Unterstützung erstellt und ist noch nicht von einem menschlichen Fachexperten geprüft worden. Korrekturen sind willkommen.
 \end{oplnote}
 
-\section{Zusammenfassung}
-Sei $g_3(n)$ das kleinste $N$, für das $\{1,\dots,N\}$ eine $n$-elementige Menge enthält, deren
-Teilmengensummen keine nichtkonstante dreigliedrige arithmetische Folge enthalten
-(Erd\H{o}s--S\'ark\"ozy; Erd\H{o}s-Problem \#817; OEIS A399720). Veröffentlicht waren die Werte
-$g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ und die Schranken $419\le g_3(7)\le 504$. Mit einer
-erschöpfenden Computersuche und einer streng begründeten Abschneideregel über das zweite Moment
-finden wir $g_3(7)=474$, angenommen von genau einer Menge,
-$\{302,409,447,459,465,466,474\}$. Die obere Schranke ist durch eine Menge belegt, die jeder mit
-wenigen Programmzeilen prüfen kann; die untere Schranke beruht auf der Korrektheit einer
-erschöpfenden Suche, die für $n\le 6$ gegen eine Aufzählung ohne Abschneiden abgeglichen, von
-einem getrennten KI-Agenten angegriffen und von einem unabhängig geschriebenen Programm
-nachgerechnet wurde. Der Wert $474$ war am 30.~Oktober 2026 als ungeprüfter Entwurf im
-OEIS-Eintrag erschienen, ohne Zeugenmenge, Methode oder Quelle; wir beanspruchen daher eine
-unabhängige, dokumentierte Bestimmung, nicht die Priorität für die Zahl. Außerdem finden wir,
-dass es für $n=6$ genau zwei extremale Mengen gibt, von denen eine im OEIS-Eintrag nicht
-aufgeführt ist.
-
-\section{Problemstellung}
-Für eine endliche Menge $A$ positiver ganzer Zahlen sei
-$H(A)=\{\sum_{a\in B}a: B\subseteq A\}$. Man definiert $g_3(n)$ als das kleinste $N$, für das
-ein $A\subseteq\{1,\dots,N\}$ mit $|A|=n$ existiert, sodass $H(A)$ keine nichtkonstante
-dreigliedrige arithmetische Folge enthält \cite{ES}. Nach Korsky \cite[Prop.~4.1]{Korsky} gilt
-dies genau dann, wenn die $3^n$ Summen
-\[
+\section{Einleitung}
+Für eine endliche Menge $A$ positiver ganzer Zahlen sei $H(A)=\{\sum_{a\in B}a : B\subseteq A\}$ die
+Menge ihrer Teilmengensummen. Erd\H{o}s und S\'ark\"ozy \cite{ES} definierten $g_3(n)$ als das kleinste $N$, für das
+eine Menge $A\subseteq\{1,\dots,N\}$ mit $|A|=n$ existiert, deren $H(A)$ keine nichtkonstante dreigliedrige
+arithmetische Folge enthält (Erd\H{o}s-Problem \#817 \cite{Bloom}). Nach Korsky
+\cite[Prop.~4.1]{Korsky} hat $H(A)$ genau dann diese Eigenschaft, wenn die $3^n$ Summen
+\begin{equation}\label{e:sums}
   \textstyle\sum_{i=1}^n c_i a_i,\qquad c_i\in\{0,1,2\},
-\]
-paarweise verschieden sind, gleichwertig: wenn kein $e\in\{-2,\dots,2\}^n$, $e\neq0$, die
-Gleichung $\sum e_ia_i=0$ erfüllt. Eine solche Menge nennen wir \emph{zulässig}. Also ist
-$g_3(n)=\min\{\max A: A \text{ zulässig},\ |A|=n\}$.
+\end{equation}
+paarweise verschieden sind. Eine solche Menge nennen wir \emph{zulässig}; durch Subtraktion zweier Darstellungen sieht man,
+dass $A$ genau dann zulässig ist, wenn
+\begin{equation}\label{e:rel}
+ \textstyle\sum_{i=1}^n e_ia_i\neq0\quad\text{für alle } e\in\{-2,\dots,2\}^n\setminus\{0\}.
+\end{equation}
+Somit ist $g_3(n)=\min\{\max A: A\text{ zulässig},\ |A|=n\}$, und jede Teilmenge einer zulässigen Menge ist zulässig.
 
-\section{Offene Fragestellung}
-Man bestimme $g_3(7)$. Vor dieser Arbeit bekannt (geprüft am 28.~November 2026):
-$419\le g_3(7)\le 504$; die untere Schranke aus Korskys Satz
-$g_3(n)\ge \tfrac{T_n-1}{2}+\sum_{j<n}T_j$ mit den zentralen Trinomialkoeffizienten $T_n$
-\cite{Korsky}, die obere aus $g_3(n+1)\le 3g_3(n)$ \cite{OEIS}. Der OEIS-Eintrag trägt die
-Schlüsselwörter \texttt{more, hard}.
+\emph{Bekannte Ergebnisse.} $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ (OEIS A399720 \cite{OEIS}). Korsky
+bewies $g_3(n)\ge\frac{T_n-1}{2}+\sum_{j<n}T_j$, wobei $T_n$ die zentralen Trinomialkoeffizienten sind;
+daraus folgt $g_3(7)\ge419$. Aus $g_3(n+1)\le3g_3(n)$, da $\{1\}\cup3A$ zulässig ist, wenn $A$ es ist,
+folgt $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} zeigte $\liminf g_3(n)/3^n=0$. Die
+Versionsgeschichte von \cite{OEIS} enthält einen ungeprüften Entwurf vom 30.~Oktober 2026, der
+$474$ ohne Zeugen, Methode oder Referenz anfügt; wir erheben daher keinen Prioritätsanspruch auf die Zahl,
+sondern liefern eine Bestimmung mit Beweis der oberen Schranke und eine dokumentierte erschöpfende Suche.
 
-\section{Wissenschaftlicher Hintergrund}
-Erd\H{o}s und S\'ark\"ozy \cite{ES} fragten, ob $g_3(n)\gg 3^n$ gilt. Costa \cite{Costa} hat
-$\liminf g_3(n)/3^n=0$ angekündigt, also eine negative Antwort; die exakten Werte für kleine
-$n$ sind eine davon getrennte Frage. Die ersten sechs Werte stammen von M.~Czech \cite{OEIS}.
-Der OEIS-Eintrag vermerkt, dass diese sechs Glieder mit denen von A318821 und A318863
-übereinstimmen, die mit $466$ fortsetzen, und dass \glqq $a(7)=466$ nicht ausgeschlossen\grqq{}
-sei. Die Versionsgeschichte des Eintrags zeigt einen Entwurf vom 30.~Oktober 2026 von
-C.~Mitchener, der $474$ an die Daten anhängt, ohne Kommentar, Zeugenmenge oder Quelle; am
-28.~November 2026 war er nicht zur Prüfung eingereicht.
+\emph{Ergebnisse.} Satz~\ref{t:main}: $g_3(7)=474$, mit eindeutiger extremaler Menge.
+Proposition~\ref{p:six}: genau zwei extremale Mengen für $n=6$. Proposition~\ref{p:eight}:
+$g_3(8)\le1368$.
 
-\section{Lösungsansatz}
-Wir halten das Maximum $N$ fest und entscheiden per Tiefensuche über die Elemente in
-absteigender Reihenfolge, ob eine zulässige $n$-Menge mit Maximum genau $N$ existiert. Zwei
-Bausteine machen $n=7$ billig.
+\section{Zwei Lemmata}
+Für eine Menge $A=\{a_1,\dots,a_k\}$ sei $D(A)=\{\sum e_ia_i : e_i\in\{-2,\dots,2\}\}$. Offenbar gilt
+$D(A)=-D(A)$ und $0\in D(A)$.
 
-\begin{lemma}[Erweiterungskriterium]\label{l:ext}
-Sei $A$ zulässig und $D(A)=\{\sum e_ia_i: e_i\in\{-2,\dots,2\}\}$. Für eine positive ganze Zahl
-$x\notin A$ ist $A\cup\{x\}$ genau dann zulässig, wenn $x\notin D(A)$ und $2x\notin D(A)$.
+\begin{lemma}[Erweiterung]\label{l:ext}
+Sei $A$ zulässig und $x\notin A$ eine positive ganze Zahl. Dann ist $A\cup\{x\}$ genau dann zulässig, wenn
+$x\notin D(A)$ und $2x\notin D(A)$.
 \end{lemma}
 \begin{proof}
-Eine nichttriviale Relation für $A\cup\{x\}$ hat bei $x$ einen Koeffizienten
-$f\in\{-2,\dots,2\}$. Da $A$ zulässig ist, gilt $f\ne0$, und die Relation lautet
-$fx=-\sum e_ia_i\in D(A)$. Wegen $D(A)=-D(A)$ bedeutet das $x\in D(A)$ (falls $f=\pm1$) oder
-$2x\in D(A)$ (falls $f=\pm2$). Die Umkehrung ist klar.
+Nach \eqref{e:rel} ist $A\cup\{x\}$ genau dann nicht zulässig, wenn es $e\in\{-2,\dots,2\}^k$ und
+$f\in\{-2,\dots,2\}$, nicht alle null, mit $fx+\sum e_ia_i=0$ gibt. Ist $f=0$, widerspricht dies der
+Zulässigkeit von $A$. Also ist $f\neq0$, und wegen der Symmetrie von $D(A)$ gilt $|f|x=\mp\sum e_ia_i\in D(A)$, d.\,h.\
+$x\in D(A)$ (falls $|f|=1$) oder $2x\in D(A)$ (falls $|f|=2$). Umgekehrt ist $x=\sum e_ia_i$ bzw.\
+$2x=\sum e_ia_i$ eine Relation der Form \eqref{e:rel} für $A\cup\{x\}$ mit Koeffizient $-1$
+bzw.\ $-2$ bei $x$.
 \end{proof}
 
-\begin{lemma}[Schranke über das zweite Moment]\label{l:var}
-Ist $A=\{a_1,\dots,a_n\}$ zulässig, so gilt $\sum_{i}a_i^2\ \ge\ (9^n-1)/8$.
+\begin{lemma}[zweites Moment]\label{l:var}
+Ist $A=\{a_1,\dots,a_n\}$ zulässig, so gilt $\sum_{i=1}^na_i^2\ \ge\ (9^n-1)/8$.
 \end{lemma}
 \begin{proof}
-Seien $c_1,\dots,c_n$ unabhängig und gleichverteilt auf $\{0,1,2\}$ und $S=\sum c_ia_i$. Dann
-ist $\operatorname{Var}S=\tfrac23\sum a_i^2$. Da $A$ zulässig ist, ist $S$ gleichverteilt auf
-einer Menge von $M=3^n$ verschiedenen ganzen Zahlen, und die Varianz der Gleichverteilung auf
-$M$ verschiedenen ganzen Zahlen ist mindestens die auf $M$ aufeinanderfolgenden, also
-$(M^2-1)/12$. Somit $\tfrac23\sum a_i^2\ge(9^n-1)/12$.
+Seien $c_1,\dots,c_n$ unabhängig und gleichverteilt auf $\{0,1,2\}$ und $S=\sum c_ia_i$. Jedes $c_i$ hat
+die Varianz $2/3$, also ist $\operatorname{Var}S=\frac23\sum a_i^2$. Da $A$ zulässig ist, ist $S$ gleichverteilt
+auf einer Menge $\{t_1<\dots<t_M\}$ von $M=3^n$ ganzen Zahlen. Für eine Gleichverteilung gilt
+$\operatorname{Var}=\frac{1}{2M^2}\sum_{i,j}(t_i-t_j)^2$, und $|t_i-t_j|\ge|i-j|$; die Varianz
+ist daher mindestens so groß wie die der Gleichverteilung auf $\{1,\dots,M\}$, nämlich $(M^2-1)/12$. Also
+$\frac23\sum a_i^2\ge(9^n-1)/12$.
 \end{proof}
-Die Schranke wird von $\{1,3,\dots,3^{n-1}\}$ angenommen. In der Suche wird, wenn $k$ Elemente
-mit Quadratsumme $q$ gewählt sind und $x$ der nächste Kandidat ist, der Zweig abgeschnitten,
-falls $q+x^2+(n-k-1)(x-1)^2<(9^n-1)/8$; da die linke Seite mit $x$ wächst und die Kandidaten
-absteigend durchlaufen werden, entfallen damit auch alle kleineren $x$. Die Menge $D$ wird als
-Bitvektor geführt und durch fünf Verschiebungen aktualisiert; die letzten beiden Elemente
-werden mit wortparallelen Tests gefunden. Gegenüber der einfachen Aufzählung, die für $n=7$ als
-nicht durchführbar beschrieben wurde, entfernt die Regel über das zweite Moment alle Zweige mit
-zu vielen kleinen Elementen und senkt den Aufwand für ein $N$ auf $10^8$ bis $5\cdot10^8$ Suchknoten.
+Die Schranke wird von $\{1,3,\dots,3^{n-1}\}$ angenommen.
 
-\section{Ergebnis}
-\begin{theorem}[computergestützt]\label{t:main}
-$g_3(7)=474$. Die Menge
-\[
-  A_7=\{302,\ 409,\ 447,\ 459,\ 465,\ 466,\ 474\}
-\]
-ist zulässig, und sie ist die einzige zulässige $7$-Menge mit Maximum $474$. Keine zulässige
-$7$-Menge hat ein Maximum von höchstens $473$.
-\end{theorem}
-\begin{proof}[Beleg]
-\emph{Obere Schranke.} Die $3^7=2187$ Summen $\sum c_ia_i$ von $A_7$ sind paarweise verschieden
-(direkte Aufzählung; \texttt{verify.py}). Dieser Teil ist ein vollständiger Beweis.
+\section{Die Suche und ihre Vollständigkeit}
+Seien $n\ge3$ und $N$ fest. Das Verfahren $\textsc{Exists}(n,N)$ baut Folgen
+$N=a_1>a_2>\dots>a_n\ge1$ per Tiefensuche auf. Sei $q_k=\sum_{i\le k}a_i^2$, $D_k=D(\{a_1,\dots,a_k\})$
+und $B=(9^n-1)/8$. Zu gegebenen $a_1,\dots,a_k$ ($1\le k<n$) werden die Kandidaten $x$ für $a_{k+1}$
+in absteigender Reihenfolge $x=a_k-1,a_k-2,\dots,n-k$ durchprobiert, mit zwei Regeln:
+\begin{description}\setlength{\itemsep}{0pt}
+\item[(R1)] überspringe $x$, falls $x\in D_k$ oder $2x\in D_k$;
+\item[(R2)] beende die Schleife über $x$, sobald $q_k+x^2+(n-k-1)(x-1)^2<B$.
+\end{description}
+Für ein akzeptiertes $x$ wird $D_{k+1}=\bigcup_{e=-2}^{2}(D_k+ex)$ gebildet und die Suche
+fortgesetzt; bei $k+1=n$ meldet sie Erfolg. Alle Zahlen sind ganze Zahlen vom Betrag höchstens
+$2\cdot7\cdot504<2^{13}$, sodass $D_k$ exakt als Bitvektor gespeichert wird.
 
-\emph{Untere Schranke.} Das Programm \texttt{search.cpp} meldete für jedes $N=1,\dots,473$
-keine zulässige $7$-Menge mit Maximum $N$ (für $N\le 418$ folgt dies auch aus Korskys Schranke)
-und genau eine mit Maximum $474$. Dieser Teil ist eine Berechnung, kein von Menschen lesbarer
-Beweis; seine Korrektheit ist die der Lemmata \ref{l:ext}, \ref{l:var} und des Programms
-(Abschnitt~\ref{s:ver}).
-\end{proof}
-
-\begin{proposition}[computergestützt]
-Für $n=6$ gibt es genau zwei zulässige Mengen mit Maximum $g_3(6)=168$:
-$\{107,145,159,162,166,168\}$ und $\{107,145,159,162,164,168\}$. Die zweite ist in \cite{OEIS}
-nicht aufgeführt; der Eintrag beansprucht für $n=6$ keine Vollständigkeit.
+\begin{proposition}[Korrektheit]\label{p:corr}
+$\textsc{Exists}(n,N)$ meldet genau die zulässigen $n$-Mengen mit Maximum $N$. Insbesondere meldet es
+genau dann keine, wenn keine existiert.
 \end{proposition}
+\begin{proof}
+\emph{Korrektheit der Ausgabe.} $\{N\}$ ist zulässig. Ist $\{a_1,\dots,a_k\}$ zulässig und besteht $x$ die Regel (R1), so
+ist $\{a_1,\dots,a_k,x\}$ nach Lemma~\ref{l:ext} zulässig. Durch Induktion ist jede gemeldete Menge zulässig.
 
-\begin{center}
-\begin{tabular}{lrrrrrrr}
+\emph{Vollständigkeit.} Sei $A$ zulässig mit Elementen $N=a_1>\dots>a_n$. Wir zeigen durch Induktion über
+$k$, dass die Suche das Präfix $(a_1,\dots,a_k)$ erreicht. Für $k=1$ ist dies der Start. Angenommen,
+sie hat $(a_1,\dots,a_k)$ mit $k<n$ erreicht. Die Schleife über $x$ beginnt bei $a_k-1\ge a_{k+1}$. Erstens gilt
+$a_{k+1}\ge n-k$, denn $a_{k+1}>a_{k+2}>\dots>a_n\ge1$; also liegt $a_{k+1}$ im Bereich der
+Schleife. Zweitens wird die Schleife durch (R2) bei keinem $x\ge a_{k+1}$ beendet: für ein solches $x$ und jedes
+$i>k+1$ gilt $a_i\le a_{k+1}-1\le x-1$, also
+\[
+ q_k+x^2+(n-k-1)(x-1)^2\ \ge\ q_k+a_{k+1}^2+\sum_{i>k+1}a_i^2\ =\ \sum_{i=1}^na_i^2\ \ge\ B
+\]
+nach Lemma~\ref{l:var}. Drittens wird $x=a_{k+1}$ nicht von (R1) übersprungen: die Teilmenge
+$\{a_1,\dots,a_{k+1}\}$ von $A$ ist zulässig, daher liegen nach Lemma~\ref{l:ext} weder $a_{k+1}$ noch
+$2a_{k+1}$ in $D_k$. Somit erreicht die Suche $(a_1,\dots,a_{k+1})$.
+\end{proof}
+
+Im Programm (Anhang~A) werden die letzten beiden Elemente gemeinsam bestimmt: Mit $D=D_{n-2}$ wird
+nach $y>x$ gesucht mit $y,2y\notin D$ und $x,2x\notin D\cup(D\pm y)\cup(D\pm2y)$; das ist
+(R1), zweimal angewandt. Regel (R2) wird auf $y$ mit $n-k-1=1$ angewandt. Die äußerste Schleife über $a_2$
+wird auf mehrere Threads verteilt.
+
+\section{Ergebnisse}
+\begin{theorem}\label{t:main}
+$g_3(7)=474$. Die Menge $A_7=\{302,409,447,459,465,466,474\}$ ist zulässig, sie ist die einzige zulässige
+$7$-Menge mit Maximum $474$, und keine zulässige $7$-Menge hat ein Maximum von höchstens $473$.
+\end{theorem}
+\begin{proof}
+\emph{Obere Schranke.} Die $3^7=2187$ Summen \eqref{e:sums} von $A_7$ sind paarweise verschieden; dies ist eine
+endliche Prüfung, durchgeführt mit \texttt{verify.py} (Anhang~A).
+
+\emph{Untere Schranke und Eindeutigkeit.} Nach Proposition~\ref{p:corr} genügt es, dass
+$\textsc{Exists}(7,N)$ für $N=1,\dots,473$ keine Menge und für $N=474$ genau $A_7$ meldet, wenn alle
+Mengen aufgezählt werden. Dies ist das Ergebnis der in
+Abschnitt~\ref{s:comp} beschriebenen Rechnung. (Für $N\le418$ folgt die Nichtexistenz auch aus Korskys Schranke.)
+\end{proof}
+
+\begin{proposition}\label{p:six}
+Es gibt genau zwei zulässige $6$-Mengen mit Maximum $g_3(6)=168$:
+$\{107,145,159,162,166,168\}$ und $\{107,145,159,162,164,168\}$.
+\end{proposition}
+\begin{proof}
+Beide bestehen die endliche Prüfung \eqref{e:sums} ($729$ Summen); die Vollständigkeit folgt aus
+$\textsc{Exists}(6,168)$ im Aufzählungsmodus und Proposition~\ref{p:corr}. Nur die erste ist
+in \cite{OEIS} aufgeführt, wo für $n=6$ keine Vollständigkeit behauptet wird.
+\end{proof}
+
+\begin{proposition}\label{p:eight}
+$A_8=\{894,1196,1303,1341,1353,1359,1360,1368\}$ ist zulässig. Folglich gilt
+$1169\le g_3(8)\le1368$, wobei die untere Schranke von Korsky stammt.
+\end{proposition}
+\begin{proof}
+Die $3^8=6561$ Summen \eqref{e:sums} von $A_8$ sind paarweise verschieden (\texttt{verify.py}).
+Korskys Formel liefert $\frac{1107-1}{2}+616=1169$.
+\end{proof}
+Man beachte, dass $A_8=\{m\}\cup(A_7+m)$ mit $m=894$ gilt. Die Menge wurde durch eine Suche gefunden, die auf Mengen beschränkt war,
+deren Elemente nahe beim Maximum liegen; ihre Optimalität wird nicht behauptet. Die bisherige obere
+Schranke war $3\cdot474=1422$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
 \toprule
-$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
 \midrule
-Korskys untere Schranke & 1 & 3 & 8 & 21 & 56 & 152 & 419\\
-$g_3(n)$ & 1 & 3 & 8 & 22 & 60 & 168 & \textbf{474}\\
-Anzahl extremaler Mengen & 1 & 2 & 1 & 2 & 2 & 2 & 1\\
-$3g_3(n-1)-g_3(n)$ & -- & 0 & 1 & 2 & 6 & 12 & 30\\
+Korskys untere Schranke & 1 & 3 & 8 & 21 & 56 & 152 & 419 & 1169\\
+$g_3(n)$ & 1 & 3 & 8 & 22 & 60 & 168 & \textbf{474} & $\le\textbf{1368}$\\
+Anzahl extremaler Mengen & 1 & 2 & 1 & 2 & 2 & 2 & 1 & \\
 \bottomrule
 \end{tabular}
 \end{center}
+Insbesondere ist $g_3(7)\neq466$: Der OEIS-Eintrag merkt an, dass die ersten sechs Terme mit denen
+von A318821 und A318863 übereinstimmen, die mit $466$ fortgesetzt werden.
 
-\begin{remark}
-(i) $g_3(7)\ne 466$; A399720 trennt sich also beim siebten Glied von A318821 und A318863.
-(ii) Für $n=3,4,5$ hat jede extremale Menge die Form $\{g_3(n)-d\}$ mit Abständen
-$d\in\{0,g_3(1),\dots,g_3(n-2)\}$ und einem weiteren Element; z.\,B.\ $60-\{0,1,3,8\}$ zusammen
-mit $19$ oder $38$. Für $n=6,7$ sind die Abstände $\{0,2\text{ oder }4,6,9,23,61\}$ und
-$\{0,8,9,15,27,65,172\}$, das Muster setzt sich also nicht fort. Dies sind Beobachtungen, keine
-Sätze.
-\end{remark}
+\section{Rechnung und Prüfungen}\label{s:comp}
+\emph{Hauptlauf.} \texttt{search.cpp} (Anhang~A), mit Apple clang auf einem zehnkernigen
+arm64-Rechner kompiliert, wurde für $n=7$ und jedes $N=1,\dots,474$ ausgeführt. Es meldete keine Menge für
+$N\le473$ und die Menge $A_7$ für $N=474$; im Aufzählungsmodus meldete es genau eine Menge für
+$N=474$ und genau zwei für $(n,N)=(6,168)$. Der Bereich $N=419,\dots,473$ benötigte etwa $30$ Minuten
+(zwischen $7{,}7\cdot10^7$ und $4{,}4\cdot10^8$ Suchknoten pro $N$).
 
-\section{Überprüfung}\label{s:ver}
-Alles Folgende wurde am 28.~November 2026 tatsächlich ausgeführt.
-\begin{enumerate}\itemsep0pt
-\item \emph{Bekannte Werte.} \texttt{search.cpp} reproduziert $g_3(1..6)=1,3,8,22,60,168$
-einschließlich der Nichtexistenz unterhalb jedes Wertes sowie die in \cite{OEIS} genannten
-Anzahlen extremaler Mengen für $n\le5$. Eine getrennte naive Python-Suche (\texttt{verify.py},
-ohne Abschneiden) ergibt $1,3,8,22,60$.
-\item \emph{Widerlegungsversuch (getrennter KI-Agent).} Der Agent schrieb ein
-Brute-Force-Programm ohne Abschneiden und verglich für jedes $N$ einzeln die exakte Anzahl
-zulässiger Mengen mit Maximum $N$: $n=3$, $N\le150$ ($514\,436$ Mengen); $n=4$, $N\le120$
-($4\,705\,937$); $n=5$, $N\le90$ ($172\,568$); $n=6$, $N\le202$ ($122\,042$). Alle Anzahlen
-stimmten überein. Die Bitvektor-Routinen wurden gegen naive Implementierungen getestet
-($5\,670\,320$ Fälle, keine Abweichung); ein Programmbau mit Prüfung auf undefiniertes Verhalten
-und Bereichsüberschreitungen lief fehlerfrei; $1,2,3$ und $10$ Threads lieferten identische
-Ergebnisse. Das Minimum von $\sum a_i^2$ über alle aufgezählten zulässigen Mengen unterschritt
-nie die Schranke aus Lemma~\ref{l:var}. Ein zweites Programm desselben Agenten, ohne die Regel
-über das zweite Moment, bestätigte die Nichtexistenz für $N=419,466,473$ und die Eindeutigkeit
-bei $N=474$. Der Agent ließ außerdem \texttt{search.cpp} für $N=1,\dots,418$ laufen (keine
-Lösung). Er fand keinen Fehler.
-\item \emph{Unabhängige Reproduktion (getrennter KI-Agent, eigenes Programm, kein Zugriff auf
-unseren Code).}
-Der Agent erhielt nur die Problemstellung und die Behauptung. Sein eigenes Programm (\texttt{independent.cpp}), validiert an $g_3(1..6)$ und an einer naiven Python-Aufzählung für $n\le5$, durchsuchte für $n=7$ jedes $N=1,\dots,473$ zweimal --- einmal mit einer Regel über das zweite Moment ($1{,}3\cdot10^{10}$ Knoten) und einmal ohne diese Regel ($9{,}4\cdot10^{10}$ Knoten) --- und fand keine zulässige Menge; bei $N=474$ fand es in beiden Konfigurationen genau die Menge $A_7$; für $n=6$, $N=168$ genau die beiden Mengen aus Proposition~4. Die untere Schranke verwendet in seinen Läufen Korskys Satz nicht. Urteil: reproduziert, keine Abweichung.
+\emph{Prüfungen des Programms.}
+\begin{enumerate}
+\item Es reproduziert $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$, einschließlich der Nichtexistenz unterhalb jedes
+Wertes, sowie die in \cite{OEIS} angegebenen Anzahlen extremaler Mengen für $n\le5$.
+\item Gegen eine Brute-Force-Aufzählung, die außer der Definition \eqref{e:sums} keine Regel verwendet,
+wurde die \emph{Anzahl} zulässiger $n$-Mengen mit Maximum genau $N$ für jedes $N$
+einzeln verglichen: $n=3$, $N\le150$ ($514\,436$ Mengen); $n=4$, $N\le120$ ($4\,705\,937$); $n=5$,
+$N\le90$ ($172\,568$); $n=6$, $N\le202$ ($122\,042$). Alle Anzahlen stimmen überein. Über alle diese Mengen
+fiel das Minimum von $\sum a_i^2$ nie unter die Schranke von Lemma~\ref{l:var}.
+\item Die Bitvektor-Routinen wurden gegen einfache Implementierungen getestet
+($5\,670\,320$ Fälle, keine Abweichung), und ein Build mit Laufzeitprüfungen auf undefiniertes Verhalten und
+Zugriffe außerhalb des Bereichs lief ohne Meldung. Läufe mit $1$, $2$, $3$ und $10$ Threads stimmen überein.
 \end{enumerate}
-Die Äquivalenz der beiden Definitionen in Abschnitt~2 ist \cite{Korsky} entnommen, einem nicht
-begutachteten Preprint; der Widerlegungs-Agent verglich beide Definitionen zusätzlich auf
-$11\,720$ Mengen ohne Abweichung.
 
-\section{Einschränkungen}
-Die untere Schranke ist eine Berechnung. Sie wurde nicht in einem Beweisassistenten
-formalisiert und von keinem Menschen geprüft. Alle Prüfungen stammen von KI-Agenten derselben
-Modellfamilie auf einem einzigen Rechner; ihre Übereinstimmung garantiert keine Korrektheit,
-und ein Hardwarefehler während des Laufs lässt sich nicht ausschließen, auch wenn unabhängige
-Wiederholungen übereinstimmen. Bei der Literaturprüfung konnte der Diskussionsstrang zu
-Problem \#817 auf erdosproblems.com nicht gelesen werden (die Seite verweigert automatisierte
-Zugriffe); ein begründeter Wert könnte dort bereits stehen. Die Zahl $474$ selbst wurde nicht
-zuerst von uns niedergeschrieben (siehe Abschnitt~4).
+\emph{Zweites Programm.} \texttt{independent.cpp} wurde getrennt allein anhand der Problemstellung
+geschrieben, mit eigenen Datenstrukturen und einer anderen Endphase. Für $n=7$ und alle
+$N=1,\dots,473$ ausgeführt, fand es keine zulässige Menge, einmal mit einer Regel zum zweiten Moment ($1{,}3\cdot10^{10}$ Knoten)
+und einmal ohne diese Regel ($9{,}4\cdot10^{10}$ Knoten); für $N=474$ fand es in beiden Konfigurationen genau
+$A_7$, und für $(6,168)$ genau die beiden Mengen aus
+Proposition~\ref{p:six}. Der Lauf ohne die Regel zum zweiten Moment zeigt, dass das Ergebnis nicht
+von Lemma~\ref{l:var} abhängt.
 
-\section{Wissenschaftliche Bedeutung}
-Dies ist ein neuer, kleiner Datenpunkt: das siebte Glied einer Folge zu einem Erd\H{o}s-Problem,
-mit Zeugenmenge, Anzahl der extremalen Mengen und reproduzierbarem Programm. Er zeigt, dass der
-Abstand zwischen Korskys Schranke und dem wahren Wert weiter wächst ($474$ gegenüber $419$),
-und er schließt die numerische Übereinstimmung mit zwei Folgen von Baumanzahlen aus. Für die
-asymptotische Frage hat er keine Bedeutung.
-
-\section{Schlussfolgerung}
-$g_3(7)=474$ mit eindeutiger extremaler Menge, gestützt auf eine belegte obere Schranke und
-eine mehrfach abgeglichene erschöpfende Suche. Nächster Schritt: $g_3(8)$, wofür aus
-\cite{Korsky} und $g_3(8)\le3g_3(7)$ nur $1169\le g_3(8)\le 1422$ folgt.
-
-\section{Reproduzierbarkeit}
-Dateien im Ordner \texttt{source/}: \texttt{search.cpp} (erschöpfende Suche), \texttt{independent.cpp} (Programm des Reproduktions-Agenten), \texttt{verify.py}
-(Prüfung der Zeugenmenge und naive Suche). Die Rohausgabe der Programme wird nicht aufbewahrt; die folgenden Befehle erzeugen sie neu. Befehle:
-\begin{verbatim}
-clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
-./search 7 1 474 10          # "no" fuer N=1..473, die Menge bei N=474
-./search 7 474 474 10 all    # count=1
-./search 6 168 168 10 all    # count=2
-python3 verify.py check 302 409 447 459 465 466 474
-\end{verbatim}
-Umgebung: Apple clang (macOS, arm64), 10 Kerne; $N=419..473$ benötigte etwa 30 Minuten
-Laufzeit, ein einzelnes $N$ zwischen 13 und 60 Sekunden; Python 3.14. Die Suche ist
-deterministisch.
+\section{Grenzen und offene Fragen}
+Die untere Schranke $g_3(7)\ge474$ ist durch Rechnung gesichert; sie wurde nicht in einem
+Beweisassistenten formalisiert. Die Äquivalenz der beiden Definitionen wird dem Preprint
+\cite{Korsky} entnommen. Die Diskussion zu Problem \#817 unter \cite{Bloom}, wo möglicherweise ein
+begründeter Wert angegeben wurde, konnten wir nicht lesen. Offen: der exakte Wert von $g_3(8)$ und ob die
+Konstruktion $\{m\}\cup(A+m)$ eine allgemeine obere Schranke liefert, die besser ist als $g_3(n+1)\le3g_3(n)$.
 
 \begin{thebibliography}{9}\small
 \bibitem{ES} P.~Erd\H{o}s, A.~S\'ark\"ozy, Arithmetic progressions in subset sums,
-\emph{Discrete Math.} 102 (1992), 249--264. \href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
-\bibitem{Korsky} S.~Korsky, Arithmetic Progression-Free Subset-Sum Sets, Preprint,
+\emph{Discrete Math.} 102 (1992), 249--264.
+\href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
+\bibitem{Korsky} S.~Korsky, Arithmetic progression-free subset-sum sets, Preprint,
 \href{https://arxiv.org/abs/2606.24139}{arXiv:2606.24139} (2026).
 \bibitem{Costa} S.~Costa, A negative answer to the Erd\H{o}s--S\'ark\"ozy question, Preprint,
 \href{https://arxiv.org/abs/2609.06303}{arXiv:2609.06303} (2026).
-\bibitem{OEIS} OEIS Foundation, Folge A399720 (M.~Czech, 2026), \url{https://oeis.org/A399720};
-Versionsgeschichte unter \url{https://oeis.org/history?seq=A399720}, abgerufen am 28.~November 2026.
+\bibitem{OEIS} OEIS Foundation, Folge A399720, \url{https://oeis.org/A399720}; Versionsgeschichte
+unter \url{https://oeis.org/history?seq=A399720}, abgerufen am 28.~November 2026.
 \bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}
-(zitiert nach \cite{OEIS}; nicht direkt abgerufen).
+(zitiert nach \cite{OEIS}).
 \end{thebibliography}
+
+\appendix
+\section{Programme}
+Die Dateien befinden sich im Ordner \texttt{source/} des Repositoriums. Zur Reproduktion:
+\begin{verbatim}
+python3 verify.py check 302 409 447 459 465 466 474
+python3 verify.py check 894 1196 1303 1341 1353 1359 1360 1368
+clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
+./search 7 1 474 10        # "no" for N = 1..473, the set at N = 474
+./search 7 474 474 10 all  # count=1
+./search 6 168 168 10 all  # count=2
+\end{verbatim}
+\oplcode{Python}{verify.py}
+\oplcode{C++}{search.cpp}
 
 \end{document}

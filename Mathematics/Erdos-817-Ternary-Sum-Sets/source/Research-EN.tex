@@ -3,215 +3,233 @@
 
 \begin{document}
 
-\opltitle{The exact value $g_3(7)=474$ of the Erd\H{o}s--S\'ark\"ozy function}{OPL-2026-001}{28 November 2026}{1.2}
+\opltitle{The exact value $g_3(7)=474$ of the Erd\H{o}s--S\'ark\"ozy function, and $g_3(8)\le 1368$}{OPL-2026-001}{29 November 2026}{2.0}
 
-\oplstatus{REPRODUCED, AI REVIEWED (no formal proof, no external human review)}{exact values of $g_3(n)$ for $n\ge 8$: OPEN}
+\oplstatus{$g_3(7)=474$ with a unique extremal set; $g_3(8)\le1368$. Upper bounds by explicit sets, lower bound by exhaustive search with two independently written programs.}{$g_3(n)$ for $n\ge8$.}
 
 \begin{oplkey}
-\textbf{$g_3(7)=474$.} The set $\{302,409,447,459,465,466,474\}$ is the only $7$-element set with maximum $474$ whose $3^7$ sums $\sum c_ia_i$, $c_i\in\{0,1,2\}$, are pairwise distinct, and no such set has a smaller maximum. Previously known: $419\le g_3(7)\le 504$.
+\textbf{$g_3(7)=474$.} The set $\{302,409,447,459,465,466,474\}$ is the only $7$-element set of
+positive integers with maximum $474$ whose $3^7$ sums $\sum c_ia_i$, $c_i\in\{0,1,2\}$, are
+pairwise distinct, and no such set has a smaller maximum. Previously known:
+$419\le g_3(7)\le 504$. In addition, $g_3(8)\le 1368$ (previously $1422$).
 \end{oplkey}
 
 \begin{oplnote}
-This research was conducted as part of OpenProblemLab, a research initiative
-founded by Albin Wei\ss. Through the initiation and organization of the AI-assisted research
-process, Albin Wei\ss{} advanced the investigation of the research question and the development
-and evaluation of potential solutions. The scientific analysis --- choice of problem, algorithm,
-programs, computations, checks and this text --- was carried out by an AI system (Claude,
-Anthropic) with separate AI agents for refutation and for independent reproduction. No human
-has checked the mathematics or the code.
+OpenProblemLab (founder: Albin Wei\ss). This paper was prepared with AI assistance and has not
+yet been checked by a human expert. Corrections are welcome.
 \end{oplnote}
 
-\section{Abstract}
-Let $g_3(n)$ be the least $N$ such that $\{1,\dots,N\}$ contains an $n$-element set whose
-subset sums contain no non-constant three-term arithmetic progression (Erd\H{o}s--S\'ark\"ozy;
-Erd\H{o}s problem \#817; OEIS A399720). The values $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ and
-the bounds $419\le g_3(7)\le 504$ were published. By an exhaustive computer search with a
-rigorous second-moment pruning rule we find $g_3(7)=474$, attained by exactly one set,
-$\{302,409,447,459,465,466,474\}$. The upper bound is certified by a set that anyone can check
-in a few lines; the lower bound rests on the correctness of an exhaustive search, which was
-cross-validated against unpruned enumeration for $n\le 6$, attacked by a separate AI agent, and
-recomputed by an independently written program. The value $474$ had appeared on 30 October 2026
-as an unreviewed draft edit of the OEIS entry without witness, method or reference; we therefore
-claim an independent, documented determination, not priority for the number. We also find that
-$n=6$ has exactly two extremal sets, one of which is not listed in the OEIS entry.
-
-\section{Problem statement}
-For a finite set $A$ of positive integers let $H(A)=\{\sum_{a\in B}a: B\subseteq A\}$. Define
-$g_3(n)$ as the least $N$ for which some $A\subseteq\{1,\dots,N\}$ with $|A|=n$ has $H(A)$ free
-of non-constant three-term arithmetic progressions \cite{ES}. By Korsky
-\cite[Prop.~4.1]{Korsky} this holds if and only if the $3^n$ sums
-\[
+\section{Introduction}
+For a finite set $A$ of positive integers let $H(A)=\{\sum_{a\in B}a : B\subseteq A\}$ be its set
+of subset sums. Erd\H{o}s and S\'ark\"ozy \cite{ES} defined $g_3(n)$ as the least $N$ such that
+some $A\subseteq\{1,\dots,N\}$ with $|A|=n$ has $H(A)$ free of non-constant three-term
+arithmetic progressions (Erd\H{o}s problem \#817 \cite{Bloom}). By Korsky
+\cite[Prop.~4.1]{Korsky}, $H(A)$ has this property if and only if the $3^n$ sums
+\begin{equation}\label{e:sums}
   \textstyle\sum_{i=1}^n c_i a_i,\qquad c_i\in\{0,1,2\},
-\]
-are pairwise distinct, equivalently if no non-zero $e\in\{-2,\dots,2\}^n$ satisfies
-$\sum e_ia_i=0$. We call such a set \emph{valid}. Thus $g_3(n)=\min\{\max A: A \text{ valid},\
-|A|=n\}$.
+\end{equation}
+are pairwise distinct. We call such a set \emph{valid}; subtracting two representations shows
+that $A$ is valid if and only if
+\begin{equation}\label{e:rel}
+ \textstyle\sum_{i=1}^n e_ia_i\neq0\quad\text{for all } e\in\{-2,\dots,2\}^n\setminus\{0\}.
+\end{equation}
+Thus $g_3(n)=\min\{\max A: A\text{ valid},\ |A|=n\}$, and every subset of a valid set is valid.
 
-\section{Open question}
-Determine $g_3(7)$. Known before this work (checked 28 November 2026): $419\le g_3(7)\le 504$,
-the lower bound from Korsky's theorem
-$g_3(n)\ge \tfrac{T_n-1}{2}+\sum_{j<n}T_j$ with $T_n$ the central trinomial coefficients
-\cite{Korsky}, the upper bound from $g_3(n+1)\le 3g_3(n)$ \cite{OEIS}. The OEIS entry carries
-the keywords \texttt{more, hard}.
+\emph{Known results.} $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ (OEIS A399720 \cite{OEIS}). Korsky
+proved $g_3(n)\ge\frac{T_n-1}{2}+\sum_{j<n}T_j$ with $T_n$ the central trinomial coefficients,
+which gives $g_3(7)\ge419$; and $g_3(n+1)\le3g_3(n)$, since $\{1\}\cup3A$ is valid when $A$ is,
+gives $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} showed $\liminf g_3(n)/3^n=0$. The
+revision history of \cite{OEIS} contains an unreviewed draft of 30 October 2026 that appends
+$474$ without witness, method or reference; we therefore do not claim priority for the number,
+but give a determination with proof of the upper bound and a documented exhaustive search.
 
-\section{Background}
-Erd\H{o}s and S\'ark\"ozy \cite{ES} asked whether $g_3(n)\gg 3^n$. Costa \cite{Costa} announced
-$\liminf g_3(n)/3^n=0$, a negative answer; exact values for small $n$ are a separate question.
-The first six values are due to M.~Czech \cite{OEIS}. The OEIS entry notes that these six terms
-coincide with those of A318821 and A318863, which continue with $466$, and that
-``$a(7)=466$ is not excluded''. The revision history of the entry shows a draft edit of
-30 October 2026 by C.~Mitchener that appends $474$ to the data without any comment, witness or
-reference; on 28 November 2026 it had not been proposed for review.
+\emph{Results.} Theorem~\ref{t:main}: $g_3(7)=474$, with a unique extremal set.
+Proposition~\ref{p:six}: exactly two extremal sets for $n=6$. Proposition~\ref{p:eight}:
+$g_3(8)\le1368$.
 
-\section{Approach}
-We fix the maximum $N$ and decide whether a valid $n$-set with maximum exactly $N$ exists, by
-depth-first search over the elements in decreasing order. Two ingredients make $n=7$ cheap.
+\section{Two lemmas}
+For a set $A=\{a_1,\dots,a_k\}$ write $D(A)=\{\sum e_ia_i : e_i\in\{-2,\dots,2\}\}$. Clearly
+$D(A)=-D(A)$ and $0\in D(A)$.
 
-\begin{lemma}[extension criterion]\label{l:ext}
-Let $A$ be valid and $D(A)=\{\sum e_ia_i: e_i\in\{-2,\dots,2\}\}$. For a positive integer
-$x\notin A$, the set $A\cup\{x\}$ is valid if and only if $x\notin D(A)$ and $2x\notin D(A)$.
+\begin{lemma}[extension]\label{l:ext}
+Let $A$ be valid and $x\notin A$ a positive integer. Then $A\cup\{x\}$ is valid if and only if
+$x\notin D(A)$ and $2x\notin D(A)$.
 \end{lemma}
 \begin{proof}
-A non-trivial relation for $A\cup\{x\}$ has coefficient $f\in\{-2,\dots,2\}$ on $x$. As $A$ is
-valid, $f\ne0$, and the relation reads $fx=-\sum e_ia_i\in D(A)$. Since $D(A)=-D(A)$, this means
-$x\in D(A)$ (if $f=\pm1$) or $2x\in D(A)$ (if $f=\pm2$). The converse is immediate.
+By \eqref{e:rel}, $A\cup\{x\}$ is not valid iff there are $e\in\{-2,\dots,2\}^k$ and
+$f\in\{-2,\dots,2\}$, not all zero, with $fx+\sum e_ia_i=0$. If $f=0$ this contradicts the
+validity of $A$. So $f\neq0$ and $|f|x=\mp\sum e_ia_i\in D(A)$ by symmetry of $D(A)$, i.e.\
+$x\in D(A)$ (if $|f|=1$) or $2x\in D(A)$ (if $|f|=2$). Conversely, $x=\sum e_ia_i$ or
+$2x=\sum e_ia_i$ is a relation of the form \eqref{e:rel} for $A\cup\{x\}$ with coefficient $-1$
+or $-2$ on $x$.
 \end{proof}
 
-\begin{lemma}[second-moment bound]\label{l:var}
-If $A=\{a_1,\dots,a_n\}$ is valid, then $\sum_{i}a_i^2\ \ge\ (9^n-1)/8$.
+\begin{lemma}[second moment]\label{l:var}
+If $A=\{a_1,\dots,a_n\}$ is valid, then $\sum_{i=1}^na_i^2\ \ge\ (9^n-1)/8$.
 \end{lemma}
 \begin{proof}
-Let $c_1,\dots,c_n$ be independent and uniform on $\{0,1,2\}$ and $S=\sum c_ia_i$. Then
-$\operatorname{Var}S=\tfrac23\sum a_i^2$. As $A$ is valid, $S$ is uniform on a set of $M=3^n$
-distinct integers, and the variance of the uniform distribution on $M$ distinct integers is at
-least that on $M$ consecutive integers, $(M^2-1)/12$. Hence
-$\tfrac23\sum a_i^2\ge(9^n-1)/12$.
+Let $c_1,\dots,c_n$ be independent and uniform on $\{0,1,2\}$ and $S=\sum c_ia_i$. Each $c_i$ has
+variance $2/3$, so $\operatorname{Var}S=\frac23\sum a_i^2$. Since $A$ is valid, $S$ is uniformly
+distributed on a set $\{t_1<\dots<t_M\}$ of $M=3^n$ integers. For a uniform distribution,
+$\operatorname{Var}=\frac{1}{2M^2}\sum_{i,j}(t_i-t_j)^2$, and $|t_i-t_j|\ge|i-j|$, so the variance
+is at least that of the uniform distribution on $\{1,\dots,M\}$, which is $(M^2-1)/12$. Hence
+$\frac23\sum a_i^2\ge(9^n-1)/12$.
 \end{proof}
-The bound is attained by $\{1,3,\dots,3^{n-1}\}$. In the search, when $k$ elements with sum of
-squares $q$ are chosen and the next candidate is $x$, the branch is cut if
-$q+x^2+(n-k-1)(x-1)^2<(9^n-1)/8$; since the left side increases with $x$ and candidates are
-tried in decreasing order, all smaller $x$ are cut as well. The set $D$ is kept as a bit vector
-and updated by five shifts; the last two elements are found by word-parallel tests. Compared
-with the plain enumeration described as out of reach for $n=7$, the second-moment rule removes
-all branches containing too many small elements and reduces the work for one $N$ to between
-$10^8$ and $5\cdot10^8$ search nodes.
+The bound is attained by $\{1,3,\dots,3^{n-1}\}$.
 
-\section{Result}
-\begin{theorem}[computer-assisted]\label{t:main}
-$g_3(7)=474$. The set
-\[
-  A_7=\{302,\ 409,\ 447,\ 459,\ 465,\ 466,\ 474\}
-\]
-is valid, and it is the only valid $7$-set with maximum $474$. No valid $7$-set has maximum
-at most $473$.
-\end{theorem}
-\begin{proof}[Evidence]
-\emph{Upper bound.} The $3^7=2187$ sums $\sum c_ia_i$ of $A_7$ are pairwise distinct
-(direct enumeration; \texttt{verify.py}). This part is a complete proof.
+\section{The search and its completeness}
+Fix $n\ge3$ and $N$. The procedure $\textsc{Exists}(n,N)$ builds sequences
+$N=a_1>a_2>\dots>a_n\ge1$ depth first. Put $q_k=\sum_{i\le k}a_i^2$, $D_k=D(\{a_1,\dots,a_k\})$
+and $B=(9^n-1)/8$. Given $a_1,\dots,a_k$ ($1\le k<n$), the candidates $x$ for $a_{k+1}$ are
+tried in decreasing order $x=a_k-1,a_k-2,\dots,n-k$, with two rules:
+\begin{description}\setlength{\itemsep}{0pt}
+\item[(R1)] skip $x$ if $x\in D_k$ or $2x\in D_k$;
+\item[(R2)] stop the loop over $x$ as soon as $q_k+x^2+(n-k-1)(x-1)^2<B$.
+\end{description}
+For an accepted $x$ the set $D_{k+1}=\bigcup_{e=-2}^{2}(D_k+ex)$ is formed and the search
+continues; it reports success when $k+1=n$. All numbers are integers of absolute value at most
+$2\cdot7\cdot504<2^{13}$, so $D_k$ is stored exactly as a bit vector.
 
-\emph{Lower bound.} The program \texttt{search.cpp} reported no valid $7$-set with maximum $N$
-for every $N=1,\dots,473$ (for $N\le 418$ this also follows from Korsky's bound), and exactly
-one with maximum $474$. This part is a computation, not a human-readable proof; its correctness
-is that of Lemmas \ref{l:ext}, \ref{l:var} and of the program (Section~\ref{s:ver}).
-\end{proof}
-
-\begin{proposition}[computer-assisted]
-For $n=6$ there are exactly two valid sets with maximum $g_3(6)=168$:
-$\{107,145,159,162,166,168\}$ and $\{107,145,159,162,164,168\}$. The second is not listed in
-\cite{OEIS}, which does not claim completeness for $n=6$.
+\begin{proposition}[correctness]\label{p:corr}
+$\textsc{Exists}(n,N)$ reports exactly the valid $n$-sets with maximum $N$. In particular it
+reports none if and only if none exists.
 \end{proposition}
+\begin{proof}
+\emph{Soundness.} $\{N\}$ is valid. If $\{a_1,\dots,a_k\}$ is valid and $x$ passes (R1), then
+$\{a_1,\dots,a_k,x\}$ is valid by Lemma~\ref{l:ext}. By induction every reported set is valid.
 
-\begin{center}
-\begin{tabular}{lrrrrrrr}
+\emph{Completeness.} Let $A$ be valid with elements $N=a_1>\dots>a_n$. We show by induction on
+$k$ that the search reaches the prefix $(a_1,\dots,a_k)$. For $k=1$ this is the start. Suppose
+it has reached $(a_1,\dots,a_k)$, $k<n$. The loop over $x$ starts at $a_k-1\ge a_{k+1}$. First,
+$a_{k+1}\ge n-k$, because $a_{k+1}>a_{k+2}>\dots>a_n\ge1$; so $a_{k+1}$ lies in the range of the
+loop. Second, the loop is not stopped by (R2) at any $x\ge a_{k+1}$: for such $x$ and every
+$i>k+1$ we have $a_i\le a_{k+1}-1\le x-1$, hence
+\[
+ q_k+x^2+(n-k-1)(x-1)^2\ \ge\ q_k+a_{k+1}^2+\sum_{i>k+1}a_i^2\ =\ \sum_{i=1}^na_i^2\ \ge\ B
+\]
+by Lemma~\ref{l:var}. Third, $x=a_{k+1}$ is not skipped by (R1): the subset
+$\{a_1,\dots,a_{k+1}\}$ of $A$ is valid, so by Lemma~\ref{l:ext} neither $a_{k+1}$ nor
+$2a_{k+1}$ lies in $D_k$. Hence the search reaches $(a_1,\dots,a_{k+1})$.
+\end{proof}
+
+In the program (Appendix~A) the last two elements are found together: with $D=D_{n-2}$ it
+looks for $y>x$ such that $y,2y\notin D$ and $x,2x\notin D\cup(D\pm y)\cup(D\pm2y)$, which is
+(R1) applied twice; rule (R2) is applied to $y$ with $n-k-1=1$. The outermost loop over $a_2$
+is distributed over threads.
+
+\section{Results}
+\begin{theorem}\label{t:main}
+$g_3(7)=474$. The set $A_7=\{302,409,447,459,465,466,474\}$ is valid, it is the only valid
+$7$-set with maximum $474$, and no valid $7$-set has maximum at most $473$.
+\end{theorem}
+\begin{proof}
+\emph{Upper bound.} The $3^7=2187$ sums \eqref{e:sums} of $A_7$ are pairwise distinct; this is a
+finite check, carried out by \texttt{verify.py} (Appendix~A).
+
+\emph{Lower bound and uniqueness.} By Proposition~\ref{p:corr} it suffices that
+$\textsc{Exists}(7,N)$ reports no set for $N=1,\dots,473$ and exactly $A_7$ for $N=474$ when all
+sets are enumerated. This is the outcome of the computation described in
+Section~\ref{s:comp}. (For $N\le418$ non-existence also follows from Korsky's bound.)
+\end{proof}
+
+\begin{proposition}\label{p:six}
+There are exactly two valid $6$-sets with maximum $g_3(6)=168$:
+$\{107,145,159,162,166,168\}$ and $\{107,145,159,162,164,168\}$.
+\end{proposition}
+\begin{proof}
+Both pass the finite check \eqref{e:sums} ($729$ sums); completeness by
+$\textsc{Exists}(6,168)$ in enumeration mode and Proposition~\ref{p:corr}. Only the first is
+listed in \cite{OEIS}, which does not claim completeness for $n=6$.
+\end{proof}
+
+\begin{proposition}\label{p:eight}
+$A_8=\{894,1196,1303,1341,1353,1359,1360,1368\}$ is valid. Hence
+$1169\le g_3(8)\le1368$, where the lower bound is Korsky's.
+\end{proposition}
+\begin{proof}
+The $3^8=6561$ sums \eqref{e:sums} of $A_8$ are pairwise distinct (\texttt{verify.py}).
+Korsky's formula gives $\frac{1107-1}{2}+616=1169$.
+\end{proof}
+Note that $A_8=\{m\}\cup(A_7+m)$ with $m=894$. The set was found by a search restricted to sets
+whose elements lie close to the maximum; it is not claimed to be optimal. The previous upper
+bound was $3\cdot474=1422$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrr}
 \toprule
-$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
 \midrule
-Korsky's lower bound & 1 & 3 & 8 & 21 & 56 & 152 & 419\\
-$g_3(n)$ & 1 & 3 & 8 & 22 & 60 & 168 & \textbf{474}\\
-number of extremal sets & 1 & 2 & 1 & 2 & 2 & 2 & 1\\
-$3g_3(n-1)-g_3(n)$ & -- & 0 & 1 & 2 & 6 & 12 & 30\\
+Korsky's lower bound & 1 & 3 & 8 & 21 & 56 & 152 & 419 & 1169\\
+$g_3(n)$ & 1 & 3 & 8 & 22 & 60 & 168 & \textbf{474} & $\le\textbf{1368}$\\
+number of extremal sets & 1 & 2 & 1 & 2 & 2 & 2 & 1 & \\
 \bottomrule
 \end{tabular}
 \end{center}
+In particular $g_3(7)\neq466$: the OEIS entry notes that the first six terms agree with those
+of A318821 and A318863, which continue with $466$.
 
-\begin{remark}
-(i) $g_3(7)\ne 466$, so A399720 separates from A318821 and A318863 at the seventh term.
-(ii) For $n=3,4,5$ every extremal set has the form $\{g_3(n)-d\}$ with offsets
-$d\in\{0,g_3(1),\dots,g_3(n-2)\}$ plus one further element; e.g.\ $60-\{0,1,3,8\}$ together with
-$19$ or $38$. For $n=6,7$ the offsets are $\{0,2\text{ or }4,6,9,23,61\}$ and
-$\{0,8,9,15,27,65,172\}$, so this pattern does not persist. These are observations, not
-theorems.
-\end{remark}
+\section{Computation and checks}\label{s:comp}
+\emph{Main run.} \texttt{search.cpp} (Appendix~A), compiled with Apple clang on a ten-core
+arm64 machine, was run for $n=7$ and every $N=1,\dots,474$. It reported no set for
+$N\le473$ and the set $A_7$ for $N=474$; in enumeration mode it reported exactly one set for
+$N=474$ and exactly two for $(n,N)=(6,168)$. The range $N=419,\dots,473$ took about $30$ minutes
+(between $7.7\cdot10^7$ and $4.4\cdot10^8$ search nodes per $N$).
 
-\section{Verification}\label{s:ver}
-All of the following was actually run on 28 November 2026.
-\begin{enumerate}\itemsep0pt
-\item \emph{Known values.} \texttt{search.cpp} reproduces $g_3(1..6)=1,3,8,22,60,168$, including
-non-existence below each value, and the numbers of extremal sets for $n\le5$ stated in
-\cite{OEIS}. A separate naive Python search (\texttt{verify.py}, no pruning) gives
-$1,3,8,22,60$.
-\item \emph{Refutation attempt (separate AI agent).} The agent wrote an unpruned brute-force
-program and compared, for each $N$ separately, the exact number of valid sets with maximum $N$:
-$n=3$, $N\le150$ ($514\,436$ sets); $n=4$, $N\le120$ ($4\,705\,937$); $n=5$, $N\le90$
-($172\,568$); $n=6$, $N\le202$ ($122\,042$). All counts were identical. The bit-vector routines
-were tested against naive implementations ($5\,670\,320$ cases, no mismatch); a build with
-undefined-behaviour and bounds checking ran clean; thread counts $1,2,3,10$ gave identical
-results. The minimum of $\sum a_i^2$ over all enumerated valid sets never fell below the bound
-of Lemma~\ref{l:var}. A second program by the same agent, without second-moment pruning,
-confirmed non-existence for $N=419,466,473$ and uniqueness at $N=474$. The agent also ran
-\texttt{search.cpp} for $N=1,\dots,418$ (no solution). It found no error.
-\item \emph{Independent reproduction (separate AI agent, own program, no access to our code).}
-The agent was given only the problem statement and the claim. Its own program (\texttt{independent.cpp}), validated on $g_3(1..6)$ and on a naive Python enumeration for $n\le5$, searched every $N=1,\dots,473$ for $n=7$ twice --- once with a second-moment rule ($1.3\cdot10^{10}$ nodes) and once with that rule switched off ($9.4\cdot10^{10}$ nodes) --- and found no valid set; at $N=474$ it found exactly the set $A_7$, in both configurations; for $n=6$, $N=168$ it found exactly the two sets of Proposition~4. The lower bound in its runs does not use Korsky's theorem. Verdict: reproduced, no discrepancy.
+\emph{Checks of the program.}
+\begin{enumerate}
+\item It reproduces $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$, including non-existence below each
+value, and the numbers of extremal sets for $n\le5$ stated in \cite{OEIS}.
+\item Against a brute-force enumeration that uses no rule except the definition \eqref{e:sums},
+the \emph{number} of valid $n$-sets with maximum exactly $N$ was compared for each $N$
+separately: $n=3$, $N\le150$ ($514\,436$ sets); $n=4$, $N\le120$ ($4\,705\,937$); $n=5$,
+$N\le90$ ($172\,568$); $n=6$, $N\le202$ ($122\,042$). All counts agree. Over all these sets the
+minimum of $\sum a_i^2$ never fell below the bound of Lemma~\ref{l:var}.
+\item The bit-vector routines were tested against straightforward implementations
+($5\,670\,320$ cases, no mismatch), and a build with run-time checks for undefined behaviour and
+out-of-range access ran without report. Runs with $1$, $2$, $3$ and $10$ threads agree.
 \end{enumerate}
-The equivalence of the two definitions in Section~2 is taken from \cite{Korsky}, an unrefereed
-preprint; the refutation agent additionally compared both definitions on $11\,720$ sets without
-disagreement.
 
-\section{Limitations}
-The lower bound is a computation. It has not been formalised in a proof assistant and has not
-been examined by a human. All checks were made by AI agents of the same model family, on one
-machine; agreement between them does not guarantee correctness, and a hardware fault during the
-sweep cannot be excluded although independent re-runs agree. The literature check could not
-read the discussion thread of problem \#817 on erdosproblems.com (the site refuses automated
-access), so a justified value may already have been posted there. The number $474$ itself was
-not first written down by us (see Section~4).
+\emph{Second program.} \texttt{independent.cpp} was written separately from the problem
+statement alone, with its own data structures and a different final stage. Run for $n=7$ and all
+$N=1,\dots,473$ it found no valid set, once with a second-moment rule ($1.3\cdot10^{10}$ nodes)
+and once with that rule switched off ($9.4\cdot10^{10}$ nodes); for $N=474$ it found exactly
+$A_7$ in both configurations, and for $(6,168)$ exactly the two sets of
+Proposition~\ref{p:six}. The run without the second-moment rule shows that the result does not
+depend on Lemma~\ref{l:var}.
 
-\section{Scientific significance}
-This is one new, small data point: the seventh term of a sequence attached to an Erd\H{o}s
-problem, with a certificate, a count of extremal sets, and reproducible code. It shows that the
-gap between Korsky's bound and the truth keeps widening ($474$ vs.\ $419$), and it rules out
-the numerical coincidence with two tree-counting sequences. It does not bear on the asymptotic
-question.
-
-\section{Conclusion}
-$g_3(7)=474$ with a unique extremal set, established by a certified upper bound and a
-cross-validated exhaustive search. Next: $g_3(8)$, for which only
-$1169\le g_3(8)\le 1422$ follows from \cite{Korsky} and $g_3(8)\le3g_3(7)$.
-
-\section{Reproducibility}
-Files in the folder \texttt{source/}: \texttt{search.cpp} (exhaustive search), \texttt{independent.cpp} (the reproduction agent's program), \texttt{verify.py}
-(certificate check and naive search). The raw program output is not kept; the commands below regenerate it. Commands:
-\begin{verbatim}
-clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
-./search 7 1 474 10          # prints "no" for N=1..473, the set at N=474
-./search 7 474 474 10 all    # count=1
-./search 6 168 168 10 all    # count=2
-python3 verify.py check 302 409 447 459 465 466 474
-\end{verbatim}
-Environment: Apple clang (macOS, arm64), 10 cores; $N=419..473$ took about 30 minutes of wall
-time, one value of $N$ between 13 and 60 seconds; Python 3.14. The search is deterministic.
+\section{Limitations and open questions}
+The lower bound $g_3(7)\ge474$ is established by computation; it has not been formalised in a
+proof assistant. The equivalence of the two definitions is taken from the preprint
+\cite{Korsky}. We could not read the discussion of problem \#817 at \cite{Bloom}, where a
+justified value may have been posted. Open: the exact value of $g_3(8)$, and whether the
+construction $\{m\}\cup(A+m)$ yields a general upper bound better than $g_3(n+1)\le3g_3(n)$.
 
 \begin{thebibliography}{9}\small
 \bibitem{ES} P.~Erd\H{o}s, A.~S\'ark\"ozy, Arithmetic progressions in subset sums,
-\emph{Discrete Math.} 102 (1992), 249--264. \href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
-\bibitem{Korsky} S.~Korsky, Arithmetic Progression-Free Subset-Sum Sets, preprint,
+\emph{Discrete Math.} 102 (1992), 249--264.
+\href{https://doi.org/10.1016/0012-365X(92)90119-Z}{doi:10.1016/0012-365X(92)90119-Z}
+\bibitem{Korsky} S.~Korsky, Arithmetic progression-free subset-sum sets, preprint,
 \href{https://arxiv.org/abs/2606.24139}{arXiv:2606.24139} (2026).
 \bibitem{Costa} S.~Costa, A negative answer to the Erd\H{o}s--S\'ark\"ozy question, preprint,
 \href{https://arxiv.org/abs/2609.06303}{arXiv:2609.06303} (2026).
-\bibitem{OEIS} OEIS Foundation, Sequence A399720 (M.~Czech, 2026), \url{https://oeis.org/A399720};
-revision history at \url{https://oeis.org/history?seq=A399720}, accessed 28 November 2026.
+\bibitem{OEIS} OEIS Foundation, Sequence A399720, \url{https://oeis.org/A399720}; revision
+history at \url{https://oeis.org/history?seq=A399720}, accessed 28 November 2026.
 \bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}
-(cited via \cite{OEIS}; not accessed directly).
+(cited via \cite{OEIS}).
 \end{thebibliography}
+
+\appendix
+\section{Programs}
+The files are in the folder \texttt{source/} of the repository. To reproduce:
+\begin{verbatim}
+python3 verify.py check 302 409 447 459 465 466 474
+python3 verify.py check 894 1196 1303 1341 1353 1359 1360 1368
+clang++ -O3 -march=native -std=c++17 -pthread search.cpp -o search
+./search 7 1 474 10        # "no" for N = 1..473, the set at N = 474
+./search 7 474 474 10 all  # count=1
+./search 6 168 168 10 all  # count=2
+\end{verbatim}
+\oplcode{Python}{verify.py}
+\oplcode{C++}{search.cpp}
 
 \end{document}

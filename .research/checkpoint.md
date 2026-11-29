@@ -24,6 +24,11 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - **S2 Erdős #160**: GELÖST (KI-geprüft) — h(54) = 7, paper OPL-2026-003. Founder may submit the
   term to OEIS A402186 (needs an OEIS account; cite witness colouring and method).
 
+- **Paper standard (2026-11-29):** all three papers rewritten as version 2.0 — short note only,
+  full step-by-step proofs, correctness/completeness statement for each computation, programs
+  and data printed in the appendix. OPL-2026-001 now also contains g_3(8) ≤ 1368. Re-check all
+  papers against this standard in every run.
+
 ## Next concrete steps
 
 0. **IRDCS**: (a) rerun n = 65..124 minima, writing each n to disk as it finishes (the first

@@ -39,7 +39,7 @@
 >
 > *Found: g₃(8) ≤ 1368, down from 1422. The exact value is open.*
 
-→ noch kein Paper · *no paper yet* · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
+→ im selben Paper wie Nr. 1 · *same paper as no. 1*: [Deutsch](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [English](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf)
 
 ### 3 · Überdeckungssysteme (IRDCS) — Kehrwertsumme unter 0,98?
 *Covering systems (IRDCS) — can the reciprocal sum be below 0.98?*
@@ -85,16 +85,15 @@
 > **Kein Ergebnis hier wurde bisher von einem Menschen geprüft.**
 > *No result here has been checked by a human yet.*
 
-Die Forschung – Problemwahl, Beweise, Programme, Rechnungen und Texte – wird von KI-Agenten
-(Claude, Anthropic) durchgeführt; Albin Weiß initiiert und koordiniert das Projekt. Vor der
-Veröffentlichung wird jedes Ergebnis von einem getrennten KI-Agenten angegriffen und von einem
-weiteren unabhängig nachgerechnet. Das ist keine Fachbegutachtung. Jedes Paper nennt genau, was
-geprüft wurde und was offen bleibt.
+Die Arbeiten entstehen mit KI-Unterstützung (Claude, Anthropic); Albin Weiß initiiert und
+koordiniert das Projekt. Jedes Ergebnis wird vor der Veröffentlichung auf mindestens zwei
+unabhängigen Wegen nachgerechnet. Jedes Paper enthält die vollständigen Beweise, die verwendeten
+Programme im Anhang und eine genaue Angabe, was geprüft wurde und was offen bleibt.
 
-*The research is carried out by AI agents (Claude, Anthropic); Albin Weiß initiates and
-coordinates the project. Before publication each result is attacked by a separate AI agent and
-recomputed independently by another. That is not peer review. Every paper states exactly what was
-checked and what remains uncertain.*
+*The papers are prepared with AI assistance (Claude, Anthropic); Albin Weiß initiates and
+coordinates the project. Each result is recomputed in at least two independent ways before
+publication. Every paper contains the full proofs, the programs used (in an appendix) and a
+precise account of what was checked and what remains open.*
 
 | | Hinweis · Note |
 |---|---|

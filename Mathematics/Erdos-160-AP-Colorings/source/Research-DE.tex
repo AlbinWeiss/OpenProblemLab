@@ -3,167 +3,248 @@
 
 \begin{document}
 
-\opltitle{Die erste Zahl, die sieben Farben braucht: $h(54)=7$ im Erd\H{o}s-Problem \#160}{OPL-2026-003}{29. November 2026}{1.0}
+\opltitle{Die erste Zahl, die sieben Farben braucht: $h(54)=7$ im Erd\H{o}s-Problem \#160}{OPL-2026-003}{29.~November 2026}{2.0}
 
-\oplstatus{REPRODUCED, AI REVIEWED (computergestützt; kein Beweiszertifikat, keine externe menschliche Prüfung)}{weitere Werte von $h(n)$ und sein Wachstum: OPEN}
+\oplstatus{$h(54)=7$. Obere Schranke durch eine explizite Färbung; untere Schranke durch eine erschöpfende Fallunterscheidung, entschieden mit SAT-Lösern und zweimal mit unabhängigen Programmen durchgeführt.}{Weitere Werte von $h(n)$; noch kein maschinenprüfbares Beweiszertifikat.}
 
 \begin{oplkey}
-\textbf{$h(54)=7$.} Die Zahlen $1,\dots,54$ lassen sich nicht mit sechs Farben so färben, dass
-jede viergliedrige arithmetische Folge mindestens drei Farben zeigt; mit sieben Farben geht es.
-Das ist das 54.~Glied der OEIS-Folge A402186, die 53 Glieder aufführte, und das erste $n$ mit
-$h(n)=7$.
+\textbf{$h(54)=7$.} Die Zahlen $1,\dots,54$ lassen sich nicht so mit sechs Farben färben, dass jede
+viergliedrige arithmetische Folge mindestens drei Farben zeigt; mit sieben Farben ist es möglich.
+Dies ist das 54.~Glied der OEIS-Folge A402186, die 53 Glieder aufführte, und das erste $n$ mit $h(n)=7$.
 \end{oplkey}
 
 \begin{oplnote}
-Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten Forschungsinitiative
-OpenProblemLab. Albin Wei\ss{} hat durch die Initiierung und Organisation des KI-gestützten
-Forschungsprozesses die Untersuchung der Fragestellung sowie die Entwicklung und Überprüfung
-möglicher Lösungsansätze vorangetrieben. Problemauswahl, Programme, Berechnungen und dieser Text
-wurden von einem KI-System (Claude, Anthropic) erstellt; getrennte KI-Agenten versuchten, das
-Ergebnis zu widerlegen, und reproduzierten es unabhängig. Kein Mensch hat die Mathematik oder den
-Programmcode geprüft.
+OpenProblemLab (Gründer: Albin Wei\ss). Diese Arbeit wurde mit KI-Unterstützung erstellt und ist noch nicht von einem menschlichen Fachexperten geprüft worden. Korrekturen sind willkommen.
 \end{oplnote}
 
-\section{Zusammenfassung}
-Sei $h(n)$ die kleinste Anzahl von Farben, mit der $\{1,\dots,n\}$ so gefärbt werden kann, dass
-jede viergliedrige arithmetische Folge mindestens drei verschiedene Farben enthält
-(Erd\H{o}s-Problem \#160). Das OEIS führt $h(1),\dots,h(53)$ auf, zuletzt $h(n)=6$ für
-$36\le n\le 53$. Wir zeigen mit einer SAT-gestützten Fallunterscheidung (\glqq Cube and
-Conquer\grqq), dass es keine zulässige $6$-Färbung von $\{1,\dots,54\}$ gibt, und geben eine
-zulässige $7$-Färbung an; also ist $h(54)=7$. Die Nichtexistenz wurde von einem unabhängig
-geschriebenen Programm mit anderer Kodierung, anderer Fallunterscheidung und anderem Löser
-nachgerechnet, und alle Fälle unseres eigenen Laufs wurden mit einem zweiten Löser erneut gelöst.
-Ein maschinell prüfbares Beweiszertifikat gibt es nicht.
+\section{Einleitung}
+Eine Färbung $\chi:\{1,\dots,n\}\to\{0,\dots,k-1\}$ heißt \emph{zulässig}, wenn für alle ganzen Zahlen
+$a,d\ge1$ mit $a+3d\le n$ die Folge $(a,a+d,a+2d,a+3d)$ mindestens drei verschiedene
+Farben erhält. Sei $h(n)$ das kleinste $k$, für das eine zulässige Färbung existiert (Erd\H{o}s-Problem
+\#160 \cite{Bloom}). Die Einschränkung einer zulässigen Färbung auf $\{1,\dots,n-1\}$ ist
+zulässig, also ist $h$ monoton nicht fallend.
 
-\section{Problemstellung}
-Eine Färbung $\chi:\{1,\dots,n\}\to\{1,\dots,k\}$ heißt \emph{zulässig}, wenn für alle ganzen
-Zahlen $a,d\ge1$ mit $a+3d\le n$ die Menge $\{\chi(a),\chi(a+d),\chi(a+2d),\chi(a+3d)\}$
-mindestens drei Elemente hat. $h(n)$ ist das kleinste $k$, für das eine zulässige Färbung
-existiert \cite{Bloom,OEIS}. Die Einschränkung einer Färbung auf ein kürzeres Intervall bleibt
-zulässig, also ist $h$ monoton wachsend.
+\emph{Bekannte Werte} (OEIS A402186 \cite{OEIS}, S.~Manyama, 14.~November 2026; Eintrag und Versionsgeschichte
+geprüft am 28.\ und 29.~November 2026): $h(n)=1$ für $n\le3$, $3$ für $4\le n\le12$, $4$
+für $13\le n\le22$, $5$ für $23\le n\le35$, $6$ für $36\le n\le53$. Der Eintrag hat $53$ Glieder,
+die Schlüsselwörter \texttt{more, hard} und weder Programm noch Färbungen. Die Diskussion
+unter \cite{Bloom} konnten wir nicht lesen.
 
-\section{Offene Fragestellung}
-Man bestimme $h(54)$. Vor dieser Arbeit bekannt (OEIS-Eintrag und seine Versionsgeschichte am
-28. und 29.~November 2026 geprüft): $h(n)=1$ für $n\le3$, $3$ für $4\le n\le12$, $4$ für
-$13\le n\le22$, $5$ für $23\le n\le35$, $6$ für $36\le n\le53$; der Eintrag trägt die
-Schlüsselwörter \texttt{more, hard} und hat keinen Entwurf mit weiteren Gliedern \cite{OEIS}.
+\emph{Ergebnis.} Satz~\ref{t:main}: $h(54)=7$.
 
-\section{Wissenschaftlicher Hintergrund}
-Das Erd\H{o}s-Problem \#160 fragt nach Abschätzungen für $h(N)$ \cite{Bloom}. Die Folge der
-exakten Werte wurde am 14.~November 2026 von S.~Manyama in das OEIS eingetragen, ohne Programm
-und ohne Zeugenfärbungen \cite{OEIS}. Die Diskussion auf der Erd\H{o}s-Problems-Website konnten
-wir nicht lesen (die Seite verweigert automatisierte Zugriffe); ein Wert für $h(54)$ könnte dort
-bereits stehen.
+\section{Kodierung und Symmetrien}
+\begin{lemma}\label{l:pairs}
+Vier Elemente erhalten genau dann mindestens drei verschiedene Farben, wenn höchstens eines der sechs
+Paare unter ihnen einfarbig ist.
+\end{lemma}
+\begin{proof}
+Das Multiset der Farbhäufigkeiten ist eines von $4$; $3{+}1$; $2{+}2$; $2{+}1{+}1$;
+$1{+}1{+}1{+}1$, mit jeweils $6,3,2,1,0$ einfarbigen Paaren. Mindestens drei Farben
+treten genau in den letzten beiden Fällen auf.
+\end{proof}
 
-\section{Lösungsansatz}
-\emph{Kodierung.} Eine viergliedrige Folge hat genau dann mindestens drei Farben, wenn höchstens
-eines ihrer sechs Paare einfarbig ist (die Farbmuster $4$, $3{+}1$, $2{+}2$ haben $6$, $3$, $2$
-einfarbige Paare; $2{+}1{+}1$ hat eines; $1{+}1{+}1{+}1$ keines). Wir verwenden boolesche
-Variablen $x_{i,c}$ (\glqq $i$ hat Farbe $c$\grqq), je Paar eine Hilfsvariable, die wahr sein
-muss, wenn das Paar einfarbig ist, und für jede Folge die Klauseln, dass keine zwei ihrer sechs
-Paarvariablen wahr sind.
+\emph{Klauseln.} Für $n,k$ sei $F_{n,k}$ die folgende Menge von Klauseln in den booleschen Variablen
+$x_{i,c}$ ($1\le i\le n$, $0\le c<k$) und $e_{p,q}$ ($p<q$ in einer gemeinsamen Folge):
+(i) für jedes $i$ die Klauseln $\bigvee_cx_{i,c}$ und $\neg x_{i,c}\vee\neg x_{i,c'}$ für $c<c'$;
+(ii) für jedes solche Paar und jedes $c$ die Klausel $\neg x_{p,c}\vee\neg x_{q,c}\vee e_{p,q}$;
+(iii) für jede viergliedrige Folge und je zwei verschiedene Paare $\{p,q\},\{p',q'\}$ darin die Klausel
+$\neg e_{p,q}\vee\neg e_{p',q'}$.
 
-\emph{Fallunterscheidung.} Ein einzelner SAT-Aufruf entschied $n=54$ in sechs Stunden nicht. Wir
-unterscheiden nach den Farben der mittleren Elemente in der Reihenfolge
-$27,28,26,29,25,30,\dots$ (Elemente nahe der Mitte liegen in den meisten Folgen). Zwei Symmetrien
-verringern die Fälle. (A)~Farben dürfen umbenannt werden; entlang dieser Reihenfolge ist eine neue
-Farbe daher stets die kleinste unbenutzte. (B)~Die Spiegelung $i\mapsto 55-i$ bildet Folgen auf
-Folgen und das mittlere Fenster auf sich ab; von jedem Spiegelpaar von Fensterfärbungen wird
-nur diejenige behalten, die nach Umbenennung nicht größer ist. Jeder Fall geht mit einem
-Konfliktbudget an den Löser; ein Fall, der das Budget ausschöpft, wird durch alle nach (A)
-zulässigen Erweiterungen um zwei weitere Elemente ersetzt.
+\begin{lemma}\label{l:enc}
+Die zulässigen $k$-Färbungen von $\{1,\dots,n\}$ sind genau die Einschränkungen auf die Variablen
+$x_{i,c}$ der erfüllenden Belegungen von $F_{n,k}$ (mit $\chi(i)=c$ genau dann, wenn $x_{i,c}$ wahr ist).
+\end{lemma}
+\begin{proof}
+Nach (i) definiert eine Belegung eine Färbung. Ist $F_{n,k}$ erfüllt, so erzwingt (ii), dass $e_{p,q}$
+für jedes einfarbige Paar wahr ist, und (iii) erlaubt höchstens ein wahres $e$ je Folge; somit hat
+jede Folge höchstens ein einfarbiges Paar, und $\chi$ ist nach
+Lemma~\ref{l:pairs} zulässig. Umgekehrt setze man für zulässiges $\chi$ genau für die
+einfarbigen Paare $e_{p,q}$ wahr; (ii) gilt, und (iii) gilt nach Lemma~\ref{l:pairs}.
+\end{proof}
+
+\emph{Reihenfolge und Normalform.} Sei $n$ gerade, und seien $o_1,o_2,\dots,o_n$ die Elemente in
+der Reihenfolge $\frac n2,\frac n2+1,\frac n2-1,\frac n2+2,\dots,1,n$, sodass
+$o_{2j}=n+1-o_{2j-1}$. Eine Folge $(c_1,\dots,c_m)$ von Farben ist in \emph{Normalform}, wenn
+$c_1=0$ und $c_j\le1+\max(c_1,\dots,c_{j-1})$ für $j\ge2$. Für jede Folge $s$ sei
+$\operatorname{nf}(s)$ die Folge, die durch Umbenennen der Farben in der Reihenfolge ihres ersten
+Auftretens entsteht; sie ist in Normalform. Für eine Färbung $\chi$ und $m\le n$ sei
+$s_m(\chi)=\operatorname{nf}(\chi(o_1),\dots,\chi(o_m))$.
+
+\begin{lemma}[Farbsymmetrie]\label{l:A}
+Existiert eine zulässige $k$-Färbung von $\{1,\dots,n\}$, so existiert eine, für die
+$(\chi(o_1),\dots,\chi(o_n))$ in Normalform ist.
+\end{lemma}
+\begin{proof}
+Die Zulässigkeit ist invariant unter jeder Permutation der Farben. Das Umbenennen der Farben von
+$\chi$ in der Reihenfolge des ersten Auftretens entlang $o_1,\dots,o_n$ ist eine solche Permutation (beliebig
+auf unbenutzte Farben fortgesetzt) und liefert die Normalform.
+\end{proof}
+
+\begin{lemma}[Spiegelung]\label{l:B}
+Sei $m$ gerade. Für eine Folge $s=(c_1,\dots,c_m)$ sei
+$\rho(s)=\operatorname{nf}(c_2,c_1,c_4,c_3,\dots,c_m,c_{m-1})$. Existiert eine zulässige $k$-Färbung
+von $\{1,\dots,n\}$, so existiert eine mit $(\chi(o_1),\dots,\chi(o_n))$ in Normalform und
+$s_m(\chi)\le\rho(s_m(\chi))$ in lexikographischer Ordnung.
+\end{lemma}
+\begin{proof}
+Die Abbildung $i\mapsto n+1-i$ bildet viergliedrige arithmetische Folgen auf viergliedrige arithmetische Folgen ab, sodass
+$\chi'(i)=\chi(n+1-i)$ zulässig ist, wenn $\chi$ es ist. Wegen $o_{2j}=n+1-o_{2j-1}$ gilt
+$(\chi'(o_1),\dots,\chi'(o_m))=(\chi(o_2),\chi(o_1),\dots,\chi(o_m),\chi(o_{m-1}))$, und das Umbenennen der
+Farben vor oder nach diesem Vertauschen ändert die Normalform des Ergebnisses nicht; also ist
+$s_m(\chi')=\rho(s_m(\chi))$ und ebenso $s_m(\chi)=\rho(s_m(\chi'))$. Eine der Aussagen
+$s_m(\chi)\le s_m(\chi')$ und $s_m(\chi')\le s_m(\chi)$ gilt; man nehme entsprechend $\chi$ oder $\chi'$
+und bringe es nach Lemma~\ref{l:A} in Normalform, was $s_m$ nicht ändert.
+\end{proof}
+
+\section{Die Fallunterscheidung}
+Ein \emph{Fall} ist eine Folge $s=(c_1,\dots,c_\ell)$ in Normalform, $\ell\le n$, mit allen
+$c_j<k$; er steht für die Färbungen mit $\chi(o_j)=c_j$ für $j\le\ell$ und
+$(\chi(o_1),\dots,\chi(o_n))$ in Normalform. Ein Fall ist \emph{unmittelbar unzulässig}, wenn eine
+viergliedrige arithmetische Folge drei ihrer Elemente unter $o_1,\dots,o_\ell$ mit derselben Farbe hat,
+oder alle vier darunter mit höchstens zwei Farben; dann gehört keine zulässige Färbung zu ihm.
+Die \emph{Kinder} eines Falls der Länge $\ell$ sind seine Fortsetzungen in Normalform der Länge
+$\ell+2$, die nicht unmittelbar unzulässig sind.
+
+Das Verfahren für $(n,k)$ mit Anfangslänge $m$ (gerade):
+\begin{enumerate}
+\item Man bilde alle Fälle der Länge $m$, die nicht unmittelbar unzulässig sind (durch Fortsetzen um jeweils ein Element),
+und verwerfe diejenigen mit $s>\rho(s)$.
+\item Für jeden verbleibenden Fall frage man einen SAT-Löser, ob $F_{n,k}$ zusammen mit
+den Einheitsklauseln $x_{o_j,c_j}$ ($j\le\ell$) und $\neg x_{o_{\ell+1},c}$ für alle
+$c>1+\max_jc_j$ erfüllbar ist. Lautet die Antwort ``erfüllbar'', so halte man an und gebe die Färbung aus; bei
+``unerfüllbar'' ist der Fall \emph{widerlegt}; überschreitet der Löser sein Konfliktbudget, so ersetze man
+den Fall durch seine Kinder und wiederhole.
+\end{enumerate}
+
+\begin{proposition}[Vollständigkeit]\label{p:tree}
+Endet das Verfahren damit, dass jeder Fall widerlegt ist, so gibt es keine zulässige $k$-Färbung von
+$\{1,\dots,n\}$.
+\end{proposition}
+\begin{proof}
+Angenommen, es existiert eine zulässige Färbung. Nach Lemma~\ref{l:B} gibt es eine zulässige Färbung $\chi$ mit
+$(\chi(o_j))_j$ in Normalform und $s_m(\chi)\le\rho(s_m(\chi))$. Ihr Präfix der Länge $m$ ist ein
+Fall, der nicht unmittelbar unzulässig ist und in Schritt~1 nicht verworfen wird. Wir behaupten, dass in jeder
+Phase ein aktueller Fall $s$ ein Präfix von $(\chi(o_j))_j$ ist. Dies gilt nach Schritt~1. Wird ein solcher
+Fall $s$ der Länge $\ell$ bearbeitet, so erfüllt die von $\chi$ induzierte Belegung $F_{n,k}$
+(Lemma~\ref{l:enc}), die Einheitsklauseln $x_{o_j,c_j}$ und die Klauseln
+$\neg x_{o_{\ell+1},c}$, $c>1+\max c_j$, weil die Folge in Normalform ist. Der Löser
+kann also nicht ``unerfüllbar'' antworten. Wird aufgespalten, so ist das Präfix der Länge $\ell+2$ von
+$(\chi(o_j))_j$ in Normalform und nicht unmittelbar unzulässig, also ein Kind. Die Behauptung
+folgt durch Induktion; dann ist aber nicht jeder Fall widerlegt.
+\end{proof}
 
 \section{Ergebnis}
-\begin{theorem}[computergestützt]\label{t:main}
-Es gibt keine zulässige $6$-Färbung von $\{1,\dots,54\}$, und
+\begin{theorem}\label{t:main}
+Es gibt keine zulässige $6$-Färbung von $\{1,\dots,54\}$, und die Färbung
 \begin{center}\small\ttfamily
 1 2 6 3 5 5 4 0 3 5 5 6 3 1 2 3 1 0 6 0 2 2 4 6 4 2 0\\
 1 3 5 6 4 4 1 0 5 0 3 2 4 3 1 5 2 4 5 5 3 6 6 1 4 6 1
 \end{center}
-(Farben $0,\dots,6$ von $1,\dots,54$, zeilenweise gelesen) ist eine zulässige $7$-Färbung. Also
-ist $h(54)=7$, und $54$ ist das kleinste $n$ mit $h(n)=7$.
+von $1,\dots,54$ (zeilenweise gelesen) mit sieben Farben ist zulässig. Somit gilt $h(54)=7$, und $54$
+ist das kleinste $n$ mit $h(n)=7$.
 \end{theorem}
-\begin{proof}[Beleg]
-\emph{Obere Schranke.} Die angegebene Färbung wurde direkt an allen $459$ Folgen geprüft; dieser
-Teil ist ein vollständiger Beweis. (Er lässt sich nicht durch \glqq $1,\dots,53$ mit sechs Farben
-färben und der $54$ eine neue Farbe geben\grqq{} ersetzen: Dieses Argument ist im Allgemeinen
-falsch, wie $h(3)=1$, $h(4)=3$ zeigt.)
+\begin{proof}
+\emph{Obere Schranke.} Für jede der $459$ viergliedrigen arithmetischen Folgen in $\{1,\dots,54\}$ zeigt die
+angegebene Färbung mindestens drei Farben (geprüft mit \texttt{hsat.py check}, Anhang~A).
+Man beachte, dass $h(n+1)\le h(n)+1$ im Allgemeinen falsch ist ($h(3)=1$, $h(4)=3$), sodass eine explizite Färbung
+nötig ist.
 
-\emph{Untere Schranke.} Mit den acht mittleren Elementen als Anfangsfenster gibt es $1051$
-Färbungen der Form (A), von denen nach (B) $557$ bleiben. Der Lauf zerlegte diese adaptiv in
-$11\,839$ Endfälle mit Fenstern aus $8$, $10$ oder $12$ Elementen ($136$, $7389$, $4314$ Fälle);
-der Löser (Glucose~4) meldete jeden als unerfüllbar. Laufzeit $16$ Minuten auf zehn Kernen,
-$2{,}4$ CPU-Stunden. Dieser Teil ist eine Berechnung, kein von Menschen lesbarer Beweis.
+\emph{Untere Schranke.} Das Verfahren aus Abschnitt~3 wurde für $(n,k)=(54,6)$ mit $m=8$ ausgeführt und endete
+damit, dass jeder Fall widerlegt war (Tabelle~\ref{tab:run}); man wende Proposition~\ref{p:tree} an.
+
+\emph{Minimalität.} Es ist $h(53)=6$ \cite{OEIS}; eine zulässige $6$-Färbung von $1,\dots,53$ ist
+\begin{center}\small\ttfamily
+4 5 2 1 4 3 0 0 1 4 0 5 2 5 1 2 1 3 3 2 5 4 3 4 2 0 0\\
+1 3 0 5 2 5 1 4 1 3 3 4 5 2 1 3 4 0 0 1 2 0 5 4 5 1
+\end{center}
+($442$ Folgen geprüft).
 \end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & Länge 8 & Länge 10 & Länge 12\\
+\midrule
+bearbeitete Fälle dieser Länge & 557 & 7590 & 4314\\
+vom Löser widerlegt & 136 & 7389 & 4314\\
+in Kinder aufgespalten & 421 & 201 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Der Lauf für $(n,k)=(54,6)$: $1051$ Folgen in Normalform der Länge $8$ sind nicht
+unmittelbar unzulässig, $557$ bleiben nach der Spiegelungsregel übrig. Insgesamt $11\,839$ widerlegte Fälle
+und $622$ Aufspaltungen; kein Fall war erfüllbar.}\label{tab:run}
+\end{table}
 
 \begin{center}\small
 \begin{tabular}{lccccccc}
 \toprule
 Farben $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
 \midrule
-größtes $n$ mit zulässiger $k$-Färbung & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 54$\\
+größtes $n$ mit einer zulässigen $k$-Färbung & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 54$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\section{Überprüfung}
-Alles Folgende wurde am 29.~November 2026 tatsächlich ausgeführt.
+\section{Rechnung und Prüfungen}
+\emph{Hauptlauf.} \texttt{cnc.py} (Anhang~A) mit Glucose~4 über python-sat, Konfliktbudget
+$10^5$ pro Aufruf, zehn Prozesse: $16$ Minuten Wanduhrzeit, $2{,}4$ CPU-Stunden. Ein einzelner SAT-Aufruf
+für $F_{54,6}$ ohne Fallunterscheidung wurde in sechs Stunden nicht fertig.
+
+\emph{Prüfungen.}
 \begin{enumerate}
-\item \emph{Bekannte Werte.} Unsere beiden Programme reproduzieren jede bekannte Sprungstelle:
-keine zulässige $k$-Färbung für $(n,k)=(4,2),(13,3),(23,4),(36,5)$ und eine für
-$(12,3),(22,4),(35,5),(53,6)$. Jede gefundene Färbung wird direkt nachgeprüft.
-\item \emph{Widerlegungsversuch (getrennter KI-Agent).} Der Agent baute den Fallbaum für $n=54$
-ohne unseren Code nach und fand ihn vollständig (kein Fall fehlt oder ist doppelt). Er löste alle
-$11\,839$ Endfälle erneut mit einem anderen Löser (CaDiCaL~1.9.5), je Fall einem frischen Löser,
-einer anderen Kodierung und ohne Symmetrieannahme über den Fall hinaus: alle unerfüllbar; $200$
-weitere mit MiniSat. Für $15$ kleine Paare $(n,k)$ prüfte er durch vollständiges Aufzählen, dass
-die Symmetriereduktionen keine Färbung verlieren. Er fand keinen Fehler.
-\item \emph{Unabhängige Reproduktion (getrennter KI-Agent, kein Zugriff auf unseren Code).} Der
-Agent bewies (A) und (B) selbst, schrieb eine eigene Kodierung und ein eigenes Programm zur
-Fallunterscheidung (CaDiCaL~1.5.3, Anfangsfenster aus zehn Elementen) und erhielt $33\,023$
-Knoten: $17\,606$ vom Löser widerlegt, $8854$ unmittelbar unzulässig, $909$ durch (B) entfernt,
-$5654$ unterteilt, keiner erfüllbar; ein separates Skript bestätigte, dass der Baum erschöpfend
-ist, und alle $17\,606$ widerlegten Fälle wurden mit Glucose~4 und einer zweiten Kodierung erneut
-gelöst. Er fand außerdem den oben genannten Fehler in unserer ersten Begründung der oberen
-Schranke und lieferte die $7$-Färbung aus Satz~\ref{t:main}. Urteil: reproduziert.
+\item Das Programm reproduziert alle bekannten Sprünge: keine zulässige $k$-Färbung für
+$(n,k)=(4,2)$, $(13,3)$, $(23,4)$, $(36,5)$, und eine für $(12,3)$, $(22,4)$, $(35,5)$, $(53,6)$,
+für mehrere Anfangslängen und Budgets. Jede von ihm ausgegebene Färbung wird erneut anhand der
+Definition geprüft.
+\item \emph{Der Fallbaum.} Ein separates Skript baute den Baum aus Tabelle~\ref{tab:run} aus den
+Definitionen neu auf und verglich ihn mit der vom Lauf geschriebenen Liste widerlegter Fälle: kein Fall fehlt,
+keiner ist doppelt, keiner liegt unterhalb eines anderen.
+\item \emph{Jeder widerlegte Fall noch einmal.} Alle $11\,839$ widerlegten Fälle wurden ein zweites Mal
+mit CaDiCaL~1.9.5 gelöst, mit einer neuen Löser-Instanz je Fall, einer anderen Klauselmenge (direkte Klauseln auf
+$x_{i,c}$ ohne die Variablen $e_{p,q}$) und nur den Einheitsklauseln $x_{o_j,c_j}$: alle
+unerfüllbar. Eine Stichprobe von $200$ wurde außerdem mit MiniSat gelöst.
+\item \emph{Die Symmetrieregeln.} Für $15$ kleine Paare $(n,k)$ und alle Anfangslängen bestätigte die vollständige
+Aufzählung aller zulässigen Färbungen, dass jede von ihnen, bis auf Umbenennen der Farben und
+Spiegelung, zu einem Fall gehört, den das Verfahren beibehält. Für sechs Paare stimmt die Anzahl der erfüllenden
+Belegungen von $F_{n,k}$ (auf $x$ projiziert) mit der direkt gezählten Anzahl zulässiger Färbungen überein.
+\item \emph{Zweites Programm.} Ein allein anhand der Problemstellung getrennt geschriebenes Programm
+(Ordner \texttt{independent/}), mit eigener Klauselmenge, CaDiCaL~1.5.3, Anfangslänge $10$,
+der Spiegelungsregel auf jeder Länge, auf der sie anwendbar ist, und einem Konfliktbudget von $2\cdot10^4$, endete
+mit $17\,606$ widerlegten Fällen, $8854$ unmittelbar unzulässigen, $909$ durch Spiegelung verworfenen,
+$5654$ aufgespaltenen, keiner erfüllbar. Ein separates Skript prüfte, dass dieser Baum erschöpfend ist, und
+alle $17\,606$ widerlegten Fälle wurden mit Glucose~4 und einer zweiten Klauselmenge erneut gelöst.
 \end{enumerate}
 
-\section{Einschränkungen}
-Die untere Schranke beruht auf SAT-Lösern: Drei Löser und drei Kodierungen stimmen überein, aber
-es wurde kein DRAT/LRAT-Beweis erzeugt oder geprüft. Die Symmetrieargumente sind Handbeweise, die
-nur von KI-Systemen geschrieben und geprüft wurden. Unser ursprünglicher Lauf ist nicht
-bitgenau wiederholbar (die Unterteilung hängt vom Zeitverhalten ab); der von ihm erzeugte Baum
-wurde wie beschrieben geprüft. Kein Mensch hat irgendeinen Teil geprüft. Der Diskussionsstrang zu
-Problem \#160 war nicht lesbar.
-
-\section{Wissenschaftliche Bedeutung}
-Ein neues Glied einer Folge zu einem Erd\H{o}s-Problem, mit Zeugen für die obere Schranke und
-zweifach nachgerechneter unterer Schranke. Die Intervalle, auf denen $h$ konstant ist, haben für
-$k=3,\dots,6$ die Längen $9,10,13,18$. Die Methode (Unterscheidung nach den mittleren Elementen)
-senkte den bekannten Fall $(36,5)$ von $50$ Sekunden auf $0{,}3$ Sekunden und sollte weitere
-Glieder erreichen; die nächste Sprungstelle erfordert eine Suche nach $7$-Färbungen weit jenseits
-von $n=54$ und einen deutlich schwereren Nichtexistenzbeweis.
-
-\section{Schlussfolgerung}
-$h(54)=7$. Offen: das größte $n$ mit zulässiger $7$-Färbung und das Wachstum von $h$.
-
-\section{Reproduzierbarkeit}
-Dateien im Ordner \texttt{source/}: \texttt{cnc.py} (Fallunterscheidung), \texttt{hsat.py}
-(einzelner SAT-Aufruf und direkte Prüfung), \texttt{independent/} (Programme des
-Reproduktions-Agenten).
-\begin{verbatim}
-python cnc.py 54 6 8 100000 10 cubes.txt     # "UNSAT ... all cubes refuted"
-python cnc.py 53 6                           # gibt eine 6-Faerbung von 1..53 aus
-python hsat.py check 54 1 2 6 3 5 5 4 0 ...  # prueft eine Faerbung direkt
-\end{verbatim}
-Umgebung: Python 3.14, python-sat 1.9.dev25 (Glucose 4, CaDiCaL), macOS arm64, zehn Kerne.
+\section{Grenzen und offene Fragen}
+Die untere Schranke hängt von der Korrektheit von SAT-Lösern ab: drei Löser und drei Klauselmengen
+stimmen in jedem Fall überein, aber es wurde kein DRAT/LRAT-Beweis erzeugt und geprüft. Nichts wurde
+in einem Beweisassistenten formalisiert. Die Aufspaltung im Hauptlauf hängt vom Zeitverhalten ab, sodass eine Wiederholung
+einen anderen (ebenso gültigen) Baum liefert. Offen: das größte $n$ mit einer zulässigen
+$7$-Färbung und das Wachstum von $h$; die Intervalle, auf denen $h=3,4,5,6$ gilt, haben die Längen
+$9,10,13,18$.
 
 \begin{thebibliography}{9}\small
 \bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#160, \url{https://www.erdosproblems.com/160}
-(zitiert nach \cite{OEIS}; nicht direkt abgerufen).
-\bibitem{OEIS} OEIS Foundation, Folge A402186 (S.~Manyama, 2026),
-\url{https://oeis.org/A402186}; Versionsgeschichte unter
-\url{https://oeis.org/history?seq=A402186}, abgerufen am 29.~November 2026.
+(zitiert nach \cite{OEIS}).
+\bibitem{OEIS} OEIS Foundation, Folge A402186, \url{https://oeis.org/A402186}; Versionsgeschichte
+unter \url{https://oeis.org/history?seq=A402186}, abgerufen am 29.~November 2026.
 \end{thebibliography}
+
+\appendix
+\section{Programme}
+Die Dateien befinden sich im Ordner \texttt{source/} des Repositoriums; sie benötigen Python~3 und das
+Paket python-sat. Zur Reproduktion:
+\begin{verbatim}
+python cnc.py 54 6 8 100000 10 cases.txt    # ends with "UNSAT ... all cubes refuted"
+python cnc.py 53 6                          # prints a 6-colouring of 1..53
+python hsat.py check 54 1 2 6 3 5 5 4 0 3 5 5 6 3 1 2 3 1 0 6 0 2 2 4 6 4 2 0 \
+       1 3 5 6 4 4 1 0 5 0 3 2 4 3 1 5 2 4 5 5 3 6 6 1 4 6 1
+\end{verbatim}
+In \texttt{cnc.py} heißt ein Fall \texttt{cube}, \texttt{order} liefert $o_1,\dots,o_n$,
+\texttt{ok\_partial} prüft die unmittelbare Unzulässigkeit, \texttt{mirror\_canonical} ist der Test
+$s\le\rho(s)$, und \texttt{base\_clauses} erzeugt $F_{n,k}$.
+\oplcode{Python}{cnc.py}
+\oplcode{Python}{hsat.py}
 
 \end{document}

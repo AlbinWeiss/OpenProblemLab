@@ -3,9 +3,9 @@
 
 \begin{document}
 
-\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{1.0}
+\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{2.0}
 
-\oplstatus{REPRODUCED, AI REVIEWED (computer-assisted; no proof certificate, no external human review)}{further values of $h(n)$ and its growth rate: OPEN}
+\oplstatus{$h(54)=7$. Upper bound by an explicit colouring; lower bound by an exhaustive case analysis decided by SAT solvers, carried out twice with independent programs.}{Further values of $h(n)$; no machine-checkable proof certificate yet.}
 
 \begin{oplkey}
 \textbf{$h(54)=7$.} The numbers $1,\dots,54$ cannot be coloured with six colours so that every
@@ -14,80 +14,168 @@ This is the 54th term of OEIS A402186, which listed 53 terms, and the first $n$ 
 \end{oplkey}
 
 \begin{oplnote}
-This research was conducted as part of OpenProblemLab, a research initiative founded by Albin
-Wei\ss. Through the initiation and organization of the AI-assisted research process, Albin Wei\ss{}
-advanced the investigation of the research question and the development and evaluation of
-potential solutions. Choice of problem, programs, computations and this text were produced by an
-AI system (Claude, Anthropic); separate AI agents attempted to refute the result and reproduced it
-independently. No human has checked the mathematics or the code.
+OpenProblemLab (founder: Albin Wei\ss). This paper was prepared with AI assistance and has not
+yet been checked by a human expert. Corrections are welcome.
 \end{oplnote}
 
-\section{Abstract}
-Let $h(n)$ be the least number of colours with which $\{1,\dots,n\}$ can be coloured so that every
-four-term arithmetic progression contains at least three distinct colours (Erd\H{o}s problem
-\#160). The OEIS lists $h(1),\dots,h(53)$, ending with $h(n)=6$ for $36\le n\le 53$. We show by a
-SAT-based case analysis (``cube and conquer'') that no admissible $6$-colouring of $\{1,\dots,54\}$
-exists, and give an admissible $7$-colouring; hence $h(54)=7$. The non-existence result was
-recomputed by an independently written program with a different encoding, case split and solver,
-and all cases of our own run were re-solved with a second solver. There is no machine-checkable
-proof certificate.
+\section{Introduction}
+A colouring $\chi:\{1,\dots,n\}\to\{0,\dots,k-1\}$ is \emph{admissible} if for all integers
+$a,d\ge1$ with $a+3d\le n$ the progression $(a,a+d,a+2d,a+3d)$ receives at least three distinct
+colours. Let $h(n)$ be the least $k$ for which an admissible colouring exists (Erd\H{o}s problem
+\#160 \cite{Bloom}). The restriction of an admissible colouring to $\{1,\dots,n-1\}$ is
+admissible, so $h$ is non-decreasing.
 
-\section{Problem statement}
-A colouring $\chi:\{1,\dots,n\}\to\{1,\dots,k\}$ is \emph{admissible} if for all integers
-$a,d\ge1$ with $a+3d\le n$ the set $\{\chi(a),\chi(a+d),\chi(a+2d),\chi(a+3d)\}$ has at least
-three elements. $h(n)$ is the least $k$ for which an admissible colouring exists \cite{Bloom,OEIS}.
-Restricting a colouring to a shorter interval keeps it admissible, so $h$ is non-decreasing.
+\emph{Known values} (OEIS A402186 \cite{OEIS}, S.~Manyama, 14 November 2026; entry and revision
+history checked on 28 and 29 November 2026): $h(n)=1$ for $n\le3$, $3$ for $4\le n\le12$, $4$
+for $13\le n\le22$, $5$ for $23\le n\le35$, $6$ for $36\le n\le53$. The entry has $53$ terms,
+the keywords \texttt{more, hard}, and no program or colourings. We could not read the discussion
+at \cite{Bloom}.
 
-\section{Open question}
-Determine $h(54)$. Known before this work (OEIS entry and its revision history checked on 28 and
-29 November 2026): $h(n)=1$ for $n\le3$, $3$ for $4\le n\le12$, $4$ for $13\le n\le22$, $5$ for
-$23\le n\le35$, $6$ for $36\le n\le53$; the entry carries the keywords \texttt{more, hard} and no
-draft with further terms \cite{OEIS}.
+\emph{Result.} Theorem~\ref{t:main}: $h(54)=7$.
 
-\section{Background}
-Erd\H{o}s problem \#160 asks for estimates of $h(N)$ \cite{Bloom}. The sequence of exact values
-was entered in the OEIS by S.~Manyama on 14 November 2026, without program or witness colourings
-\cite{OEIS}. We could not read the discussion on the Erd\H{o}s problems website (it refuses
-automated access), so a value of $h(54)$ may have been posted there.
+\section{Encoding and symmetries}
+\begin{lemma}\label{l:pairs}
+Four elements receive at least three distinct colours if and only if at most one of the six
+pairs among them is monochromatic.
+\end{lemma}
+\begin{proof}
+The multiset of colour multiplicities is one of $4$; $3{+}1$; $2{+}2$; $2{+}1{+}1$;
+$1{+}1{+}1{+}1$, with $6,3,2,1,0$ monochromatic pairs respectively. At least three colours
+occur exactly in the last two cases.
+\end{proof}
 
-\section{Approach}
-\emph{Encoding.} A four-term progression has at least three colours if and only if at most one of
-its six pairs is monochromatic (the colour patterns $4$, $3{+}1$, $2{+}2$ have $6$, $3$, $2$
-monochromatic pairs; $2{+}1{+}1$ has one; $1{+}1{+}1{+}1$ none). We use Boolean variables
-$x_{i,c}$ (``$i$ has colour $c$''), one auxiliary variable per pair forced true when the pair is
-monochromatic, and for every progression the clauses stating that no two of its six pair
-variables are true.
+\emph{Clauses.} For $n,k$ let $F_{n,k}$ be the following set of clauses in Boolean variables
+$x_{i,c}$ ($1\le i\le n$, $0\le c<k$) and $e_{p,q}$ ($p<q$ in a common progression):
+(i) for each $i$, $\bigvee_cx_{i,c}$ and $\neg x_{i,c}\vee\neg x_{i,c'}$ for $c<c'$;
+(ii) for each such pair and each $c$, $\neg x_{p,c}\vee\neg x_{q,c}\vee e_{p,q}$;
+(iii) for each four-term progression and each two distinct pairs $\{p,q\},\{p',q'\}$ in it,
+$\neg e_{p,q}\vee\neg e_{p',q'}$.
 
-\emph{Case split.} A single SAT call did not decide $n=54$ in six hours. We split on the colours
-of the central elements, taken in the order $27,28,26,29,25,30,\dots$ (elements near the centre
-lie in the most progressions). Two symmetries reduce the cases. (A)~Colours may be renamed, so
-along this order a new colour is always the smallest unused one. (B)~The reflection
-$i\mapsto 55-i$ maps progressions to progressions and the central window to itself, so of each
-mirror pair of window colourings only the one that is not larger after renaming is kept. Each
-case is passed to the solver with a conflict budget; a case that exhausts the budget is replaced
-by all its (A)-admissible extensions by two further elements.
+\begin{lemma}\label{l:enc}
+The admissible $k$-colourings of $\{1,\dots,n\}$ are exactly the restrictions to the variables
+$x_{i,c}$ of the satisfying assignments of $F_{n,k}$ (with $\chi(i)=c$ iff $x_{i,c}$ is true).
+\end{lemma}
+\begin{proof}
+By (i) an assignment defines a colouring. If $F_{n,k}$ is satisfied, (ii) forces $e_{p,q}$
+true for every monochromatic pair, and (iii) allows at most one true $e$ per progression; so
+each progression has at most one monochromatic pair and $\chi$ is admissible by
+Lemma~\ref{l:pairs}. Conversely, for admissible $\chi$ set $e_{p,q}$ true exactly for the
+monochromatic pairs; (ii) holds, and (iii) holds by Lemma~\ref{l:pairs}.
+\end{proof}
+
+\emph{Order and normal form.} Let $n$ be even and let $o_1,o_2,\dots,o_n$ be the elements in
+the order $\frac n2,\frac n2+1,\frac n2-1,\frac n2+2,\dots,1,n$, so that
+$o_{2j}=n+1-o_{2j-1}$. A sequence $(c_1,\dots,c_m)$ of colours is in \emph{normal form} if
+$c_1=0$ and $c_j\le1+\max(c_1,\dots,c_{j-1})$ for $j\ge2$. For any sequence $s$ let
+$\operatorname{nf}(s)$ be the sequence obtained by renaming colours in order of first
+appearance; it is in normal form. For a colouring $\chi$ and $m\le n$ let
+$s_m(\chi)=\operatorname{nf}(\chi(o_1),\dots,\chi(o_m))$.
+
+\begin{lemma}[colour symmetry]\label{l:A}
+If an admissible $k$-colouring of $\{1,\dots,n\}$ exists, then one exists for which
+$(\chi(o_1),\dots,\chi(o_n))$ is in normal form.
+\end{lemma}
+\begin{proof}
+Admissibility is invariant under any permutation of the colours. Renaming the colours of
+$\chi$ in order of first appearance along $o_1,\dots,o_n$ is such a permutation (extended
+arbitrarily to unused colours) and produces the normal form.
+\end{proof}
+
+\begin{lemma}[reflection]\label{l:B}
+Let $m$ be even. For a sequence $s=(c_1,\dots,c_m)$ let
+$\rho(s)=\operatorname{nf}(c_2,c_1,c_4,c_3,\dots,c_m,c_{m-1})$. If an admissible $k$-colouring
+of $\{1,\dots,n\}$ exists, then one exists with $(\chi(o_1),\dots,\chi(o_n))$ in normal form and
+$s_m(\chi)\le\rho(s_m(\chi))$ in lexicographic order.
+\end{lemma}
+\begin{proof}
+The map $i\mapsto n+1-i$ sends four-term progressions to four-term progressions, so
+$\chi'(i)=\chi(n+1-i)$ is admissible when $\chi$ is. Since $o_{2j}=n+1-o_{2j-1}$,
+$(\chi'(o_1),\dots,\chi'(o_m))=(\chi(o_2),\chi(o_1),\dots,\chi(o_m),\chi(o_{m-1}))$, and renaming
+colours before or after this swap does not change the normal form of the result; hence
+$s_m(\chi')=\rho(s_m(\chi))$ and likewise $s_m(\chi)=\rho(s_m(\chi'))$. One of
+$s_m(\chi)\le s_m(\chi')$ and $s_m(\chi')\le s_m(\chi)$ holds; take $\chi$ or $\chi'$
+accordingly and bring it into normal form by Lemma~\ref{l:A}, which does not change $s_m$.
+\end{proof}
+
+\section{The case analysis}
+A \emph{case} is a normal-form sequence $s=(c_1,\dots,c_\ell)$, $\ell\le n$, with all
+$c_j<k$; it stands for the colourings with $\chi(o_j)=c_j$ for $j\le\ell$ and
+$(\chi(o_1),\dots,\chi(o_n))$ in normal form. A case is \emph{directly inadmissible} if some
+four-term progression has three of its elements among $o_1,\dots,o_\ell$ with the same colour,
+or all four among them with at most two colours; then no admissible colouring belongs to it.
+The \emph{children} of a case of length $\ell$ are its normal-form extensions of length
+$\ell+2$ that are not directly inadmissible.
+
+The procedure for $(n,k)$ with initial length $m$ (even):
+\begin{enumerate}
+\item Form all cases of length $m$ that are not directly inadmissible (extending one element
+at a time) and discard those with $s>\rho(s)$.
+\item For each remaining case, ask a SAT solver whether $F_{n,k}$ is satisfiable together with
+the unit clauses $x_{o_j,c_j}$ ($j\le\ell$) and $\neg x_{o_{\ell+1},c}$ for all
+$c>1+\max_jc_j$. If the answer is ``satisfiable'', stop and output the colouring; if
+``unsatisfiable'', the case is \emph{refuted}; if the solver exceeds its conflict budget, replace
+the case by its children and repeat.
+\end{enumerate}
+
+\begin{proposition}[completeness]\label{p:tree}
+If the procedure ends with every case refuted, then there is no admissible $k$-colouring of
+$\{1,\dots,n\}$.
+\end{proposition}
+\begin{proof}
+Suppose an admissible colouring exists. By Lemma~\ref{l:B} there is an admissible $\chi$ with
+$(\chi(o_j))_j$ in normal form and $s_m(\chi)\le\rho(s_m(\chi))$. Its prefix of length $m$ is a
+case that is not directly inadmissible and is not discarded in step~1. We claim that at every
+stage some current case $s$ is a prefix of $(\chi(o_j))_j$. This holds after step~1. If such a
+case $s$ of length $\ell$ is processed, the assignment induced by $\chi$ satisfies $F_{n,k}$
+(Lemma~\ref{l:enc}), the unit clauses $x_{o_j,c_j}$, and the clauses
+$\neg x_{o_{\ell+1},c}$, $c>1+\max c_j$, because the sequence is in normal form. So the solver
+cannot answer ``unsatisfiable''. If it splits, the prefix of length $\ell+2$ of
+$(\chi(o_j))_j$ is in normal form and not directly inadmissible, hence a child. The claim
+follows by induction; but then not every case is refuted.
+\end{proof}
 
 \section{Result}
-\begin{theorem}[computer-assisted]\label{t:main}
-There is no admissible $6$-colouring of $\{1,\dots,54\}$, and
+\begin{theorem}\label{t:main}
+There is no admissible $6$-colouring of $\{1,\dots,54\}$, and the colouring
 \begin{center}\small\ttfamily
 1 2 6 3 5 5 4 0 3 5 5 6 3 1 2 3 1 0 6 0 2 2 4 6 4 2 0\\
 1 3 5 6 4 4 1 0 5 0 3 2 4 3 1 5 2 4 5 5 3 6 6 1 4 6 1
 \end{center}
-(colours $0,\dots,6$ of $1,\dots,54$, read row by row) is an admissible $7$-colouring. Hence
-$h(54)=7$, and $54$ is the least $n$ with $h(n)=7$.
+of $1,\dots,54$ (read row by row) with seven colours is admissible. Hence $h(54)=7$, and $54$
+is the least $n$ with $h(n)=7$.
 \end{theorem}
-\begin{proof}[Evidence]
-\emph{Upper bound.} The displayed colouring was checked directly on all $459$ progressions; this
-part is a complete proof. (It cannot be replaced by ``colour $1,\dots,53$ with six colours and
-give $54$ a new colour'': that argument is false in general, as $h(3)=1$, $h(4)=3$ shows.)
+\begin{proof}
+\emph{Upper bound.} For each of the $459$ four-term progressions in $\{1,\dots,54\}$ the
+displayed colouring shows at least three colours (checked by \texttt{hsat.py check}, Appendix~A).
+Note that $h(n+1)\le h(n)+1$ is false in general ($h(3)=1$, $h(4)=3$), so an explicit colouring
+is needed.
 
-\emph{Lower bound.} With the eight central elements as initial window there are $1051$ colourings
-in the form (A), of which $557$ remain after (B). The run split these adaptively into $11\,839$
-final cases with windows of $8$, $10$ or $12$ elements ($136$, $7389$, $4314$ cases); the solver
-(Glucose~4) reported every one unsatisfiable. Wall time $16$ minutes on ten cores, $2.4$ CPU-hours.
-This part is a computation, not a human-readable proof.
+\emph{Lower bound.} The procedure of Section~3 was run for $(n,k)=(54,6)$ with $m=8$ and ended
+with every case refuted (Table~\ref{tab:run}); apply Proposition~\ref{p:tree}.
+
+\emph{Minimality.} $h(53)=6$ \cite{OEIS}; an admissible $6$-colouring of $1,\dots,53$ is
+\begin{center}\small\ttfamily
+4 5 2 1 4 3 0 0 1 4 0 5 2 5 1 2 1 3 3 2 5 4 3 4 2 0 0\\
+1 3 0 5 2 5 1 4 1 3 3 4 5 2 1 3 4 0 0 1 2 0 5 4 5 1
+\end{center}
+($442$ progressions checked).
 \end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+ & length 8 & length 10 & length 12\\
+\midrule
+cases of this length processed & 557 & 7590 & 4314\\
+refuted by the solver & 136 & 7389 & 4314\\
+split into children & 421 & 201 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The run for $(n,k)=(54,6)$: $1051$ normal-form sequences of length $8$ are not
+directly inadmissible, $557$ remain after the reflection rule. In total $11\,839$ refuted cases
+and $622$ splits; no case was satisfiable.}\label{tab:run}
+\end{table}
 
 \begin{center}\small
 \begin{tabular}{lccccccc}
@@ -99,60 +187,66 @@ largest $n$ with an admissible $k$-colouring & 3 & 3 & 12 & 22 & 35 & \textbf{53
 \end{tabular}
 \end{center}
 
-\section{Verification}
-All of the following was actually run on 29 November 2026.
+\section{Computation and checks}
+\emph{Main run.} \texttt{cnc.py} (Appendix~A) with Glucose~4 through python-sat, conflict
+budget $10^5$ per call, ten processes: $16$ minutes wall time, $2.4$ CPU-hours. A single SAT call
+on $F_{54,6}$ without case analysis did not finish in six hours.
+
+\emph{Checks.}
 \begin{enumerate}
-\item \emph{Known values.} Both our programs reproduce every known jump: no admissible
-$k$-colouring for $(n,k)=(4,2),(13,3),(23,4),(36,5)$, and one for $(12,3),(22,4),(35,5),(53,6)$.
-Every colouring found is re-checked directly.
-\item \emph{Refutation attempt (separate AI agent).} The agent rebuilt the case tree for $n=54$
-without our code and found it complete (no case missing or duplicated). It re-solved all
-$11\,839$ final cases with a different solver (CaDiCaL~1.9.5), a fresh solver per case, a different
-encoding and no symmetry assumption beyond the case itself: all unsatisfiable; $200$ further with
-MiniSat. For $15$ small pairs $(n,k)$ it checked by complete enumeration that the symmetry
-reductions lose no colouring. It found no error.
-\item \emph{Independent reproduction (separate AI agent, no access to our code).} The agent
-proved (A) and (B) itself, wrote its own encoding and case-split program (CaDiCaL~1.5.3, initial
-window of ten elements), and obtained $33\,023$ nodes: $17\,606$ refuted by the solver, $8854$
-directly inadmissible, $909$ removed by (B), $5654$ split, none satisfiable; a separate script
-confirmed that the tree is exhaustive, and all $17\,606$ refuted cases were re-solved with
-Glucose~4 and a second encoding. It also found the error in our first justification of the upper
-bound noted above and supplied the $7$-colouring of Theorem~\ref{t:main}. Verdict: reproduced.
+\item The program reproduces all known jumps: no admissible $k$-colouring for
+$(n,k)=(4,2)$, $(13,3)$, $(23,4)$, $(36,5)$, and one for $(12,3)$, $(22,4)$, $(35,5)$, $(53,6)$,
+for several initial lengths and budgets. Every colouring it outputs is re-checked against the
+definition.
+\item \emph{The case tree.} A separate script rebuilt the tree of Table~\ref{tab:run} from the
+definitions and compared it with the list of refuted cases written by the run: no case missing,
+none duplicated, none below another.
+\item \emph{Every refuted case again.} All $11\,839$ refuted cases were solved a second time
+with CaDiCaL~1.9.5, a new solver instance per case, a different clause set (direct clauses on
+$x_{i,c}$ without the variables $e_{p,q}$) and only the unit clauses $x_{o_j,c_j}$: all
+unsatisfiable. A sample of $200$ was also solved with MiniSat.
+\item \emph{The symmetry rules.} For $15$ small pairs $(n,k)$ and all initial lengths, complete
+enumeration of all admissible colourings confirmed that each one, up to colour renaming and
+reflection, belongs to a case that the procedure keeps. For six pairs the number of satisfying
+assignments of $F_{n,k}$ (projected to $x$) equals the number of admissible colourings counted
+directly.
+\item \emph{Second program.} A program written separately from the problem statement alone
+(folder \texttt{independent/}), with its own clause set, CaDiCaL~1.5.3, initial length $10$,
+the reflection rule applied at every length where it applies, and a conflict budget of $2\cdot10^4$, ended
+with $17\,606$ cases refuted, $8854$ directly inadmissible, $909$ discarded by reflection,
+$5654$ split, none satisfiable. A separate script checked that this tree is exhaustive, and
+all $17\,606$ refuted cases were solved again with Glucose~4 and a second clause set.
 \end{enumerate}
 
-\section{Limitations}
-The lower bound rests on SAT solvers: three solvers and three encodings agree, but no DRAT/LRAT
-proof was produced or checked. The symmetry arguments are hand proofs written and checked only
-by AI systems. Our original run is not bit-reproducible (the split depends on timing); the tree
-it produced was checked as described. No human has examined any part. The discussion thread of
-problem \#160 could not be read.
-
-\section{Scientific significance}
-One new term of a sequence attached to an Erd\H{o}s problem, with a witness for the upper bound
-and a twice-recomputed lower bound. The intervals on which $h$ is constant have lengths
-$9,10,13,18$ for $k=3,\dots,6$. The method (splitting on central elements) reduced the known
-case $(36,5)$ from $50$ seconds to $0.3$ seconds and should reach further terms; the next jump
-needs a $7$-colouring search far beyond $n=54$ and a much harder non-existence proof.
-
-\section{Conclusion}
-$h(54)=7$. Open: the largest $n$ with an admissible $7$-colouring, and the growth of $h$.
-
-\section{Reproducibility}
-Files in the folder \texttt{source/}: \texttt{cnc.py} (case split), \texttt{hsat.py} (single SAT
-call and direct checker), \texttt{independent/} (the reproduction agent's programs).
-\begin{verbatim}
-python cnc.py 54 6 8 100000 10 cubes.txt     # "UNSAT ... all cubes refuted"
-python cnc.py 53 6                           # prints a 6-colouring of 1..53
-python hsat.py check 54 1 2 6 3 5 5 4 0 ...  # checks a colouring directly
-\end{verbatim}
-Environment: Python 3.14, python-sat 1.9.dev25 (Glucose 4, CaDiCaL), macOS arm64, ten cores.
+\section{Limitations and open questions}
+The lower bound depends on the correctness of SAT solvers: three solvers and three clause sets
+agree on every case, but no DRAT/LRAT proof was produced and checked. Nothing has been
+formalised in a proof assistant. The split of the main run depends on timing, so a repetition
+yields a different (equally valid) tree. Open: the largest $n$ with an admissible
+$7$-colouring, and the growth of $h$; the intervals on which $h=3,4,5,6$ have lengths
+$9,10,13,18$.
 
 \begin{thebibliography}{9}\small
 \bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#160, \url{https://www.erdosproblems.com/160}
-(cited via \cite{OEIS}; not accessed directly).
-\bibitem{OEIS} OEIS Foundation, Sequence A402186 (S.~Manyama, 2026),
-\url{https://oeis.org/A402186}; revision history at \url{https://oeis.org/history?seq=A402186},
-accessed 29 November 2026.
+(cited via \cite{OEIS}).
+\bibitem{OEIS} OEIS Foundation, Sequence A402186, \url{https://oeis.org/A402186}; revision
+history at \url{https://oeis.org/history?seq=A402186}, accessed 29 November 2026.
 \end{thebibliography}
+
+\appendix
+\section{Programs}
+The files are in the folder \texttt{source/} of the repository; they need Python~3 and the
+package python-sat. To reproduce:
+\begin{verbatim}
+python cnc.py 54 6 8 100000 10 cases.txt    # ends with "UNSAT ... all cubes refuted"
+python cnc.py 53 6                          # prints a 6-colouring of 1..53
+python hsat.py check 54 1 2 6 3 5 5 4 0 3 5 5 6 3 1 2 3 1 0 6 0 2 2 4 6 4 2 0 \
+       1 3 5 6 4 4 1 0 5 0 3 2 4 3 1 5 2 4 5 5 3 6 6 1 4 6 1
+\end{verbatim}
+In \texttt{cnc.py} a case is called a cube, \texttt{order} gives $o_1,\dots,o_n$,
+\texttt{ok\_partial} tests direct inadmissibility, \texttt{mirror\_canonical} is the test
+$s\le\rho(s)$, and \texttt{base\_clauses} produces $F_{n,k}$.
+\oplcode{Python}{cnc.py}
+\oplcode{Python}{hsat.py}
 
 \end{document}

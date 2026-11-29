@@ -60,19 +60,19 @@
   \newcommand{\opl@pub}{Publikation}
   \newcommand{\opl@role}{Projektinitiator und Forschungskoordination}
   \newcommand{\opl@tag}{KI-gestützte wissenschaftliche Forschung}
-  \newcommand{\opl@res}{Status des Ergebnisses}
-  \newcommand{\opl@prob}{Status des Problems}
+  \newcommand{\opl@res}{Ergebnis}
+  \newcommand{\opl@prob}{Offen}
   \newcommand{\opl@key}{Ergebnis auf einen Blick}
-  \newcommand{\opl@about}{Zur Entstehung dieser Arbeit}
+  \newcommand{\opl@about}{Hinweis}
   \newcommand{\opl@page}{Seite}
 \else
   \newcommand{\opl@pub}{Publication}
   \newcommand{\opl@role}{Project Founder and Research Coordination}
   \newcommand{\opl@tag}{AI-Assisted Scientific Research}
-  \newcommand{\opl@res}{Status of the result}
-  \newcommand{\opl@prob}{Status of the problem}
+  \newcommand{\opl@res}{Result}
+  \newcommand{\opl@prob}{Open}
   \newcommand{\opl@key}{Result at a glance}
-  \newcommand{\opl@about}{About this work}
+  \newcommand{\opl@about}{Note}
   \newcommand{\opl@page}{Page}
 \fi
 
@@ -158,5 +158,17 @@
 \captionsetup{font={small,sf},labelfont={bf,color=oplnavy},skip=0.6em}
 \renewcommand{\arraystretch}{1.12}
 \AtBeginEnvironment{verbatim}{\small\color{oplnavy}}
+
+% ---- program listings (appendix) ---------------------------------------------------------------
+\RequirePackage{listings}
+\lstset{basicstyle=\ttfamily\fontsize{7.2}{8.6}\selectfont\color{oplink},breaklines=true,
+  breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  numbers=left,numberstyle=\tiny\color{oplgrey},numbersep=6pt,xleftmargin=1.9em,
+  frame=l,framerule=1.5pt,rulecolor=\color{oplgrey!35},tabsize=4,
+  commentstyle=\color{oplteal},stringstyle=\color{oplorange!80!black},
+  literate={ő}{{\H{o}}}1}
+% \oplcode{language}{file}: print a program file in full
+\newcommand{\oplcode}[2]{\par\vspace{0.4em}{\small\bfseries\color{oplnavy}\ttfamily\detokenize{#2}}\par
+  \lstinputlisting[language=#1]{#2}}
 \AtBeginDocument{\renewcommand{\refname}{\ifopl@de Quellen\else References\fi}}
 \endinput
