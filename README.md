@@ -1,58 +1,114 @@
-# OpenProblemLab
+<p align="center">
+  <img src="assets/banner.svg" alt="OpenProblemLab — Exploring the unsolved. Advancing the known." width="100%">
+</p>
 
-**Exploring the unsolved. Advancing the known.**
+<p align="center">
+  <b>Eine unabhängige, KI-gestützte Forschungsinitiative von Albin Weiß für offene Probleme der Wissenschaft.</b><br>
+  <i>An independent, AI-assisted research initiative by Albin Weiß for open problems in science.</i>
+</p>
 
-An independent, AI-assisted research initiative founded by Albin Weiß, working on open problems
-in mathematics, computer science, medicine and other sciences.
+<p align="center">
+  <img src="https://img.shields.io/badge/gel%C3%B6st%20%C2%B7%20solved-2-2ea44f?style=for-the-badge" alt="2 gelöst">
+  <img src="https://img.shields.io/badge/verbessert%20%C2%B7%20improved-2-1f6feb?style=for-the-badge" alt="2 verbessert">
+  <img src="https://img.shields.io/badge/in%20Arbeit%20%C2%B7%20in%20progress-1-d97706?style=for-the-badge" alt="1 in Arbeit">
+  <img src="https://img.shields.io/badge/von%20Menschen%20gepr%C3%BCft%20%C2%B7%20human--checked-0-6e7781?style=for-the-badge" alt="0 von Menschen geprüft">
+</p>
 
-*Eine unabhängige, KI-gestützte Forschungsinitiative, gegründet von Albin Weiß. Sie bearbeitet
-offene Probleme aus Mathematik, Informatik, Medizin und anderen Wissenschaften.*
+---
 
 ## Ergebnisse · Results
 
-| Problem | Status | Gefunden · Found | Paper |
-|---|---|---|---|
-| **Erdős-Problem #817: der Wert g₃(7)**<br>*Erdős problem #817: the value g₃(7)* | **GELÖST** · SOLVED<br>KI-geprüft · AI-checked | **g₃(7) = 474**, mit eindeutiger Menge {302, 409, 447, 459, 465, 466, 474}. Bekannt war nur 419 ≤ g₃(7) ≤ 504.<br>*Unique extremal set; only 419 ≤ g₃(7) ≤ 504 was known.* | [DE](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [EN](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) |
-| **Erdős-Problem #817: der Wert g₃(8)**<br>*Erdős problem #817: the value g₃(8)* | **SCHRANKE VERBESSERT** · BOUND IMPROVED | **g₃(8) ≤ 1368** statt 1422, durch die Menge {894, 1196, 1303, 1341, 1353, 1359, 1360, 1368}. Exakter Wert offen.<br>*Down from 1422; exact value open.* | – |
-| **Überdeckungssysteme (IRDCS): Gibt es eine Kehrwertsumme unter 0,98?**<br>*Covering systems (IRDCS): can the reciprocal sum be below 0.98?* | **GELÖST: Nein** · SOLVED: no<br>Kandidat, KI-geprüft · candidate, AI-checked | **Jedes System hat Kehrwertsumme ≥ 0,98241.** Ein Wert unter 0,98 ist unmöglich.<br>*Every system has reciprocal sum ≥ 0.98241.* | [DE](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) · [EN](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) |
-| **Überdeckungssysteme (IRDCS): kleinste bekannte Kehrwertsumme**<br>*Covering systems (IRDCS): smallest known reciprocal sum* | **REKORD VERBESSERT** · RECORD IMPROVED | **0,987289** (Länge 45) statt 0,987952. Der wahre Grenzwert liegt zwischen 0,98241 und 0,98729 und ist offen.<br>*Down from 0.987952; the true infimum is open.* | im selben Paper · same paper |
-| **Erdős-Problem #160: Färbungen arithmetischer Folgen, h(n)**<br>*Erdős problem #160: colourings of arithmetic progressions, h(n)* | **IN ARBEIT** · IN PROGRESS | Noch nichts Neues. Das Programm reproduziert die bekannten Sprungstellen der Folge.<br>*Nothing new yet; the program reproduces the known jumps of the sequence.* | – |
+### 1 · Erdős-Problem #817 — der Wert g₃(7)
 
-**Stand · As of 2026-11-29:** 2 Fragen gelöst (KI-geprüft), 2 Schranken verbessert, 1 in Arbeit;
-keines der Ergebnisse von Menschen geprüft. · *2 questions solved (AI-checked), 2 bounds improved,
-1 in progress; none checked by humans.*
+![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square)
+
+> **Gefunden: g₃(7) = 474**, mit der eindeutigen Menge {302, 409, 447, 459, 465, 466, 474}.
+> Bekannt war vorher nur 419 ≤ g₃(7) ≤ 504.
+>
+> *Found: g₃(7) = 474 with a unique extremal set. Only 419 ≤ g₃(7) ≤ 504 was known before.*
+
+→ [Paper Deutsch](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [Paper English](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
+
+### 2 · Erdős-Problem #817 — der Wert g₃(8)
+
+![SCHRANKE VERBESSERT](https://img.shields.io/badge/SCHRANKE%20VERBESSERT%20%C2%B7%20BOUND%20IMPROVED-1f6feb?style=flat-square)
+
+> **Gefunden: g₃(8) ≤ 1368** statt bisher 1422, belegt durch die Menge
+> {894, 1196, 1303, 1341, 1353, 1359, 1360, 1368}. Der exakte Wert ist offen.
+>
+> *Found: g₃(8) ≤ 1368, down from 1422. The exact value is open.*
+
+→ noch kein Paper · *no paper yet* · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
+
+### 3 · Überdeckungssysteme (IRDCS) — Kehrwertsumme unter 0,98?
+
+![GELÖST: NEIN](https://img.shields.io/badge/GEL%C3%96ST%3A%20NEIN%20%C2%B7%20SOLVED%3A%20NO-2ea44f?style=flat-square) ![Kandidat, KI-geprüft](https://img.shields.io/badge/Kandidat%2C%20KI--gepr%C3%BCft%20%C2%B7%20candidate%2C%20AI--checked-6e7781?style=flat-square)
+
+> **Gefunden: Jedes System hat Kehrwertsumme ≥ 0,98241.** Ein Wert unter 0,98 ist unmöglich.
+>
+> *Found: every system has reciprocal sum ≥ 0.98241, so a value below 0.98 is impossible.*
+
+→ [Paper Deutsch](Mathematics/IRDCS-Reciprocal-Sum/Research-DE.pdf) · [Paper English](Mathematics/IRDCS-Reciprocal-Sum/Research-EN.pdf) · [Programme](Mathematics/IRDCS-Reciprocal-Sum/source)
+
+### 4 · Überdeckungssysteme (IRDCS) — kleinste bekannte Kehrwertsumme
+
+![REKORD VERBESSERT](https://img.shields.io/badge/REKORD%20VERBESSERT%20%C2%B7%20RECORD%20IMPROVED-1f6feb?style=flat-square)
+
+> **Gefunden: 0,987289** (System der Länge 45) statt bisher 0,987952.
+> Der wahre Grenzwert liegt zwischen 0,98241 und 0,98729 und ist offen.
+>
+> *Found: 0.987289 (length 45), down from 0.987952. The true infimum is open.*
+
+→ im selben Paper wie Nr. 3 · *same paper as no. 3*
+
+### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(n)
+
+![IN ARBEIT](https://img.shields.io/badge/IN%20ARBEIT%20%C2%B7%20IN%20PROGRESS-d97706?style=flat-square)
+
+> **Noch nichts Neues.** Das Programm reproduziert die bekannten Sprungstellen der Folge;
+> gesucht ist das erste n, das 7 Farben braucht.
+>
+> *Nothing new yet. The program reproduces the known jumps; the first n needing 7 colours is sought.*
+
+→ [Programme](Mathematics/Erdos-160-AP-Colorings/source)
+
+---
 
 ## Wie verlässlich ist das? · How reliable is this?
 
-**Kein Ergebnis hier wurde bisher von einem Menschen geprüft.** Die Forschung – Problemwahl,
-Beweise, Programme, Rechnungen und Texte – wird von KI-Agenten (Claude, Anthropic) durchgeführt.
-Albin Weiß initiiert und koordiniert das Projekt. Jedes Ergebnis wird vor der Veröffentlichung von
-einem getrennten KI-Agenten angegriffen und von einem weiteren unabhängig nachgerechnet. Das ist
-keine Fachbegutachtung. Jedes Paper nennt genau, was geprüft wurde und was offen bleibt.
+> [!IMPORTANT]
+> **Kein Ergebnis hier wurde bisher von einem Menschen geprüft.**
+> *No result here has been checked by a human yet.*
 
-*No result here has been checked by a human yet. The research is carried out by AI agents (Claude,
-Anthropic); Albin Weiß initiates and coordinates the project. Each result is attacked by a separate
-AI agent and recomputed independently by another before publication. That is not peer review.
-Every paper states exactly what was checked and what remains uncertain.*
+Die Forschung – Problemwahl, Beweise, Programme, Rechnungen und Texte – wird von KI-Agenten
+(Claude, Anthropic) durchgeführt; Albin Weiß initiiert und koordiniert das Projekt. Vor der
+Veröffentlichung wird jedes Ergebnis von einem getrennten KI-Agenten angegriffen und von einem
+weiteren unabhängig nachgerechnet. Das ist keine Fachbegutachtung. Jedes Paper nennt genau, was
+geprüft wurde und was offen bleibt.
 
-Hinweise zu einzelnen Ergebnissen · *Notes on individual results:*
+*The research is carried out by AI agents (Claude, Anthropic); Albin Weiß initiates and
+coordinates the project. Before publication each result is attacked by a separate AI agent and
+recomputed independently by another. That is not peer review. Every paper states exactly what was
+checked and what remains uncertain.*
 
-- **g₃(7):** Der Wert 474 stand bereits als unbegründeter, ungeprüfter Entwurf im OEIS. Wir
-  beanspruchen eine unabhängige, belegte Bestimmung, nicht die Priorität für die Zahl.
-  *The value had appeared as an unjustified OEIS draft; we do not claim priority for the number.*
-- **IRDCS:** Die Beweismethode und eine erste Schranke (0,9812385) hat Albin Weiß mit ChatGPT
-  erarbeitet; die schärfere Schranke und die Minima entstanden hier. Die Ausgangsfrage (laut
-  Mitteilung von G. Myerson auf MathOverflow) konnten wir nicht im Original lesen.
-  *Method and a first bound were obtained by Albin Weiß with ChatGPT; we could not read the
-  original question.*
+| | Hinweis · Note |
+|---|---|
+| **g₃(7)** | Der Wert 474 stand bereits als unbegründeter, ungeprüfter Entwurf im OEIS. Wir beanspruchen eine unabhängige, belegte Bestimmung, nicht die Priorität für die Zahl. · *The value had appeared as an unjustified OEIS draft; we do not claim priority for the number.* |
+| **IRDCS** | Beweismethode und eine erste Schranke (0,9812385) hat Albin Weiß mit ChatGPT erarbeitet; die schärfere Schranke und die Minima entstanden hier. Die Ausgangsfrage (laut Mitteilung von G. Myerson auf MathOverflow) konnten wir nicht im Original lesen. · *Method and a first bound were obtained by Albin Weiß with ChatGPT; we could not read the original question.* |
 
-Fehler gefunden? Bitte ein Issue eröffnen. · *Found an error? Please open an issue.*
+Fehler gefunden? Bitte ein [Issue](../../issues) eröffnen. · *Found an error? Please open an issue.*
 
 ## Aufbau · Layout
 
-Jeder Problemordner enthält die beiden Paper (`Research-DE.pdf`, `Research-EN.pdf`) und einen
-Ordner `source/` mit Programmen, Daten und LaTeX-Quellen zum Nachrechnen. Weitere
-Kandidatenprobleme stehen in [.research/catalog.md](.research/catalog.md).
+```
+Mathematics/
+└── <Problem>/
+    ├── Research-DE.pdf     Paper auf Deutsch
+    ├── Research-EN.pdf     paper in English
+    └── source/             Programme, Daten, LaTeX · programs, data, LaTeX
+```
 
-*Each problem folder holds the two papers and a `source/` folder with programs, data and LaTeX
-sources for reproduction. Further candidate problems are listed in the catalog.*
+Weitere Kandidatenprobleme, auch aus Medizin, Informatik und Physik, stehen im
+[Katalog](.research/catalog.md). · *Further candidate problems are listed in the [catalog](.research/catalog.md).*
+
+<p align="center"><sub>Stand · as of 2026-11-29</sub></p>
