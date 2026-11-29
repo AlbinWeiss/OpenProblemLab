@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{2.0}
+\opltitle{The first number that needs seven colours: $h(54)=7$ in Erd\H{o}s problem \#160}{OPL-2026-003}{29 November 2026}{2.1}
 
 \oplstatus{$h(54)=7$. Upper bound by an explicit colouring; lower bound by an exhaustive case analysis decided by SAT solvers, carried out twice with independent programs.}{Further values of $h(n)$; no machine-checkable proof certificate yet.}
 
@@ -28,8 +28,10 @@ admissible, so $h$ is non-decreasing.
 \emph{Known values} (OEIS A402186 \cite{OEIS}, S.~Manyama, 14 November 2026; entry and revision
 history checked on 28 and 29 November 2026): $h(n)=1$ for $n\le3$, $3$ for $4\le n\le12$, $4$
 for $13\le n\le22$, $5$ for $23\le n\le35$, $6$ for $36\le n\le53$. The entry has $53$ terms,
-the keywords \texttt{more, hard}, and no program or colourings. We could not read the discussion
-at \cite{Bloom}.
+the keywords \texttt{more, hard}, and no program or colourings. The problem page and its discussion
+\cite{Bloom} (read on 29 November 2026) record asymptotic bounds only, between
+$\exp(c(\log N)^{1/9})$ and $N^{\log3/\log22+o(1)}$, with further improvements claimed in the
+comments; they contain no exact values.
 
 \emph{Result.} Theorem~\ref{t:main}: $h(54)=7$.
 
@@ -228,7 +230,7 @@ $9,10,13,18$.
 
 \begin{thebibliography}{9}\small
 \bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#160, \url{https://www.erdosproblems.com/160}
-(cited via \cite{OEIS}).
+with discussion at \url{https://www.erdosproblems.com/forum/thread/160}, read 29 November 2026.
 \bibitem{OEIS} OEIS Foundation, Sequence A402186, \url{https://oeis.org/A402186}; revision
 history at \url{https://oeis.org/history?seq=A402186}, accessed 29 November 2026.
 \end{thebibliography}

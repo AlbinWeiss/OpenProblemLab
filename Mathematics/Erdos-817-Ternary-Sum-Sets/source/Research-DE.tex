@@ -3,15 +3,16 @@
 
 \begin{document}
 
-\opltitle{Der exakte Wert $g_3(7)=474$ der Erd\H{o}s--S\'ark\"ozy-Funktion und $g_3(8)\le 1368$}{OPL-2026-001}{29.~November 2026}{2.0}
+\opltitle{Der exakte Wert $g_3(7)=474$ der Erd\H{o}s--S\'ark\"ozy-Funktion und $g_3(8)\le 1368$}{OPL-2026-001}{29.~November 2026}{2.1}
 
-\oplstatus{$g_3(7)=474$ mit eindeutiger extremaler Menge; $g_3(8)\le1368$. Obere Schranken durch explizite Mengen, untere Schranke durch erschöpfende Suche mit zwei unabhängig geschriebenen Programmen.}{$g_3(n)$ für $n\ge8$.}
+\oplstatus{$g_3(7)=474$ mit eindeutiger extremaler Menge; $g_3(8)\le1368$. Neu hier: die untere Schranke $g_3(7)\ge474$ und die Eindeutigkeit, durch erschöpfende Suche mit zwei unabhängig geschriebenen Programmen, sowie die Schranke für $g_3(8)$. Die obere Schranke $g_3(7)\le474$ stammt von C.~Mitchener.}{$g_3(n)$ für $n\ge8$.}
 
 \begin{oplkey}
 \textbf{$g_3(7)=474$.} Die Menge $\{302,409,447,459,465,466,474\}$ ist die einzige $7$-elementige Menge
 positiver ganzer Zahlen mit Maximum $474$, deren $3^7$ Summen $\sum c_ia_i$, $c_i\in\{0,1,2\}$,
 paarweise verschieden sind, und keine solche Menge hat ein kleineres Maximum. Bisher bekannt:
-$419\le g_3(7)\le 504$. Zusätzlich gilt $g_3(8)\le 1368$ (zuvor $1422$).
+$419\le g_3(7)\le 474$, wobei die obere Schranke und diese Menge von C.~Mitchener stammen; neu sind
+hier die passende untere Schranke und die Eindeutigkeit. Zusätzlich gilt $g_3(8)\le 1368$ (zuvor $1422$).
 \end{oplkey}
 
 \begin{oplnote}
@@ -37,12 +38,17 @@ Somit ist $g_3(n)=\min\{\max A: A\text{ zulässig},\ |A|=n\}$, und jede Teilmeng
 \emph{Bekannte Ergebnisse.} $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ (OEIS A399720 \cite{OEIS}). Korsky
 bewies $g_3(n)\ge\frac{T_n-1}{2}+\sum_{j<n}T_j$, wobei $T_n$ die zentralen Trinomialkoeffizienten sind;
 daraus folgt $g_3(7)\ge419$. Aus $g_3(n+1)\le3g_3(n)$, da $\{1\}\cup3A$ zulässig ist, wenn $A$ es ist,
-folgt $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} zeigte $\liminf g_3(n)/3^n=0$. Die
-Versionsgeschichte von \cite{OEIS} enthält einen ungeprüften Entwurf vom 30.~Oktober 2026, der
-$474$ ohne Zeugen, Methode oder Referenz anfügt; wir erheben daher keinen Prioritätsanspruch auf die Zahl,
-sondern liefern eine Bestimmung mit Beweis der oberen Schranke und eine dokumentierte erschöpfende Suche.
+folgt $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} zeigte $\liminf g_3(n)/3^n=0$. In der Diskussion zu Problem \#817 \cite{Bloom} hat C.~Mitchener am 23.~September 2026 die Menge $A_7$ aus
+Satz~\ref{t:main} unten angegeben, die $g_3(7)\le474$ liefert; die Versionsgeschichte von \cite{OEIS}
+enthält einen Entwurf desselben Autors vom 30.~Oktober 2026, der $474$ als siebtes Glied aufführt,
+ohne Argument für die untere Schranke. In derselben Diskussion hält M.~Czech (9.~September 2026) die
+Ungleichung über das zweite Moment aus Lemma~\ref{l:var} unten fest, das klassische Argument für
+verschiedene Teilmengensummen (siehe auch \cite{Korsky}), und bemerkt, dass für $n\le5$ eine extremale
+Menge die Form $\{g_3(n)-g_3(k):0\le k<n\}$ hat (mit $g_3(0)=0$), ein Muster, das bei $n=6$ abbricht. Einen
+Beweis von $g_3(7)\ge474$ und eine Schranke für $g_3(8)$ außer $3g_3(7)$ haben wir nicht gefunden (Quellen
+gelesen am 29.~November 2026).
 
-\emph{Ergebnisse.} Satz~\ref{t:main}: $g_3(7)=474$, mit eindeutiger extremaler Menge.
+\emph{Ergebnisse.} Satz~\ref{t:main}: $g_3(7)\ge474$, also $g_3(7)=474$, mit eindeutiger extremaler Menge.
 Proposition~\ref{p:six}: genau zwei extremale Mengen für $n=6$. Proposition~\ref{p:eight}:
 $g_3(8)\le1368$.
 
@@ -122,8 +128,8 @@ $g_3(7)=474$. Die Menge $A_7=\{302,409,447,459,465,466,474\}$ ist zulässig, sie
 $7$-Menge mit Maximum $474$, und keine zulässige $7$-Menge hat ein Maximum von höchstens $473$.
 \end{theorem}
 \begin{proof}
-\emph{Obere Schranke.} Die $3^7=2187$ Summen \eqref{e:sums} von $A_7$ sind paarweise verschieden; dies ist eine
-endliche Prüfung, durchgeführt mit \texttt{verify.py} (Anhang~A).
+\emph{Obere Schranke} (Mitchener). Die $3^7=2187$ Summen \eqref{e:sums} von $A_7$ sind paarweise verschieden;
+dies ist eine endliche Prüfung, hier wiederholt mit \texttt{verify.py} (Anhang~A).
 
 \emph{Untere Schranke und Eindeutigkeit.} Nach Proposition~\ref{p:corr} genügt es, dass
 $\textsc{Exists}(7,N)$ für $N=1,\dots,473$ keine Menge und für $N=474$ genau $A_7$ meldet, wenn alle
@@ -199,8 +205,8 @@ von Lemma~\ref{l:var} abhängt.
 \section{Grenzen und offene Fragen}
 Die untere Schranke $g_3(7)\ge474$ ist durch Rechnung gesichert; sie wurde nicht in einem
 Beweisassistenten formalisiert. Die Äquivalenz der beiden Definitionen wird dem Preprint
-\cite{Korsky} entnommen. Die Diskussion zu Problem \#817 unter \cite{Bloom}, wo möglicherweise ein
-begründeter Wert angegeben wurde, konnten wir nicht lesen. Offen: der exakte Wert von $g_3(8)$ und ob die
+\cite{Korsky} entnommen. Die Diskussion zu Problem \#817 unter \cite{Bloom} wurde erst am 29.~November 2026 gelesen, nach
+Version~2.0 dieser Arbeit; die Fassungen bis 2.0 haben die obere Schranke nicht korrekt zugeordnet. Offen: der exakte Wert von $g_3(8)$ und ob die
 Konstruktion $\{m\}\cup(A+m)$ eine allgemeine obere Schranke liefert, die besser ist als $g_3(n+1)\le3g_3(n)$.
 
 \begin{thebibliography}{9}\small
@@ -213,8 +219,8 @@ Konstruktion $\{m\}\cup(A+m)$ eine allgemeine obere Schranke liefert, die besser
 \href{https://arxiv.org/abs/2609.06303}{arXiv:2609.06303} (2026).
 \bibitem{OEIS} OEIS Foundation, Folge A399720, \url{https://oeis.org/A399720}; Versionsgeschichte
 unter \url{https://oeis.org/history?seq=A399720}, abgerufen am 28.~November 2026.
-\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}
-(zitiert nach \cite{OEIS}).
+\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}, mit
+Diskussion unter \url{https://www.erdosproblems.com/forum/thread/817}, gelesen am 29.~November 2026.
 \end{thebibliography}
 
 \appendix

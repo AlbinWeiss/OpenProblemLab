@@ -3,15 +3,16 @@
 
 \begin{document}
 
-\opltitle{The exact value $g_3(7)=474$ of the Erd\H{o}s--S\'ark\"ozy function, and $g_3(8)\le 1368$}{OPL-2026-001}{29 November 2026}{2.0}
+\opltitle{The exact value $g_3(7)=474$ of the Erd\H{o}s--S\'ark\"ozy function, and $g_3(8)\le 1368$}{OPL-2026-001}{29 November 2026}{2.1}
 
-\oplstatus{$g_3(7)=474$ with a unique extremal set; $g_3(8)\le1368$. Upper bounds by explicit sets, lower bound by exhaustive search with two independently written programs.}{$g_3(n)$ for $n\ge8$.}
+\oplstatus{$g_3(7)=474$ with a unique extremal set; $g_3(8)\le1368$. New here: the lower bound $g_3(7)\ge474$ and uniqueness, by exhaustive search with two independently written programs, and the bound for $g_3(8)$. The upper bound $g_3(7)\le474$ is due to C.~Mitchener.}{$g_3(n)$ for $n\ge8$.}
 
 \begin{oplkey}
 \textbf{$g_3(7)=474$.} The set $\{302,409,447,459,465,466,474\}$ is the only $7$-element set of
 positive integers with maximum $474$ whose $3^7$ sums $\sum c_ia_i$, $c_i\in\{0,1,2\}$, are
 pairwise distinct, and no such set has a smaller maximum. Previously known:
-$419\le g_3(7)\le 504$. In addition, $g_3(8)\le 1368$ (previously $1422$).
+$419\le g_3(7)\le 474$, the upper bound and this set being due to C.~Mitchener; new here are the
+matching lower bound and the uniqueness. In addition, $g_3(8)\le 1368$ (previously $1422$).
 \end{oplkey}
 
 \begin{oplnote}
@@ -38,12 +39,18 @@ Thus $g_3(n)=\min\{\max A: A\text{ valid},\ |A|=n\}$, and every subset of a vali
 \emph{Known results.} $g_3(1),\dots,g_3(6)=1,3,8,22,60,168$ (OEIS A399720 \cite{OEIS}). Korsky
 proved $g_3(n)\ge\frac{T_n-1}{2}+\sum_{j<n}T_j$ with $T_n$ the central trinomial coefficients,
 which gives $g_3(7)\ge419$; and $g_3(n+1)\le3g_3(n)$, since $\{1\}\cup3A$ is valid when $A$ is,
-gives $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} showed $\liminf g_3(n)/3^n=0$. The
-revision history of \cite{OEIS} contains an unreviewed draft of 30 October 2026 that appends
-$474$ without witness, method or reference; we therefore do not claim priority for the number,
-but give a determination with proof of the upper bound and a documented exhaustive search.
+gives $g_3(7)\le504$ \cite{Korsky,OEIS}. Costa \cite{Costa} showed $\liminf g_3(n)/3^n=0$. In the
+discussion of problem \#817 \cite{Bloom}, C.~Mitchener posted on 23 September 2026 the set $A_7$ of
+Theorem~\ref{t:main} below, which gives $g_3(7)\le474$; the revision history of \cite{OEIS}
+contains a draft of 30 October 2026 by the same author that lists $474$ as the seventh term,
+without a lower-bound argument. In the same discussion M.~Czech (9 September 2026) records the
+second-moment inequality of Lemma~\ref{l:var} below, which is the classical argument for
+distinct subset sums (see also \cite{Korsky}), and observes that for $n\le5$ an extremal set has
+the form $\{g_3(n)-g_3(k):0\le k<n\}$ (with $g_3(0)=0$), a pattern that breaks at $n=6$. We found
+no proof of $g_3(7)\ge474$ and no bound for $g_3(8)$ other than $3g_3(7)$ (sources read on
+29 November 2026).
 
-\emph{Results.} Theorem~\ref{t:main}: $g_3(7)=474$, with a unique extremal set.
+\emph{Results.} Theorem~\ref{t:main}: $g_3(7)\ge474$, hence $g_3(7)=474$, with a unique extremal set.
 Proposition~\ref{p:six}: exactly two extremal sets for $n=6$. Proposition~\ref{p:eight}:
 $g_3(8)\le1368$.
 
@@ -123,8 +130,8 @@ $g_3(7)=474$. The set $A_7=\{302,409,447,459,465,466,474\}$ is valid, it is the 
 $7$-set with maximum $474$, and no valid $7$-set has maximum at most $473$.
 \end{theorem}
 \begin{proof}
-\emph{Upper bound.} The $3^7=2187$ sums \eqref{e:sums} of $A_7$ are pairwise distinct; this is a
-finite check, carried out by \texttt{verify.py} (Appendix~A).
+\emph{Upper bound} (Mitchener). The $3^7=2187$ sums \eqref{e:sums} of $A_7$ are pairwise distinct;
+this is a finite check, repeated here with \texttt{verify.py} (Appendix~A).
 
 \emph{Lower bound and uniqueness.} By Proposition~\ref{p:corr} it suffices that
 $\textsc{Exists}(7,N)$ reports no set for $N=1,\dots,473$ and exactly $A_7$ for $N=474$ when all
@@ -200,8 +207,8 @@ depend on Lemma~\ref{l:var}.
 \section{Limitations and open questions}
 The lower bound $g_3(7)\ge474$ is established by computation; it has not been formalised in a
 proof assistant. The equivalence of the two definitions is taken from the preprint
-\cite{Korsky}. We could not read the discussion of problem \#817 at \cite{Bloom}, where a
-justified value may have been posted. Open: the exact value of $g_3(8)$, and whether the
+\cite{Korsky}. The discussion of problem \#817 at \cite{Bloom} was read only on 29 November 2026, after
+version~2.0 of this paper; versions up to 2.0 did not credit the upper bound correctly. Open: the exact value of $g_3(8)$, and whether the
 construction $\{m\}\cup(A+m)$ yields a general upper bound better than $g_3(n+1)\le3g_3(n)$.
 
 \begin{thebibliography}{9}\small
@@ -214,8 +221,8 @@ construction $\{m\}\cup(A+m)$ yields a general upper bound better than $g_3(n+1)
 \href{https://arxiv.org/abs/2609.06303}{arXiv:2609.06303} (2026).
 \bibitem{OEIS} OEIS Foundation, Sequence A399720, \url{https://oeis.org/A399720}; revision
 history at \url{https://oeis.org/history?seq=A399720}, accessed 28 November 2026.
-\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}
-(cited via \cite{OEIS}).
+\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#817, \url{https://www.erdosproblems.com/817}, with
+discussion at \url{https://www.erdosproblems.com/forum/thread/817}, read 29 November 2026.
 \end{thebibliography}
 
 \appendix

@@ -75,3 +75,14 @@ candidate, not a result.
   extend the sequence: h(55), h(56), … are 7 until 7 colours fail (expect n in the 70s–80s; each
   step needs only a 7-colouring, the final UNSAT will be much harder than (54,6)).
 - Write OPL-2026-003 only after verification.
+
+## Discussion thread read 2026-11-29
+
+erdosproblems.com/160 and its thread contain only asymptotic bounds (exp(c (log N)^{1/9}) ≤ h(N)
+≤ N^{log 3/log 22 + o(1)}, later claims N^{1/4+o(1)} and exp(c (log N)^{1/6−o(1)})); no exact
+values. Novelty of h(54) = 7 stands as far as visible. Paper 2.1 cites this.
+
+## Further terms (2026-11-29, not yet independently checked)
+
+`extend7.py`: admissible 7-colourings found and checked for every n = 55..72 (see
+scratch/h160/k7.txt), so h(n) = 7 for 54 ≤ n ≤ 72 at least. Search continues.

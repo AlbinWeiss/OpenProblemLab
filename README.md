@@ -22,10 +22,14 @@
 
 ![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square) ![28.11.2026](https://img.shields.io/badge/28.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
-> **Gefunden: g₃(7) = 474**, mit der eindeutigen Menge {302, 409, 447, 459, 465, 466, 474}.
-> Bekannt war vorher nur 419 ≤ g₃(7) ≤ 504.
+> **Gefunden: g₃(7) = 474 ist exakt.** Wir zeigen, dass es keine Menge mit kleinerem Maximum
+> gibt, und dass {302, 409, 447, 459, 465, 466, 474} die einzige mit Maximum 474 ist.
+> Die obere Schranke (diese Menge) stammt von C. Mitchener (September 2026); neu ist die
+> untere Schranke. Bekannt war damit 419 ≤ g₃(7) ≤ 474.
 >
-> *Found: g₃(7) = 474 with a unique extremal set. Only 419 ≤ g₃(7) ≤ 504 was known before.*
+> *Found: g₃(7) = 474 is exact. We prove that no set has a smaller maximum and that the set
+> above is the only one with maximum 474. The upper bound (this set) is due to C. Mitchener
+> (September 2026); the lower bound is new.*
 
 → [Paper Deutsch](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-DE.pdf) · [Paper English](Mathematics/Erdos-817-Ternary-Sum-Sets/Research-EN.pdf) · [Programme](Mathematics/Erdos-817-Ternary-Sum-Sets/source)
 
@@ -97,7 +101,7 @@ precise account of what was checked and what remains open.*
 
 | | Hinweis · Note |
 |---|---|
-| **g₃(7)** | Der Wert 474 stand bereits als unbegründeter, ungeprüfter Entwurf im OEIS. Wir beanspruchen eine unabhängige, belegte Bestimmung, nicht die Priorität für die Zahl. · *The value had appeared as an unjustified OEIS draft; we do not claim priority for the number.* |
+| **g₃(7)** | Die obere Schranke 474 und die Zeugenmenge hat C. Mitchener am 23.09.2026 in der Diskussion zu Erdős-Problem #817 veröffentlicht. Unser Beitrag ist der Nachweis der unteren Schranke und der Eindeutigkeit. Frühere Fassungen des Papers (bis 2.0) hatten das nicht korrekt zugeordnet. · *The upper bound 474 and the witness set were posted by C. Mitchener on 23 Sep 2026; our contribution is the lower bound and uniqueness. Versions up to 2.0 of the paper did not credit this correctly.* |
 | **h(54)** | Die Unmöglichkeit mit 6 Farben beruht auf SAT-Lösern (drei Löser stimmen überein); ein maschinell prüfbares Beweiszertifikat gibt es nicht. · *The impossibility with 6 colours rests on SAT solvers (three agree); there is no machine-checkable proof certificate.* |
 | **IRDCS** | Beweismethode und eine erste Schranke (0,9812385) hat Albin Weiß mit ChatGPT erarbeitet; die schärfere Schranke und die Minima entstanden hier. Die Ausgangsfrage (laut Mitteilung von G. Myerson auf MathOverflow) konnten wir nicht im Original lesen. · *Method and a first bound were obtained by Albin Weiß with ChatGPT; we could not read the original question.* |
 

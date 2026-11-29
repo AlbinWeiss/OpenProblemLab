@@ -61,3 +61,15 @@ Structure: A_8 = {m} ∪ (A_7 + m) with m = 894, where A_7 is the extremal 7-set
 result: for which valid A and m is {m} ∪ (A + m) valid, and what is the least such m? This would
 give g_3(n+1) ≤ g_3(n) + m(A). It fails to be optimal at n = 6, 7 (extremal sets there are not
 translates of extremal (n−1)-sets), so 1368 is probably not g_3(8).
+
+## Correction 2026-11-29 — prior work found in the #817 discussion thread
+
+The thread (erdosproblems.com/forum/thread/817, readable in a normal browser) contains:
+- C. Mitchener, 23 Sep 2026: g_3(7) ≤ 474 with the set {302,409,447,459,465,466,474}. **The upper
+  bound and witness are his, not ours.**
+- M. Czech, 9 Sep 2026: exact values n = 5, 6; the second-moment inequality with equality case;
+  the pattern {G_n − G_k} for n ≤ 5 and its failure at n = 6; g_3(n+1) ≤ 3 g_3(n).
+- S. Costa, 17 Sep 2026: g_3(n) ≪ 3^n / n^{1/3}.
+No lower bound for g_3(7) beyond 419 and no g_3(8) bound seen there. Our contribution is the
+lower bound g_3(7) ≥ 474, uniqueness, the second extremal 6-set, g_3(8) ≤ 1368.
+Paper corrected to version 2.1; README corrected.
