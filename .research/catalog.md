@@ -66,7 +66,7 @@ were **not** checked for S2–S11 (lesson from S1: check `oeis.org/history?seq=.
 | # | Target | Open question / known | Approach | T | Status |
 |---|--------|-----------------------|----------|---|--------|
 | S1 | A399720, Erdős #817: g_3(n) | a(7) = 474 determined here (OPL-2026-001). Open: a(8), 1169 ≤ a(8) ≤ 1422. | exhaustive DFS + second-moment prune | 35 for a(8) bound | **ACTIVE** |
-| S2 | A402186, Erdős #160: h(n) | 53 terms; first n with h(n) = 7 unknown. OEIS entry + history re-checked 2026-11-28: no pending draft. | SAT (`hsat.py`), validated on all known jumps | 75 | **ACTIVE** — see notes/erdos-160-h.md |
+| S2 | A402186, Erdős #160: h(n) | **h(54) = 7 determined (OPL-2026-003, 2026-11-29).** Open: largest n with a valid 7-colouring. OEIS re-checked 2026-11-29: 53 terms, no draft. | cube-and-conquer SAT (`cnc.py`) | 40 for the next jump | DONE for a(54); follow-up CAND |
 | S3 | A401861, Erdős #272: a(13) | 12 terms; lower bound C(n,2)+⌊(n−1)/4⌋+1 (Szabó) | max clique / MaxSAT on 8191 subsets | 40 | CAND |
 | S4 | A395821: no four on a circle or line, n×n grid | a(11) ≥ 21; arXiv 2607.05255 | SAT / local search | 15 | CAND |
 | S5 | A245762, Erdős #86: C4-free subgraphs of Q_7 | 304 ≤ a(7) ≤ 308 (arXiv 2603.29127) | local search, ILP | 15 | CAND |

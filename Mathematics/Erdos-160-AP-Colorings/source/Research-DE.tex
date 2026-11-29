@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[de]{../../../assets/opl}
+
+\begin{document}
+
+\opltitle{Die erste Zahl, die sieben Farben braucht: $h(54)=7$ im Erd\H{o}s-Problem \#160}{OPL-2026-003}{29. November 2026}{1.0}
+
+\oplstatus{REPRODUCED, AI REVIEWED (computergestützt; kein Beweiszertifikat, keine externe menschliche Prüfung)}{weitere Werte von $h(n)$ und sein Wachstum: OPEN}
+
+\begin{oplkey}
+\textbf{$h(54)=7$.} Die Zahlen $1,\dots,54$ lassen sich nicht mit sechs Farben so färben, dass
+jede viergliedrige arithmetische Folge mindestens drei Farben zeigt; mit sieben Farben geht es.
+Das ist das 54.~Glied der OEIS-Folge A402186, die 53 Glieder aufführte, und das erste $n$ mit
+$h(n)=7$.
+\end{oplkey}
+
+\begin{oplnote}
+Diese Forschungsarbeit entstand im Rahmen der von Albin Wei\ss{} initiierten Forschungsinitiative
+OpenProblemLab. Albin Wei\ss{} hat durch die Initiierung und Organisation des KI-gestützten
+Forschungsprozesses die Untersuchung der Fragestellung sowie die Entwicklung und Überprüfung
+möglicher Lösungsansätze vorangetrieben. Problemauswahl, Programme, Berechnungen und dieser Text
+wurden von einem KI-System (Claude, Anthropic) erstellt; getrennte KI-Agenten versuchten, das
+Ergebnis zu widerlegen, und reproduzierten es unabhängig. Kein Mensch hat die Mathematik oder den
+Programmcode geprüft.
+\end{oplnote}
+
+\section{Zusammenfassung}
+Sei $h(n)$ die kleinste Anzahl von Farben, mit der $\{1,\dots,n\}$ so gefärbt werden kann, dass
+jede viergliedrige arithmetische Folge mindestens drei verschiedene Farben enthält
+(Erd\H{o}s-Problem \#160). Das OEIS führt $h(1),\dots,h(53)$ auf, zuletzt $h(n)=6$ für
+$36\le n\le 53$. Wir zeigen mit einer SAT-gestützten Fallunterscheidung (\glqq Cube and
+Conquer\grqq), dass es keine zulässige $6$-Färbung von $\{1,\dots,54\}$ gibt, und geben eine
+zulässige $7$-Färbung an; also ist $h(54)=7$. Die Nichtexistenz wurde von einem unabhängig
+geschriebenen Programm mit anderer Kodierung, anderer Fallunterscheidung und anderem Löser
+nachgerechnet, und alle Fälle unseres eigenen Laufs wurden mit einem zweiten Löser erneut gelöst.
+Ein maschinell prüfbares Beweiszertifikat gibt es nicht.
+
+\section{Problemstellung}
+Eine Färbung $\chi:\{1,\dots,n\}\to\{1,\dots,k\}$ heißt \emph{zulässig}, wenn für alle ganzen
+Zahlen $a,d\ge1$ mit $a+3d\le n$ die Menge $\{\chi(a),\chi(a+d),\chi(a+2d),\chi(a+3d)\}$
+mindestens drei Elemente hat. $h(n)$ ist das kleinste $k$, für das eine zulässige Färbung
+existiert \cite{Bloom,OEIS}. Die Einschränkung einer Färbung auf ein kürzeres Intervall bleibt
+zulässig, also ist $h$ monoton wachsend.
+
+\section{Offene Fragestellung}
+Man bestimme $h(54)$. Vor dieser Arbeit bekannt (OEIS-Eintrag und seine Versionsgeschichte am
+28. und 29.~November 2026 geprüft): $h(n)=1$ für $n\le3$, $3$ für $4\le n\le12$, $4$ für
+$13\le n\le22$, $5$ für $23\le n\le35$, $6$ für $36\le n\le53$; der Eintrag trägt die
+Schlüsselwörter \texttt{more, hard} und hat keinen Entwurf mit weiteren Gliedern \cite{OEIS}.
+
+\section{Wissenschaftlicher Hintergrund}
+Das Erd\H{o}s-Problem \#160 fragt nach Abschätzungen für $h(N)$ \cite{Bloom}. Die Folge der
+exakten Werte wurde am 14.~November 2026 von S.~Manyama in das OEIS eingetragen, ohne Programm
+und ohne Zeugenfärbungen \cite{OEIS}. Die Diskussion auf der Erd\H{o}s-Problems-Website konnten
+wir nicht lesen (die Seite verweigert automatisierte Zugriffe); ein Wert für $h(54)$ könnte dort
+bereits stehen.
+
+\section{Lösungsansatz}
+\emph{Kodierung.} Eine viergliedrige Folge hat genau dann mindestens drei Farben, wenn höchstens
+eines ihrer sechs Paare einfarbig ist (die Farbmuster $4$, $3{+}1$, $2{+}2$ haben $6$, $3$, $2$
+einfarbige Paare; $2{+}1{+}1$ hat eines; $1{+}1{+}1{+}1$ keines). Wir verwenden boolesche
+Variablen $x_{i,c}$ (\glqq $i$ hat Farbe $c$\grqq), je Paar eine Hilfsvariable, die wahr sein
+muss, wenn das Paar einfarbig ist, und für jede Folge die Klauseln, dass keine zwei ihrer sechs
+Paarvariablen wahr sind.
+
+\emph{Fallunterscheidung.} Ein einzelner SAT-Aufruf entschied $n=54$ in sechs Stunden nicht. Wir
+unterscheiden nach den Farben der mittleren Elemente in der Reihenfolge
+$27,28,26,29,25,30,\dots$ (Elemente nahe der Mitte liegen in den meisten Folgen). Zwei Symmetrien
+verringern die Fälle. (A)~Farben dürfen umbenannt werden; entlang dieser Reihenfolge ist eine neue
+Farbe daher stets die kleinste unbenutzte. (B)~Die Spiegelung $i\mapsto 55-i$ bildet Folgen auf
+Folgen und das mittlere Fenster auf sich ab; von jedem Spiegelpaar von Fensterfärbungen wird
+nur diejenige behalten, die nach Umbenennung nicht größer ist. Jeder Fall geht mit einem
+Konfliktbudget an den Löser; ein Fall, der das Budget ausschöpft, wird durch alle nach (A)
+zulässigen Erweiterungen um zwei weitere Elemente ersetzt.
+
+\section{Ergebnis}
+\begin{theorem}[computergestützt]\label{t:main}
+Es gibt keine zulässige $6$-Färbung von $\{1,\dots,54\}$, und
+\begin{center}\small\ttfamily
+1 2 6 3 5 5 4 0 3 5 5 6 3 1 2 3 1 0 6 0 2 2 4 6 4 2 0\\
+1 3 5 6 4 4 1 0 5 0 3 2 4 3 1 5 2 4 5 5 3 6 6 1 4 6 1
+\end{center}
+(Farben $0,\dots,6$ von $1,\dots,54$, zeilenweise gelesen) ist eine zulässige $7$-Färbung. Also
+ist $h(54)=7$, und $54$ ist das kleinste $n$ mit $h(n)=7$.
+\end{theorem}
+\begin{proof}[Beleg]
+\emph{Obere Schranke.} Die angegebene Färbung wurde direkt an allen $459$ Folgen geprüft; dieser
+Teil ist ein vollständiger Beweis. (Er lässt sich nicht durch \glqq $1,\dots,53$ mit sechs Farben
+färben und der $54$ eine neue Farbe geben\grqq{} ersetzen: Dieses Argument ist im Allgemeinen
+falsch, wie $h(3)=1$, $h(4)=3$ zeigt.)
+
+\emph{Untere Schranke.} Mit den acht mittleren Elementen als Anfangsfenster gibt es $1051$
+Färbungen der Form (A), von denen nach (B) $557$ bleiben. Der Lauf zerlegte diese adaptiv in
+$11\,839$ Endfälle mit Fenstern aus $8$, $10$ oder $12$ Elementen ($136$, $7389$, $4314$ Fälle);
+der Löser (Glucose~4) meldete jeden als unerfüllbar. Laufzeit $16$ Minuten auf zehn Kernen,
+$2{,}4$ CPU-Stunden. Dieser Teil ist eine Berechnung, kein von Menschen lesbarer Beweis.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+Farben $k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+größtes $n$ mit zulässiger $k$-Färbung & 3 & 3 & 12 & 22 & 35 & \textbf{53} & $\ge 54$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Überprüfung}
+Alles Folgende wurde am 29.~November 2026 tatsächlich ausgeführt.
+\begin{enumerate}
+\item \emph{Bekannte Werte.} Unsere beiden Programme reproduzieren jede bekannte Sprungstelle:
+keine zulässige $k$-Färbung für $(n,k)=(4,2),(13,3),(23,4),(36,5)$ und eine für
+$(12,3),(22,4),(35,5),(53,6)$. Jede gefundene Färbung wird direkt nachgeprüft.
+\item \emph{Widerlegungsversuch (getrennter KI-Agent).} Der Agent baute den Fallbaum für $n=54$
+ohne unseren Code nach und fand ihn vollständig (kein Fall fehlt oder ist doppelt). Er löste alle
+$11\,839$ Endfälle erneut mit einem anderen Löser (CaDiCaL~1.9.5), je Fall einem frischen Löser,
+einer anderen Kodierung und ohne Symmetrieannahme über den Fall hinaus: alle unerfüllbar; $200$
+weitere mit MiniSat. Für $15$ kleine Paare $(n,k)$ prüfte er durch vollständiges Aufzählen, dass
+die Symmetriereduktionen keine Färbung verlieren. Er fand keinen Fehler.
+\item \emph{Unabhängige Reproduktion (getrennter KI-Agent, kein Zugriff auf unseren Code).} Der
+Agent bewies (A) und (B) selbst, schrieb eine eigene Kodierung und ein eigenes Programm zur
+Fallunterscheidung (CaDiCaL~1.5.3, Anfangsfenster aus zehn Elementen) und erhielt $33\,023$
+Knoten: $17\,606$ vom Löser widerlegt, $8854$ unmittelbar unzulässig, $909$ durch (B) entfernt,
+$5654$ unterteilt, keiner erfüllbar; ein separates Skript bestätigte, dass der Baum erschöpfend
+ist, und alle $17\,606$ widerlegten Fälle wurden mit Glucose~4 und einer zweiten Kodierung erneut
+gelöst. Er fand außerdem den oben genannten Fehler in unserer ersten Begründung der oberen
+Schranke und lieferte die $7$-Färbung aus Satz~\ref{t:main}. Urteil: reproduziert.
+\end{enumerate}
+
+\section{Einschränkungen}
+Die untere Schranke beruht auf SAT-Lösern: Drei Löser und drei Kodierungen stimmen überein, aber
+es wurde kein DRAT/LRAT-Beweis erzeugt oder geprüft. Die Symmetrieargumente sind Handbeweise, die
+nur von KI-Systemen geschrieben und geprüft wurden. Unser ursprünglicher Lauf ist nicht
+bitgenau wiederholbar (die Unterteilung hängt vom Zeitverhalten ab); der von ihm erzeugte Baum
+wurde wie beschrieben geprüft. Kein Mensch hat irgendeinen Teil geprüft. Der Diskussionsstrang zu
+Problem \#160 war nicht lesbar.
+
+\section{Wissenschaftliche Bedeutung}
+Ein neues Glied einer Folge zu einem Erd\H{o}s-Problem, mit Zeugen für die obere Schranke und
+zweifach nachgerechneter unterer Schranke. Die Intervalle, auf denen $h$ konstant ist, haben für
+$k=3,\dots,6$ die Längen $9,10,13,18$. Die Methode (Unterscheidung nach den mittleren Elementen)
+senkte den bekannten Fall $(36,5)$ von $50$ Sekunden auf $0{,}3$ Sekunden und sollte weitere
+Glieder erreichen; die nächste Sprungstelle erfordert eine Suche nach $7$-Färbungen weit jenseits
+von $n=54$ und einen deutlich schwereren Nichtexistenzbeweis.
+
+\section{Schlussfolgerung}
+$h(54)=7$. Offen: das größte $n$ mit zulässiger $7$-Färbung und das Wachstum von $h$.
+
+\section{Reproduzierbarkeit}
+Dateien im Ordner \texttt{source/}: \texttt{cnc.py} (Fallunterscheidung), \texttt{hsat.py}
+(einzelner SAT-Aufruf und direkte Prüfung), \texttt{independent/} (Programme des
+Reproduktions-Agenten).
+\begin{verbatim}
+python cnc.py 54 6 8 100000 10 cubes.txt     # "UNSAT ... all cubes refuted"
+python cnc.py 53 6                           # gibt eine 6-Faerbung von 1..53 aus
+python hsat.py check 54 1 2 6 3 5 5 4 0 ...  # prueft eine Faerbung direkt
+\end{verbatim}
+Umgebung: Python 3.14, python-sat 1.9.dev25 (Glucose 4, CaDiCaL), macOS arm64, zehn Kerne.
+
+\begin{thebibliography}{9}\small
+\bibitem{Bloom} T.~F.~Bloom, Erd\H{o}s Problem \#160, \url{https://www.erdosproblems.com/160}
+(zitiert nach \cite{OEIS}; nicht direkt abgerufen).
+\bibitem{OEIS} OEIS Foundation, Folge A402186 (S.~Manyama, 2026),
+\url{https://oeis.org/A402186}; Versionsgeschichte unter
+\url{https://oeis.org/history?seq=A402186}, abgerufen am 29.~November 2026.
+\end{thebibliography}
+
+\end{document}

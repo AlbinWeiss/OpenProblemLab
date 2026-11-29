@@ -136,7 +136,7 @@ def run(n, k, depth=8, budget=200000, procs=10, logfile=None):
     APS = aps(n)
     ORD = order(n)
     cubes = [c for c in extend(n, k, (), ORD, depth) if mirror_canonical(n, c, ORD)]
-    log = open(logfile, "a") if logfile else None
+    log = open(logfile, "w") if logfile else None
     t0 = time.time()
     refuted = split = 0
     print(f"n={n} k={k} depth={depth} budget={budget} initial cubes={len(cubes)}", flush=True)

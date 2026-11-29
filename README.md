@@ -8,10 +8,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/gel%C3%B6st%20%C2%B7%20solved-2-2ea44f?style=for-the-badge" alt="2 gelöst">
+  <img src="https://img.shields.io/badge/gel%C3%B6st%20%C2%B7%20solved-3-2ea44f?style=for-the-badge" alt="3 gelöst">
   <img src="https://img.shields.io/badge/verbessert%20%C2%B7%20improved-2-1f6feb?style=for-the-badge" alt="2 verbessert">
-  <img src="https://img.shields.io/badge/in%20Arbeit%20%C2%B7%20in%20progress-1-d97706?style=for-the-badge" alt="1 in Arbeit">
-  <img src="https://img.shields.io/badge/von%20Menschen%20gepr%C3%BCft%20%C2%B7%20human--checked-0-6e7781?style=for-the-badge" alt="0 von Menschen geprüft">
+    <img src="https://img.shields.io/badge/von%20Menschen%20gepr%C3%BCft%20%C2%B7%20human--checked-0-6e7781?style=for-the-badge" alt="0 von Menschen geprüft">
 </p>
 
 ---
@@ -65,17 +64,18 @@
 
 → im selben Paper wie Nr. 3 · *same paper as no. 3*
 
-### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(n)
-*Erdős problem #160 — colourings of arithmetic progressions, h(n)*
+### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(54)
+*Erdős problem #160 — colourings of arithmetic progressions, h(54)*
 
-![IN ARBEIT](https://img.shields.io/badge/IN%20ARBEIT%20%C2%B7%20IN%20PROGRESS-d97706?style=flat-square)
+![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square)
 
-> **Noch nichts Neues.** Das Programm reproduziert die bekannten Sprungstellen der Folge;
-> gesucht ist das erste n, das 7 Farben braucht.
+> **Gefunden: h(54) = 7.** Die Zahlen 1 bis 54 lassen sich nicht mit 6 Farben so färben, dass
+> jede viergliedrige arithmetische Folge mindestens 3 Farben enthält; mit 7 Farben geht es.
+> Bekannt waren die Werte bis h(53) = 6.
 >
-> *Nothing new yet. The program reproduces the known jumps; the first n needing 7 colours is sought.*
+> *Found: h(54) = 7 — the first number that needs seven colours. Values up to h(53) = 6 were known.*
 
-→ [Programme](Mathematics/Erdos-160-AP-Colorings/source)
+→ [Paper Deutsch](Mathematics/Erdos-160-AP-Colorings/Research-DE.pdf) · [Paper English](Mathematics/Erdos-160-AP-Colorings/Research-EN.pdf) · [Programme](Mathematics/Erdos-160-AP-Colorings/source)
 
 ---
 
@@ -99,6 +99,7 @@ checked and what remains uncertain.*
 | | Hinweis · Note |
 |---|---|
 | **g₃(7)** | Der Wert 474 stand bereits als unbegründeter, ungeprüfter Entwurf im OEIS. Wir beanspruchen eine unabhängige, belegte Bestimmung, nicht die Priorität für die Zahl. · *The value had appeared as an unjustified OEIS draft; we do not claim priority for the number.* |
+| **h(54)** | Die Unmöglichkeit mit 6 Farben beruht auf SAT-Lösern (drei Löser stimmen überein); ein maschinell prüfbares Beweiszertifikat gibt es nicht. · *The impossibility with 6 colours rests on SAT solvers (three agree); there is no machine-checkable proof certificate.* |
 | **IRDCS** | Beweismethode und eine erste Schranke (0,9812385) hat Albin Weiß mit ChatGPT erarbeitet; die schärfere Schranke und die Minima entstanden hier. Die Ausgangsfrage (laut Mitteilung von G. Myerson auf MathOverflow) konnten wir nicht im Original lesen. · *Method and a first bound were obtained by Albin Weiß with ChatGPT; we could not read the original question.* |
 
 Fehler gefunden? Bitte ein [Issue](../../issues) eröffnen. · *Found an error? Please open an issue.*

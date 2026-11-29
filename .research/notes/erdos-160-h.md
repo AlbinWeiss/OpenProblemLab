@@ -23,11 +23,55 @@ element i is at most i − 1. Every SAT answer is re-checked directly on the col
 Validation: reproduces all four known jumps — UNSAT at (n,k) = (4,2), (13,3), (23,4), (36,5) and
 SAT at (12,3), (22,4), (35,5). (36,5) UNSAT took 50 s with CaDiCaL.
 
-## Running
+## Result (2026-11-29) — candidate, verification pending
 
-- `run-k6.log`: 6-colourability for n = 54, 55, … until the first UNSAT (= first n with h = 7).
+`source/cnc.py 54 6 8 100000 10`: **{1..54} has no valid 6-colouring** — 557 initial cubes
+(8 central elements, restricted growth strings, one of each mirror pair), split adaptively to
+11 839 leaf cubes, every one refuted by Glucose 4; 985 s wall on 10 cores (2.4 CPU-hours).
+Hence **h(54) = 7**, the first n with h(n) = 7. (Upper bound: explicit 7-colouring, see the
+independent agent's section — NOT the argument "new colour for 54", which is wrong in general.) Control: (53,6) gives a colouring in 15 s; all known jumps reproduced.
 
-## Notes
+The single-solver sweep (`hsat.py`) ran > 6 h on (54,6) without an answer; splitting on the
+central elements is what makes it feasible ((36,5) UNSAT: 0.3 s instead of 50 s).
 
-- UNSAT answers are the delicate part: they rest on the encoding and the solver. For a new jump,
-  re-derive with an independent encoding/solver and, if possible, a DRAT proof.
+Verification agents (independent re-derivation; adversarial review of the cube machinery)
+were running when this was written. Until their verdicts are recorded here, h(54) = 7 is a
+candidate, not a result.
+
+### Adversarial agent (2026-11-29): no error found
+
+- Re-derived the n = 54 case tree without our code: 1051 depth-8 cubes, 557 after mirror; 622
+  split nodes; 11 839 leaves (lengths 8/10/12: 136/7389/4314); 0 uncovered, 0 duplicates.
+- Re-solved **all 11 839 leaves** with CaDiCaL 1.9.5, fresh solver per cube, direct encoding
+  (no equality variables), cube literals only: all UNSAT (11 575 s summed). 200 more with
+  MiniSat: UNSAT.
+- Brute-force coverage test of the symmetry breaking on 15 small (n,k), all depths: no colouring
+  class lost. Encoding model counts equal brute force for six (n,k).
+- (53,6) SAT in six different settings; known UNSAT cases confirmed at several depths.
+- OEIS A402186 re-checked 2026-11-29: 53 terms, no draft.
+- Gaps to state in the paper: no DRAT/LRAT certificate (trust in SAT solvers); original run not
+  bit-reproducible (the logged tree is, and was checked); log opened in append mode; possible
+  non-termination if a full-length cube ran out of budget (irrelevant here).
+
+### Independent agent (2026-11-29): REPRODUCED — and one error of ours corrected
+
+- Own cube-and-conquer (own encoding, CaDiCaL 1.5.3, depth 10, 20 000-conflict budget):
+  33 023 nodes = 17 606 UNSAT + 8 854 invalid + 909 mirror-pruned + 5 654 split, 0 SAT; tree
+  checked exhaustive by a separate script; all 17 606 UNSAT leaves re-solved with Glucose 4 and a
+  second encoding: all UNSAT. 37 min wall.
+- **Our justification of the upper bound was wrong.** "h(n+1) ≤ h(n)+1 by giving n+1 a new
+  colour" is false in general (h(3) = 1, h(4) = 3): the triples {a, a+d, a+2d} with a ≤ d and
+  a+3d = n+1 are not forced to be non-monochromatic. Correct upper bound: explicit 7-colouring of
+  {1..54}, verified directly (459 APs):
+  `126355403556312310602246420135644105032431524553661461`
+- Monotonicity h(n) ≤ h(n+1) is correct (restriction).
+- Files: scratch/h160-verify/ (core.py, cnc.py, treecheck.py, recheck_all.py, chk.py, logs).
+
+**Status: REPRODUCED, AI REVIEWED. No DRAT/LRAT certificate. Paper OPL-2026-003 (DE/EN) written 2026-11-29.**
+
+## Next
+
+- Record the agents' verdicts; if confirmed, find where h jumps to 8 is far away — instead
+  extend the sequence: h(55), h(56), … are 7 until 7 colours fail (expect n in the 70s–80s; each
+  step needs only a 7-colouring, the final UNSAT will be much harder than (54,6)).
+- Write OPL-2026-003 only after verification.

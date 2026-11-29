@@ -21,9 +21,8 @@ Last updated: 2026-11-28 (run OPL-RUN-2026-11-28-01)
 - **Repository layout (2026-11-29):** per problem only the two PDFs plus `source/`; run logs and
   the daily log are no longer versioned (`.research/log/` stays local). README is bilingual with
   one status table.
-- **S2 Erdős #160 h(n)**: IN ARBEIT. `source/hsat.py` validated on all known jumps. The sweep
-  for 6 colours at n = 54 ran > 6 h without an answer (single SAT call) — needs a better
-  encoding/symmetry breaking or cube-and-conquer before continuing.
+- **S2 Erdős #160**: GELÖST (KI-geprüft) — h(54) = 7, paper OPL-2026-003. Founder may submit the
+  term to OEIS A402186 (needs an OEIS account; cite witness colouring and method).
 
 ## Next concrete steps
 
