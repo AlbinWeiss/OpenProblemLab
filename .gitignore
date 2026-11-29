@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .research/RUN.lock
 .research/log/
+.research/private/
 # working instructions and agent definitions stay private
 CLAUDE.md
 .claude/

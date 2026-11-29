@@ -20,7 +20,7 @@
 ### 1 · Erdős-Problem #817 — der Wert g₃(7)
 *Erdős problem #817 — the value g₃(7)*
 
-![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square)
+![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square) ![28.11.2026](https://img.shields.io/badge/28.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
 > **Gefunden: g₃(7) = 474**, mit der eindeutigen Menge {302, 409, 447, 459, 465, 466, 474}.
 > Bekannt war vorher nur 419 ≤ g₃(7) ≤ 504.
@@ -32,7 +32,7 @@
 ### 2 · Erdős-Problem #817 — der Wert g₃(8)
 *Erdős problem #817 — the value g₃(8)*
 
-![SCHRANKE VERBESSERT](https://img.shields.io/badge/SCHRANKE%20VERBESSERT%20%C2%B7%20BOUND%20IMPROVED-1f6feb?style=flat-square)
+![SCHRANKE VERBESSERT](https://img.shields.io/badge/SCHRANKE%20VERBESSERT%20%C2%B7%20BOUND%20IMPROVED-1f6feb?style=flat-square) ![28.11.2026](https://img.shields.io/badge/28.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
 > **Gefunden: g₃(8) ≤ 1368** statt bisher 1422, belegt durch die Menge
 > {894, 1196, 1303, 1341, 1353, 1359, 1360, 1368}. Der exakte Wert ist offen.
@@ -44,7 +44,7 @@
 ### 3 · Überdeckungssysteme (IRDCS) — Kehrwertsumme unter 0,98?
 *Covering systems (IRDCS) — can the reciprocal sum be below 0.98?*
 
-![GELÖST: NEIN](https://img.shields.io/badge/GEL%C3%96ST%3A%20NEIN%20%C2%B7%20SOLVED%3A%20NO-2ea44f?style=flat-square) ![Kandidat, KI-geprüft](https://img.shields.io/badge/Kandidat%2C%20KI--gepr%C3%BCft%20%C2%B7%20candidate%2C%20AI--checked-6e7781?style=flat-square)
+![GELÖST: NEIN](https://img.shields.io/badge/GEL%C3%96ST%3A%20NEIN%20%C2%B7%20SOLVED%3A%20NO-2ea44f?style=flat-square) ![Kandidat, KI-geprüft](https://img.shields.io/badge/Kandidat%2C%20KI--gepr%C3%BCft%20%C2%B7%20candidate%2C%20AI--checked-6e7781?style=flat-square) ![28.11.2026](https://img.shields.io/badge/28.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
 > **Gefunden: Jedes System hat Kehrwertsumme ≥ 0,98241.** Ein Wert unter 0,98 ist unmöglich.
 >
@@ -55,7 +55,7 @@
 ### 4 · Überdeckungssysteme (IRDCS) — kleinste bekannte Kehrwertsumme
 *Covering systems (IRDCS) — smallest known reciprocal sum*
 
-![REKORD VERBESSERT](https://img.shields.io/badge/REKORD%20VERBESSERT%20%C2%B7%20RECORD%20IMPROVED-1f6feb?style=flat-square)
+![REKORD VERBESSERT](https://img.shields.io/badge/REKORD%20VERBESSERT%20%C2%B7%20RECORD%20IMPROVED-1f6feb?style=flat-square) ![28.11.2026](https://img.shields.io/badge/28.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
 > **Gefunden: 0,987289** (System der Länge 45) statt bisher 0,987952.
 > Der wahre Grenzwert liegt zwischen 0,98241 und 0,98729 und ist offen.
@@ -67,7 +67,7 @@
 ### 5 · Erdős-Problem #160 — Färbungen arithmetischer Folgen, h(54)
 *Erdős problem #160 — colourings of arithmetic progressions, h(54)*
 
-![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square)
+![GELÖST](https://img.shields.io/badge/GEL%C3%96ST%20%C2%B7%20SOLVED-2ea44f?style=flat-square) ![KI-geprüft](https://img.shields.io/badge/KI--gepr%C3%BCft%20%C2%B7%20AI--checked-6e7781?style=flat-square) ![29.11.2026](https://img.shields.io/badge/29.11.2026-f0f3f6?style=flat-square&labelColor=f0f3f6)
 
 > **Gefunden: h(54) = 7.** Die Zahlen 1 bis 54 lassen sich nicht mit 6 Farben so färben, dass
 > jede viergliedrige arithmetische Folge mindestens 3 Farben enthält; mit 7 Farben geht es.
